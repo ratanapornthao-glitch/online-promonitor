@@ -1,0 +1,18 @@
+{
+  "screenshot_file": "cerave_cleanser_lazada_20261117.png",
+  "brand_seen": "CeraVe",
+  "platform_seen": "lazada",
+  "product_name_raw": "เซราวี BLEMISH CONTROL CLEANSER เจลทำความสะอาดผิวหน้า สูตรสำหรับผิวเป็นสิวง่าย 88 มล.",
+  "size_ml_g": 88,
+  "pack_qty": 1,
+  "list_price": 290,
+  "display_price": 267,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Promotions chip: 3% OFF (funder/conditions not shown); Mid-Month Brands Sale 14-17 Nov banner",
+  "upsell_mechanic": "none",
+  "upsell_detail": null,
+  "min_spend_or_qty": null,
+  "gift_with_purchase": null,
+  "confidence": 0.65,
+  "flags": ["voucher_owner_unclear"]
+}

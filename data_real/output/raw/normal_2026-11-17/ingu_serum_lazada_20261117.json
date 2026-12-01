@@ -1,0 +1,18 @@
+{
+  "screenshot_file": "ingu_serum_lazada_20261117.png",
+  "brand_seen": "INGU",
+  "platform_seen": "lazada",
+  "product_name_raw": "Ingu Green Tea Retinol Serum Shot Ingus Retinol Serum for Those Who Have Wrinkle Problems for Skin That Looks Smooth and Even 30 ml",
+  "size_ml_g": 30,
+  "pack_qty": 1,
+  "list_price": 890,
+  "display_price": 860,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Promotions chip: ฿70 (funder/conditions not shown)",
+  "upsell_mechanic": "none",
+  "upsell_detail": null,
+  "min_spend_or_qty": null,
+  "gift_with_purchase": null,
+  "confidence": 0.65,
+  "flags": ["voucher_owner_unclear"]
+}

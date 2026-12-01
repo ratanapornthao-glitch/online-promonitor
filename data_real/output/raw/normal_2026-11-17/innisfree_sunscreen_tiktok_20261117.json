@@ -1,0 +1,20 @@
+{
+  "screenshot_file": "innisfree_sunscreen_tiktok_20261117.png",
+  "brand_seen": "innisfree",
+  "platform_seen": "tiktok",
+  "product_name_raw": "innisfree Hyaluron Moist Sun SPF50+PA4+ (50 ml) อินนิสฟรี ไฮยาลูรอน กันแดดชุ่มชื้น เอสพีเอฟ 50+ พีเอ 4+ 50 มล",
+  "size_ml_g": 50,
+  "pack_qty": 1,
+  "list_price": 750,
+  "display_price": 637,
+  "shop_voucher_thb": null,
+  "platform_voucher_note": "Free shipping badge (funder not shown)",
+  "upsell_mechanic": "multi_buy",
+  "upsell_detail": "BUY2 SAVE 30% (วันที่ 21 มิ.ย. - 3 ก.ค. 69); also รับฟรี 6 ชิ้น ช้อปครบ 700.- / 10 ชิ้น ครบ 1,399.- / 12 ชิ้น ครบ 1,999.-",
+  "min_spend_or_qty": 2,
+  "gift_with_purchase": "รับฟรี 6/10/12 ชิ้น เมื่อช้อปครบ 700/1,399/1,999 (banner dated 21 มิ.ย. - 3 ก.ค. 69)",
+  "confidence": 0.6,
+  "flags": [
+    "promo_possibly_expired"
+  ]
+}

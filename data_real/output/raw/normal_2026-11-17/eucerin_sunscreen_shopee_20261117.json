@@ -1,0 +1,20 @@
+{
+  "screenshot_file": "eucerin_sunscreen_shopee_20261117.png",
+  "brand_seen": "Eucerin",
+  "platform_seen": "shopee",
+  "product_name_raw": "Eucerin SUN HYDRO PROTECT ULTRA LIGHT FLUID SPF50+ 50 ML (ครีมกันแดด ทาหน้า เนื้อบางเบา ซึมไว SPF50+ ปกป้องยาวนาน)",
+  "size_ml_g": 50,
+  "pack_qty": 1,
+  "list_price": 1200,
+  "display_price": 1140,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "free shipping; ฿30 late-delivery voucher",
+  "upsell_mechanic": "none",
+  "upsell_detail": "Shop code 'ลด 5%' shown (โค้ดส่วนลดร้านค้า), min spend/cap not visible",
+  "min_spend_or_qty": null,
+  "gift_with_purchase": null,
+  "confidence": 0.75,
+  "flags": [
+    "voucher_unclear"
+  ]
+}

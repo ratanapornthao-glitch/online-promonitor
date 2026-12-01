@@ -1,0 +1,16 @@
+screenshot_file,field,truth,extracted
+cerave_sunscreen_shopee_20261117.png,display_price,801.0,
+cerave_serum_shopee_20261117.png,display_price,709.0,
+cerave_moisturizer_shopee_20261117.png,display_price,608.0,
+cerave_sunscreen_shopee_20261117.png,shop_voucher_thb,50,0.0
+cerave_serum_shopee_20261117.png,shop_voucher_thb,50,0.0
+cerave_moisturizer_shopee_20261117.png,shop_voucher_thb,50,0.0
+eucerin_sunscreen_lazada_20261117.png,min_spend_or_qty,,2500.0
+eucerin_serum_lazada_20261117.png,min_spend_or_qty,,2500.0
+eucerin_cleanser_lazada_20261117.png,min_spend_or_qty,,2500.0
+eucerin_moisturizer_lazada_20261117.png,min_spend_or_qty,,2500.0
+innisfree_sunscreen_shopee_20261117.png,min_spend_or_qty,,2.0
+eucerin_sunscreen_lazada_20261117.png,upsell_mechanic,spend_x_save_y,gift_threshold
+eucerin_serum_lazada_20261117.png,upsell_mechanic,spend_x_save_y,gift_threshold
+eucerin_cleanser_lazada_20261117.png,upsell_mechanic,spend_x_save_y,gift_threshold
+eucerin_moisturizer_lazada_20261117.png,upsell_mechanic,spend_x_save_y,gift_threshold

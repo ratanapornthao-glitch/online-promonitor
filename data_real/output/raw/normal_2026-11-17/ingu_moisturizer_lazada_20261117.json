@@ -1,0 +1,18 @@
+{
+  "screenshot_file": "ingu_moisturizer_lazada_20261117.png",
+  "brand_seen": "INGU",
+  "platform_seen": "lazada",
+  "product_name_raw": "(1 Get 1 Free Only from November 8-13) 2569) Ingu Green Tea Soothing Aqua Gel + Biome Balance, a Light Gel Moisturizer for Oily Skin, 20g",
+  "size_ml_g": 20,
+  "pack_qty": null,
+  "list_price": 840,
+  "display_price": 420,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Promotions chip: ฿70 (funder/conditions not shown); Mid-Month Brands Sale 14-17 Nov banner",
+  "upsell_mechanic": "bundle",
+  "upsell_detail": "1 Get 1 Free Only from November 8-13 2569 (title); product image shows 2 tubes with 'Get Free', 420.- / 840.- , 20 ml",
+  "min_spend_or_qty": 1,
+  "gift_with_purchase": null,
+  "confidence": 0.45,
+  "flags": ["voucher_owner_unclear", "promo_possibly_expired", "pack_qty_unclear"]
+}

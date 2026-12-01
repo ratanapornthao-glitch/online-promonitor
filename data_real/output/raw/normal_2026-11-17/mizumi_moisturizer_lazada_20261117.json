@@ -1,0 +1,18 @@
+{
+  "screenshot_file": "mizumi_moisturizer_lazada_20261117.png",
+  "brand_seen": "MizuMi",
+  "platform_seen": "lazada",
+  "product_name_raw": "Mizumi Moisture Barrier Balance 75g. 4-Level Moisturizer Suitable for All Skin Types.  Moisturizes, Easy to Spread, Light on the Skin, Strong Skin.",
+  "size_ml_g": 75,
+  "pack_qty": 1,
+  "list_price": 890,
+  "display_price": 439,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Promotions chip: 20% OFF (funder/conditions not shown); LazFlash (ends in 23:42:02). Selected option: LV.1 ผิวมัน",
+  "upsell_mechanic": "gift_threshold",
+  "upsell_detail": "Mid Month Sale 15-17 พ.ย. 69: Free Gift เมื่อซื้อครบ 1,699.- ขึ้นไป (The Cutie carrier bag + magazine + PDRN Trial Set, มูลค่ารวม 889.-) ของแถมมีจำนวนจำกัด",
+  "min_spend_or_qty": 1699,
+  "gift_with_purchase": "The Cutie carrier bag, MizuMi magazine, PDRN Trial Set (มูลค่ารวม 889.-) เมื่อซื้อครบ 1,699",
+  "confidence": 0.6,
+  "flags": ["voucher_owner_unclear"]
+}

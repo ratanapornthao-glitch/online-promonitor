@@ -1,0 +1,20 @@
+{
+  "screenshot_file": "innisfree_cleanser_tiktok_20261117.png",
+  "brand_seen": "innisfree",
+  "platform_seen": "tiktok",
+  "product_name_raw": "Innisfree Green tea Amino Cleansing foam 150 g Cleanser ทำความสะอาด ผิวหน้า ล้างหน้า ใบหน้า บำรุงความชุ่มชื้น",
+  "size_ml_g": 150,
+  "pack_qty": 1,
+  "list_price": 400,
+  "display_price": 356,
+  "shop_voucher_thb": null,
+  "platform_voucher_note": "Free shipping badge (funder not shown)",
+  "upsell_mechanic": "gift_threshold",
+  "upsell_detail": "SPECIAL GIFT 13-18, 20 (23:59) พ.ย. 69: ช้อปครบ 600.- รับฟรี 1 ชิ้น; ครบ 1,100.- รับฟรี 3 ชิ้น; ครบ 1,600.- รับฟรี 7 ชิ้น; ช้อปครบ 2,000.- รับฟรี ของขวัญ 10 ชิ้น",
+  "min_spend_or_qty": 600,
+  "gift_with_purchase": "ฟรี 1/3/7/10 ชิ้น ตามยอดช้อป 600/1,100/1,600/2,000",
+  "confidence": 0.65,
+  "flags": [
+    "size_unit_inconsistent"
+  ]
+}

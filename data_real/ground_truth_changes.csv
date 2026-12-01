@@ -1,0 +1,34 @@
+﻿screenshot_file,field,team_value,final_value,reason
+cerave_sunscreen_shopee_20261117.png,display_price,751,801,ราคาก่อนโค้ด = ราคาหลังโค้ด + โค้ดร้าน 50 (ตามที่เลือก)
+cerave_serum_shopee_20261117.png,display_price,659,709,ราคาก่อนโค้ด = ราคาหลังโค้ด + โค้ดร้าน 50 (ตามที่เลือก)
+cerave_moisturizer_shopee_20261117.png,display_price,558,608,ราคาก่อนโค้ด = ราคาหลังโค้ด + โค้ดร้าน 50 (ตามที่เลือก)
+ingu_serum_shopee_20261117.png,display_price,707,,แสดงแค่ราคาหลังโค้ด มีโค้ดหลายใบ ราคาก่อนโค้ดไม่ปรากฏในภาพ
+ingu_sunscreen_shopee_20261117.png,display_price,371,,แสดงแค่ราคาหลังโค้ด มีโค้ดหลายใบ ราคาก่อนโค้ดไม่ปรากฏในภาพ
+ingu_sunscreen_shopee_20261117.png,shop_voucher_thb,,0,ไม่รู้ว่าใบไหนถูกหัก
+innisfree_sunscreen_shopee_20261117.png,display_price,618,,แสดงแค่ราคาหลังโค้ด มีโค้ดหลายใบ ราคาก่อนโค้ดไม่ปรากฏในภาพ
+innisfree_serum_shopee_20261117.png,display_price,427,,แสดงแค่ราคาหลังโค้ด มีโค้ดหลายใบ ราคาก่อนโค้ดไม่ปรากฏในภาพ
+innisfree_cleanser_shopee_20261117.png,display_price,320,,แสดงแค่ราคาหลังโค้ด มีโค้ดหลายใบ ราคาก่อนโค้ดไม่ปรากฏในภาพ
+innisfree_moisturizer_shopee_20261117.png,display_price,950,,แสดงแค่ราคาหลังโค้ด มีโค้ดหลายใบ ราคาก่อนโค้ดไม่ปรากฏในภาพ
+cerave_sunscreen_shopee_20261117.png,list_price,890,,ไม่มีราคาขีดฆ่าในภาพ (ตามที่เลือก)
+cerave_sunscreen_shopee_20261117.png,upsell_mechanic,,none,ช่องว่าง = none
+cerave_sunscreen_lazada_20261117.png,size_ml_g,50,,ขนาดไม่ปรากฏในภาพ (หลักเดียวกับข้อ 2)
+cerave_sunscreen_lazada_20261117.png,shop_voucher_thb,,0,ไม่มีโค้ดร้าน = 0
+cerave_sunscreen_lazada_20261117.png,upsell_mechanic,,none,ช่องว่าง = none
+cerave_sunscreen_tiktok_20261117.png,list_price,890,,ไม่มีราคาขีดฆ่าในภาพ (ตามที่เลือก)
+cerave_sunscreen_tiktok_20261117.png,shop_voucher_thb,,0,ไม่มีโค้ดร้าน = 0
+cerave_sunscreen_tiktok_20261117.png,upsell_mechanic,,none,ช่องว่าง = none
+cerave_serum_shopee_20261117.png,list_price,799,,ไม่มีราคาขีดฆ่าในภาพ (ตามที่เลือก)
+cerave_cleanser_tiktok_20261117.png,upsell_mechanic,,none,ช่องว่าง = none
+cerave_moisturizer_shopee_20261117.png,list_price,690,,ไม่มีราคาขีดฆ่าในภาพ (ตามที่เลือก)
+eucerin_serum_shopee_20261117.png,list_price,2490,,ไม่มีราคาขีดฆ่าในภาพ (ตามที่เลือก)
+ingu_sunscreen_shopee_20261117.png,list_price,550,,ไม่มีราคาขีดฆ่าในภาพ (ตามที่เลือก)
+ingu_sunscreen_shopee_20261117.png,size_ml_g,30,,ขนาดไม่ปรากฏในภาพ (หลักเดียวกับข้อ 2)
+ingu_sunscreen_lazada_20261117.png,list_price,550,,ไม่มีราคาขีดฆ่าในภาพ (ตามที่เลือก)
+ingu_serum_shopee_20261117.png,list_price,890,,ไม่มีราคาขีดฆ่าในภาพ (ตามที่เลือก)
+ingu_serum_tiktok_20261117.png,size_ml_g,30,,ขนาดไม่ปรากฏในภาพ (หลักเดียวกับข้อ 2)
+ingu_cleanser_lazada_20261117.png,list_price,250,,ไม่มีราคาขีดฆ่าในภาพ (ตามที่เลือก)
+innisfree_sunscreen_shopee_20261117.png,list_price,750,,ไม่มีราคาขีดฆ่าในภาพ (ตามที่เลือก)
+innisfree_serum_shopee_20261117.png,list_price,550,,ไม่มีราคาขีดฆ่าในภาพ (ตามที่เลือก)
+innisfree_serum_shopee_20261117.png,min_spend_or_qty,0,,0 ไม่ใช่ยอดขั้นต่ำ
+innisfree_cleanser_shopee_20261117.png,list_price,800,,ไม่มีราคาขีดฆ่าในภาพ (ตามที่เลือก)
+innisfree_moisturizer_shopee_20261117.png,list_price,1200,,ไม่มีราคาขีดฆ่าในภาพ (ตามที่เลือก)

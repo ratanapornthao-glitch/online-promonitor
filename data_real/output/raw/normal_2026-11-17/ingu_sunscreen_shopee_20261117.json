@@ -1,0 +1,23 @@
+{
+  "screenshot_file": "ingu_sunscreen_shopee_20261117.png",
+  "brand_seen": "INGU",
+  "platform_seen": "shopee",
+  "product_name_raw": "INGU Aqua Defense Hybrid Sunscreen SPF 50+ PA++++ Very Water Resistant กันแดดกันน้ำเนื้อบางเบา",
+  "size_ml_g": null,
+  "pack_qty": 1,
+  "list_price": null,
+  "display_price": null,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "฿30 late-delivery voucher",
+  "upsell_mechanic": "none",
+  "upsell_detail": "Shown price ฿371 = ราคาหลังโค้ดส่วนลด. Specification options 30g / 70g, none selected. Shop codes shown: ลด 10%, ลด ฿30, ลด ฿70, ลด ฿150, ลด ฿250",
+  "min_spend_or_qty": null,
+  "gift_with_purchase": null,
+  "confidence": 0.45,
+  "flags": [
+    "price_after_voucher_only",
+    "variant_not_selected",
+    "size_not_visible",
+    "voucher_unclear"
+  ]
+}

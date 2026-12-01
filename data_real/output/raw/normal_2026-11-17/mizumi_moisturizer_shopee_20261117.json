@@ -1,0 +1,20 @@
+{
+  "screenshot_file": "mizumi_moisturizer_shopee_20261117.png",
+  "brand_seen": "MizuMi",
+  "platform_seen": "shopee",
+  "product_name_raw": "MizuMi Moisture Barrier Balance 75g.มอยส์เจอร์ไรเซอร์ 4 ระดับเหมาะกับทุกสภาพผิว ชุ่มชื้น เกลี่ยง่าย เบาผิว ผิวแข็งแรง",
+  "size_ml_g": 75,
+  "pack_qty": 1,
+  "list_price": 890,
+  "display_price": 445,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "VIP Price (สมัครสมาชิก VIP ซื้อได้ในราคา ฿437) - member-only, not counted; free shipping; ฿30 late-delivery voucher",
+  "upsell_mechanic": "gift_threshold",
+  "upsell_detail": "โปรใหญ่บิวตี้ 17-20 พ.ย. 69: FREE GIFT ของแถมมูลค่ารวม 730 (Black Nova Toner Pad + UV Plumping Lip Oil 4g) เมื่อซื้อครบ 1,699 ขึ้นไป. Formula option LV.1-LV.4 not selected",
+  "min_spend_or_qty": 1699,
+  "gift_with_purchase": "Black Nova Toner Pad + UV Plumping Lip Oil 4g (มูลค่ารวม 730) เมื่อซื้อครบ 1,699",
+  "confidence": 0.65,
+  "flags": [
+    "variant_not_selected"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "screenshot_file": "cerave_cleanser_shopee_20261117.png",
+  "brand_seen": "CeraVe",
+  "platform_seen": "shopee",
+  "product_name_raw": "เซราวี CERAVE Foaming Cleanser คลีนซิ่งโฟมทำความสะอาดผิวหน้าและผิวกาย สำหรับผิวมัน 88ml.",
+  "size_ml_g": 88,
+  "pack_qty": 1,
+  "list_price": 290,
+  "display_price": 258,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Flash Sale price; free shipping; ฿30 voucher if delivered late (Shopee)",
+  "upsell_mechanic": "none",
+  "upsell_detail": "Shop code 'ลด ฿50' shown (โค้ดส่วนลดร้านค้า), min spend not visible; price is not labelled after-voucher",
+  "min_spend_or_qty": null,
+  "gift_with_purchase": null,
+  "confidence": 0.75,
+  "flags": [
+    "voucher_unclear"
+  ]
+}

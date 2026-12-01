@@ -1,0 +1,21 @@
+{
+  "screenshot_file": "cerave_moisturizer_shopee_20261117.png",
+  "brand_seen": "CeraVe",
+  "platform_seen": "shopee",
+  "product_name_raw": "เซราวี CERAVE Oil Control Moisturising Gel Cream มอยซ์ เจลครีม ปรับสมดุลผิวมัน 52ml.",
+  "size_ml_g": 52,
+  "pack_qty": 1,
+  "list_price": null,
+  "display_price": null,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Flash Sale; Shopee x CeraVe Super Brand Day banner; free shipping; ฿30 late-delivery voucher",
+  "upsell_mechanic": "gift_threshold",
+  "upsell_detail": "Shown price ฿558 = ราคาหลังโค้ดส่วนลด (after shop code ลด ฿50). Banner (small text) 17-19 พ.ย. 69: 200 ออเดอร์แรก รับฟรีเซรั่ม 5 ชิ้น เมื่อช้อปครบ 700; 20 พ.ย. 69: 300 ออเดอร์แรก รับฟรี Zhang Linghe Walnut Key Ring เมื่อช้อป Cream หรือ Lotion ครบ 999; 270 ออเดอร์แรก รับฟรีกระเป๋า Tote Bag เมื่อช้อปครบ 1,200; โค้ดลดเพิ่ม 750.- เมื่อช้อปครบ 3,500; โค้ดลดเพิ่ม 5% เมื่อช้อปครบ 800",
+  "min_spend_or_qty": 700,
+  "gift_with_purchase": "เซรั่มขนาดทดลอง 5 ชิ้น (ช้อปครบ 700, 200 ออเดอร์แรก)",
+  "confidence": 0.55,
+  "flags": [
+    "price_after_voucher_only",
+    "voucher_unclear"
+  ]
+}

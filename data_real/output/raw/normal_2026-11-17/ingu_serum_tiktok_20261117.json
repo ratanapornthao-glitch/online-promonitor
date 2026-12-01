@@ -1,0 +1,20 @@
+{
+  "screenshot_file": "ingu_serum_tiktok_20261117.png",
+  "brand_seen": "INGU",
+  "platform_seen": "tiktok",
+  "product_name_raw": "INGU Green Tea Retinol Serum Shot อิงกุ เซรั่มเรตินอล",
+  "size_ml_g": null,
+  "pack_qty": 1,
+  "list_price": 890,
+  "display_price": 763.99,
+  "shop_voucher_thb": null,
+  "platform_voucher_note": "Free shipping badge (funder not shown)",
+  "upsell_mechanic": "none",
+  "upsell_detail": null,
+  "min_spend_or_qty": null,
+  "gift_with_purchase": null,
+  "confidence": 0.6,
+  "flags": [
+    "size_not_visible"
+  ]
+}

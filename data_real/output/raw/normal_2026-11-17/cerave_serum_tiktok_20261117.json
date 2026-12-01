@@ -1,0 +1,21 @@
+{
+  "screenshot_file": "cerave_serum_tiktok_20261117.png",
+  "brand_seen": "CeraVe",
+  "platform_seen": "tiktok",
+  "product_name_raw": "เซราวี CERAVE Resurfacing Retinol Serum เรตินอลเซรั่ม 30ml. ผลิตภัณฑ์บำรุงผิวหน้าสำหรับผู้มีปัญหารอยดำรอยสิว",
+  "size_ml_g": 30,
+  "pack_qty": 1,
+  "list_price": 799,
+  "display_price": 760,
+  "shop_voucher_thb": null,
+  "platform_voucher_note": "Banner: new-customer extra discount 50 THB min spend 199; 'ส่วนลด 10%' badge with TikTok logo (funder unclear, not counted). Free shipping badge (funder not shown)",
+  "upsell_mechanic": "gift_threshold",
+  "upsell_detail": "ช้อปกลางเดือน 14-16 พ.ย. 69: ช้อปครบ 899 ฟรี! Dry Touch Fluid Sunscreen 5ml x 5 (300 ออเดอร์แรก)",
+  "min_spend_or_qty": 899,
+  "gift_with_purchase": "Dry Touch Fluid Sunscreen 5ml x 5",
+  "confidence": 0.6,
+  "flags": [
+    "promo_possibly_expired",
+    "voucher_owner_unclear"
+  ]
+}

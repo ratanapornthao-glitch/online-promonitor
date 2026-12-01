@@ -1,0 +1,21 @@
+{
+  "screenshot_file": "innisfree_serum_shopee_20261117.png",
+  "brand_seen": "innisfree",
+  "platform_seen": "shopee",
+  "product_name_raw": "[ ขายดีอันดับ 1 ไซส์ 30 ml ] innisfree Green tea seed serum 30ml อินนิสฟรี เซรั่มชาเขียว เติมความชุ่มชื้น ผิวแข็งแรง",
+  "size_ml_g": 30,
+  "pack_qty": 1,
+  "list_price": null,
+  "display_price": null,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Flash Sale; free shipping; ฿30 late-delivery voucher",
+  "upsell_mechanic": "none",
+  "upsell_detail": "Shown price ฿427 = ราคาหลังโค้ดส่วนลด. Shop codes: ลด 50%, ลด ฿40, ลด ฿70, ลด ฿140, ลด ฿230",
+  "min_spend_or_qty": null,
+  "gift_with_purchase": null,
+  "confidence": 0.55,
+  "flags": [
+    "price_after_voucher_only",
+    "voucher_unclear"
+  ]
+}

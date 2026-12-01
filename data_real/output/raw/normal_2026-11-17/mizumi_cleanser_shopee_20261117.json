@@ -1,0 +1,18 @@
+{
+  "screenshot_file": "mizumi_cleanser_shopee_20261117.png",
+  "brand_seen": "MizuMi",
+  "platform_seen": "shopee",
+  "product_name_raw": "MizuMi pH Balancing Facial Cleanser 100 ml. เจลล้างหน้า pH ผิวเฟรช เนื้อโฟมละเอียด ผิวนุ่มชุ่มชื้น ไม่แห้งตึง",
+  "size_ml_g": 100,
+  "pack_qty": 1,
+  "list_price": 290,
+  "display_price": 195,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "VIP Price (สมัครสมาชิก VIP ซื้อได้ในราคา ฿185) - member-only, not counted; free shipping; ฿30 late-delivery voucher",
+  "upsell_mechanic": "gift_threshold",
+  "upsell_detail": "โปรใหญ่บิวตี้ 17-20 พ.ย. 69: FREE GIFT ของแถมมูลค่ารวม 730 (Black Nova Toner Pad + UV Plumping Lip Oil 4g) เมื่อซื้อครบ 1,699 ขึ้นไป",
+  "min_spend_or_qty": 1699,
+  "gift_with_purchase": "Black Nova Toner Pad + UV Plumping Lip Oil 4g (มูลค่ารวม 730) เมื่อซื้อครบ 1,699",
+  "confidence": 0.8,
+  "flags": []
+}

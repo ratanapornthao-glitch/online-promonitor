@@ -1,0 +1,20 @@
+{
+  "screenshot_file": "eucerin_serum_shopee_20261117.png",
+  "brand_seen": "Eucerin",
+  "platform_seen": "shopee",
+  "product_name_raw": "Eucerin HYALURON-FILLER +LONGEVITY EPICELLINE SERUM 30ML เซรั่มลดเลือนริ้วรอย",
+  "size_ml_g": 30,
+  "pack_qty": 1,
+  "list_price": null,
+  "display_price": 2490,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "free shipping; ฿30 late-delivery voucher",
+  "upsell_mechanic": "none",
+  "upsell_detail": "Shop code 'ลด 5%' shown (โค้ดส่วนลดร้านค้า), min spend/cap not visible",
+  "min_spend_or_qty": null,
+  "gift_with_purchase": null,
+  "confidence": 0.75,
+  "flags": [
+    "voucher_unclear"
+  ]
+}

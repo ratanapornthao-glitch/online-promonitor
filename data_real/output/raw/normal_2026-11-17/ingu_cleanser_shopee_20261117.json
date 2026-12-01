@@ -1,0 +1,20 @@
+{
+  "screenshot_file": "ingu_cleanser_shopee_20261117.png",
+  "brand_seen": "INGU",
+  "platform_seen": "shopee",
+  "product_name_raw": "INGU Hydrating Gentle Cleanser + Biome Balance คลีนเซอร์ล้างหน้าสูตร Biome Balance สำหรับคนผิวแพ้ง่าย",
+  "size_ml_g": 30,
+  "pack_qty": 1,
+  "list_price": 250,
+  "display_price": 179,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "฿30 late-delivery voucher",
+  "upsell_mechanic": "none",
+  "upsell_detail": "Multiple shop codes shown: ลด 10%, ลด ฿30, ลด ฿70, ลด ฿150, ลด ฿250 (min spend not visible). Variant 30ml selected (options 30ml/100ml/250ml)",
+  "min_spend_or_qty": null,
+  "gift_with_purchase": null,
+  "confidence": 0.7,
+  "flags": [
+    "voucher_unclear"
+  ]
+}

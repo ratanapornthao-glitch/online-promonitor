@@ -1,0 +1,21 @@
+{
+  "screenshot_file": "ingu_serum_shopee_20261117.png",
+  "brand_seen": "INGU",
+  "platform_seen": "shopee",
+  "product_name_raw": "INGU Green Tea Retinol Serum Shot เรตินอล เซรั่ม 30 ml",
+  "size_ml_g": 30,
+  "pack_qty": 1,
+  "list_price": null,
+  "display_price": null,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "฿30 late-delivery voucher",
+  "upsell_mechanic": "none",
+  "upsell_detail": "Shown price ฿707 = ราคาหลังโค้ดส่วนลด. Shop codes shown: ลด 10%, ลด ฿30, ลด ฿70, ลด ฿150, ลด ฿250; which one applied not visible",
+  "min_spend_or_qty": null,
+  "gift_with_purchase": null,
+  "confidence": 0.55,
+  "flags": [
+    "price_after_voucher_only",
+    "voucher_unclear"
+  ]
+}

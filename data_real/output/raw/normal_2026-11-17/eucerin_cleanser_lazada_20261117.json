@@ -1,0 +1,18 @@
+{
+  "screenshot_file": "eucerin_cleanser_lazada_20261117.png",
+  "brand_seen": "Eucerin",
+  "platform_seen": "lazada",
+  "product_name_raw": "Eucerin Dermopure Clinical Amino Cleansing Foam 150ml",
+  "size_ml_g": 150,
+  "pack_qty": 1,
+  "list_price": 700,
+  "display_price": 630,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Promotions chip: ฿150 (funder/conditions not shown); LazFlash banner (ends in 23:30:03)",
+  "upsell_mechanic": "gift_threshold",
+  "upsell_detail": "11.11 เซลใหญ่แห่งปี 10 พ.ย. 69 - 17 พ.ย. 69 ลดสูงสุด 50%; ต่อที่ 1: เมื่อช้อปครบ 2,500.- ฟรี เซรั่มกันแดด 5 มล (มูลค่า 1,320.-) หรือ เมื่อช้อปครบ 3,500.- ฟรี โลชั่น 200 มล (มูลค่า 520.-); ต่อที่ 2: ลดสูงสุด 150.- / 175.- / 225.- (spend thresholds for each tier are in small text, not clearly legible)",
+  "min_spend_or_qty": 2500,
+  "gift_with_purchase": "เมื่อช้อปครบ 2,500 ฟรี เซรั่มกันแดด 5 มล / ช้อปครบ 3,500 ฟรี โลชั่น 200 มล (จำนวนจำกัด)",
+  "confidence": 0.55,
+  "flags": ["voucher_owner_unclear", "threshold_unclear"]
+}

@@ -1,0 +1,22 @@
+{
+  "screenshot_file": "innisfree_cleanser_shopee_20261117.png",
+  "brand_seen": "innisfree",
+  "platform_seen": "shopee",
+  "product_name_raw": "Innisfree Green Tea Cleansing Foam 150g โฟมชาเขียว สำหรับผิวแห้ง",
+  "size_ml_g": 150,
+  "pack_qty": 1,
+  "list_price": null,
+  "display_price": null,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Flash Sale; Shopee ทุกวันที่ 15 / Mid Month banner (ลดสูงสุด 50%, คูปองลดสูงสุด 230); free shipping; ฿30 late-delivery voucher",
+  "upsell_mechanic": "gift_threshold",
+  "upsell_detail": "Shown price ฿320 = ราคาหลังโค้ดส่วนลด. Options '1 แถม 1' / 'ชิ้นเดียว', none selected. Mid Month 15-20 พ.ย. 69: รับฟรี 1 ชิ้น เมื่อช้อปครบ 700 (มูลค่า 70); รับฟรี 4 ชิ้น เมื่อช้อปครบ 1,300 (มูลค่า 330); รับฟรี 7 ชิ้น (threshold cut off, มูลค่า 1,530). Shop codes: ลด 50%, ลด ฿40, ลด ฿70, ลด ฿140, ลด ฿230",
+  "min_spend_or_qty": 700,
+  "gift_with_purchase": "รับฟรี 1 ชิ้น (มูลค่า 70) เมื่อช้อปครบ 700",
+  "confidence": 0.45,
+  "flags": [
+    "price_after_voucher_only",
+    "variant_not_selected",
+    "voucher_unclear"
+  ]
+}

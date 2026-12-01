@@ -1,0 +1,18 @@
+{
+  "screenshot_file": "innisfree_moisturizer_lazada_20261117.png",
+  "brand_seen": "INNISFREE",
+  "platform_seen": "lazada",
+  "product_name_raw": "[Buy 2, Get 40% Off] Innisfree Black Tea Youth Enhancing Cream 50 Ml. Innisfree Black Tea Youth Enhancing 50 Ml. Resetting Cream for Tired Skin, a Cream That Helps Fight Wrinkles and Revitalizes.",
+  "size_ml_g": 50,
+  "pack_qty": 1,
+  "list_price": 1200,
+  "display_price": 950,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Promotions chip: ฿140 (funder/conditions not shown); Mid-Month Brands Sale 14-17 Nov; banner: ลดสูงสุด 50% คูปองลดสูงสุด 230.-",
+  "upsell_mechanic": "multi_buy",
+  "upsell_detail": "[Buy 2, Get 40% Off] (title); also banner MID MONTH 15-19 พ.ย. 69: รับฟรี 1 ชิ้น เมื่อช้อปครบ 700.-; รับฟรี 4 ชิ้น เมื่อช้อปครบ 1,300.-; รับฟรี 7 ชิ้น เมื่อช้อปครบ 1,700.-",
+  "min_spend_or_qty": 2,
+  "gift_with_purchase": "รับฟรี 1/4/7 ชิ้น เมื่อช้อปครบ 700/1,300/1,700",
+  "confidence": 0.55,
+  "flags": ["voucher_owner_unclear"]
+}

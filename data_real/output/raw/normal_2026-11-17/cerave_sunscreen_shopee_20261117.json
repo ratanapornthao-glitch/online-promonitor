@@ -1,0 +1,20 @@
+{
+  "screenshot_file": "cerave_sunscreen_shopee_20261117.png",
+  "brand_seen": "CeraVe",
+  "platform_seen": "shopee",
+  "product_name_raw": "CeraVe Invisible Dry Touch Fluid SunScreen SPF50เซราวี อินวิซิเบิ้ล ดราย ทัช ฟลูอิด ซันสกรีน",
+  "size_ml_g": 50,
+  "pack_qty": 1,
+  "list_price": null,
+  "display_price": null,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "free shipping; ฿30 late-delivery voucher",
+  "upsell_mechanic": "none",
+  "upsell_detail": "Shown price ฿751 = ราคาหลังโค้ดส่วนลด (after shop code ลด ฿50)",
+  "min_spend_or_qty": null,
+  "gift_with_purchase": null,
+  "confidence": 0.6,
+  "flags": [
+    "price_after_voucher_only"
+  ]
+}

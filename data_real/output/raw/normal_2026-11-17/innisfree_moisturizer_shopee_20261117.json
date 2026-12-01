@@ -1,0 +1,21 @@
+{
+  "screenshot_file": "innisfree_moisturizer_shopee_20261117.png",
+  "brand_seen": "innisfree",
+  "platform_seen": "shopee",
+  "product_name_raw": "innisfree Black Tea Youth Cream 50 ml อินนิสฟรี ครีมชาดำเชจู ฟื้นฟูผิวอ่อนล้า หน้าเฟิร์มกระชับ",
+  "size_ml_g": 50,
+  "pack_qty": 1,
+  "list_price": null,
+  "display_price": null,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Shopee ทุกวันที่ 15 / Mid Month banner (ลดสูงสุด 50%, คูปองลดสูงสุด 230); free shipping; ฿30 late-delivery voucher",
+  "upsell_mechanic": "multi_buy",
+  "upsell_detail": "Bundle Deals: ซื้อ 2 ชิ้น ลด 10%. Shown price ฿950 = ราคาหลังโค้ดส่วนลด. Formula 'ชิ้นเดียว' selected. Mid Month 15-20 พ.ย. 69 gifts: รับฟรี 1 ชิ้น ช้อปครบ 700 (มูลค่า 70); รับฟรี 4 ชิ้น ช้อปครบ 1,300 (มูลค่า 330); รับฟรี 7 ชิ้น (มูลค่า 1,530, threshold cut off). Shop codes: ลด ฿70, ลด ฿40, ลด 50%, ลด ฿140, ลด ฿230",
+  "min_spend_or_qty": 2,
+  "gift_with_purchase": "รับฟรี 1 ชิ้น (มูลค่า 70) เมื่อช้อปครบ 700",
+  "confidence": 0.55,
+  "flags": [
+    "price_after_voucher_only",
+    "voucher_unclear"
+  ]
+}

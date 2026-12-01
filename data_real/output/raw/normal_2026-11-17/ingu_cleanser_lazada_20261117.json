@@ -1,0 +1,18 @@
+{
+  "screenshot_file": "ingu_cleanser_lazada_20261117.png",
+  "brand_seen": "Ingu",
+  "platform_seen": "lazada",
+  "product_name_raw": "(New Formula) Ingu Hydrating Gentle Cleanser + Biome Balance Cleanser for Facial Cleansing with Biome Balance Formula for People with Sensitive Skin. with Gentle Cleansing Agents, and Also Helps Maintain Moisture.",
+  "size_ml_g": 30,
+  "pack_qty": 1,
+  "list_price": null,
+  "display_price": 250,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Promotions chip: ฿30 (funder/conditions not shown); Mid-Month Brands Sale 14-17 Nov banner. Page 'Brand:' field shows 'New Arrivals' (image shows INGU Official Store)",
+  "upsell_mechanic": "none",
+  "upsell_detail": null,
+  "min_spend_or_qty": null,
+  "gift_with_purchase": null,
+  "confidence": 0.65,
+  "flags": ["voucher_owner_unclear"]
+}

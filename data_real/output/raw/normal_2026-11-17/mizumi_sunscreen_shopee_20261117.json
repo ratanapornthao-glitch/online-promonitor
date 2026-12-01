@@ -1,0 +1,20 @@
+{
+  "screenshot_file": "mizumi_sunscreen_shopee_20261117.png",
+  "brand_seen": "MizuMi",
+  "platform_seen": "shopee",
+  "product_name_raw": "[1 หลอด] MizuMi UV Water Serum SPF50+ PA++++ 40g No.1 Best Selling Sunscreen เซรั่มกันแดด บางเบา ไม่อุดตัน ปกป้องสูงสุด",
+  "size_ml_g": 40,
+  "pack_qty": 1,
+  "list_price": 890,
+  "display_price": 519,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "VIP Price (สมัครสมาชิก VIP ซื้อได้ในราคา ฿513) - member-only, not counted; free shipping; ฿30 late-delivery voucher",
+  "upsell_mechanic": "gift_threshold",
+  "upsell_detail": "โปรใหญ่บิวตี้ 17-20 พ.ย. 69: FREE GIFT ของแถมมูลค่ารวม 730 (Black Nova Toner Pad + UV Plumping Lip Oil 4g) เมื่อซื้อครบ 1,699 ขึ้นไป. Option 'กันแดดฟ้า1' / 'กันแดดฟ้า-1' not selected",
+  "min_spend_or_qty": 1699,
+  "gift_with_purchase": "Black Nova Toner Pad + UV Plumping Lip Oil 4g (มูลค่ารวม 730) เมื่อซื้อครบ 1,699",
+  "confidence": 0.65,
+  "flags": [
+    "variant_not_selected"
+  ]
+}

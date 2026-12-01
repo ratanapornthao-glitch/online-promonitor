@@ -1,0 +1,18 @@
+{
+  "screenshot_file": "cerave_serum_lazada_20261117.png",
+  "brand_seen": "CeraVe",
+  "platform_seen": "lazada",
+  "product_name_raw": "เซราวี CERAVE Resurfacing Retinol Serum เรตินอลเซรั่ม ลดเลือนรอยดำสิว 30ml.",
+  "size_ml_g": 30,
+  "pack_qty": 1,
+  "list_price": 799,
+  "display_price": 712.95,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Promotions chip: 3% OFF (funder/conditions not shown); Mid-Month Brands Sale 14-17 Nov",
+  "upsell_mechanic": "gift_threshold",
+  "upsell_detail": "200 ออเดอร์แรก ช้อปครบ 1,300.- รับฟรี 6 ชิ้น! กันแดดและคลีนเซอร์ขนาดทดลอง (มูลค่า 265.-); ลดเพิ่มเวลาจำกัด 100.- เมื่อช้อปขั้นต่ำ 1,500.-",
+  "min_spend_or_qty": 1300,
+  "gift_with_purchase": "กันแดดและคลีนเซอร์ขนาดทดลอง 6 ชิ้น (มูลค่า 265.-) เมื่อช้อปครบ 1,300 (200 ออเดอร์แรก)",
+  "confidence": 0.6,
+  "flags": ["voucher_owner_unclear"]
+}

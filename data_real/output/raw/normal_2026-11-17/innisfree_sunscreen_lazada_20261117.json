@@ -1,0 +1,18 @@
+{
+  "screenshot_file": "innisfree_sunscreen_lazada_20261117.png",
+  "brand_seen": "INNISFREE",
+  "platform_seen": "lazada",
+  "product_name_raw": "Innisfree Hyaluron Moist Sunscreen Spf50+Pa4+ (50 ml) Innisfree Hyaluron Moist Sunscreen Spf50+Pa4+ 50 Ml.",
+  "size_ml_g": 50,
+  "pack_qty": 1,
+  "list_price": 750,
+  "display_price": 638,
+  "shop_voucher_thb": 0,
+  "platform_voucher_note": "Promotions chip: ฿70 (funder/conditions not shown); Mid-Month Brands Sale 14-17 Nov; banner: ลดสูงสุด 50% คูปองลดสูงสุด 230.-",
+  "upsell_mechanic": "gift_threshold",
+  "upsell_detail": "MID MONTH 15-19 พ.ย. 69: รับฟรี 1 ชิ้น เมื่อช้อปครบ 700.- (มูลค่า 70); รับฟรี 4 ชิ้น เมื่อช้อปครบ 1,300.- (มูลค่า 330); รับฟรี 7 ชิ้น เมื่อช้อปครบ 1,700.- (มูลค่า 1530)",
+  "min_spend_or_qty": 700,
+  "gift_with_purchase": "รับฟรี 1/4/7 ชิ้น เมื่อช้อปครบ 700/1,300/1,700",
+  "confidence": 0.6,
+  "flags": ["voucher_owner_unclear"]
+}
