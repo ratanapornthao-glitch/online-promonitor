@@ -48,6 +48,7 @@ A human checks low-confidence rows before analysis. The Streamlit dashboard show
 | --- | --- |
 | Literature Review (existing solutions, pros/cons, why this approach) | [docs/literature_review.md](docs/literature_review.md) |
 | Methodology & Results (blind test: accuracy, time to insight, insights found) | [docs/results.md](docs/results.md) |
+| Measurable goals (A1), Guardrails & failure modes (A5), Cost & latency (A6) | [docs/guardrails_and_cost.md](docs/guardrails_and_cost.md) |
 | Real-data pilot (how to collect and label real screenshots) | [docs/real_data_pilot.md](docs/real_data_pilot.md) |
 
 ## How to run
