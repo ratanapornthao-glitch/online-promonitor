@@ -1,0 +1,61 @@
+﻿screenshot_file,campaign_name,platform,size_ml_g,list_price,display_price,shop_voucher_thb,upsell_mechanic,min_spend_or_qty,verified,needs_recapture,notes
+cerave_sunscreen_shopee_20261117.png,normal_2026-11-17,shopee,50,,801,50,none,,,,"ภาพแสดงแค่ ""ราคาหลังโค้ด"" ฿751 + โค้ดร้าน ลด ฿50 → ราคาก่อนโค้ด 801 คำนวณเอง (ไม่แสดงในภาพ) ไม่มีราคาขีดฆ่า"
+cerave_sunscreen_lazada_20261117.png,normal_2026-11-17,lazada,,890,750.78,0,none,,,,ขนาดไม่แสดงในชื่อ/ภาพ (Shopee บอก 50 ml) | Promotions 3% OFF ไม่รู้ผู้ออก | LazFlash
+cerave_sunscreen_tiktok_20261117.png,normal_2026-11-17,tiktok,50,,890,0,none,,,,ไม่มีราคาขีดฆ่า
+cerave_serum_shopee_20261117.png,normal_2026-11-17,shopee,30,,709,50,gift_threshold,700,,,"ภาพแสดงแค่ ""ราคาหลังโค้ด"" ฿659 + โค้ดร้าน ลด ฿50 → ก่อนโค้ด 709 คำนวณเอง | Flash Sale | แบนเนอร์: ครบ 700 รับฟรีเซรั่ม 5 ชิ้น (200 ออเดอร์แรก), โค้ดลดเพิ่ม 750 เมื่อครบ 3,500, 5% เมื่อครบ 800 (ไม่ชัดว่าใครออก)"
+cerave_serum_lazada_20261117.png,normal_2026-11-17,lazada,30,799,712.95,0,gift_threshold,1300,,,"Promotions 3% OFF ไม่รู้ผู้ออก | แบนเนอร์: ครบ 1,300 รับฟรี 6 ชิ้น (200 ออเดอร์แรก) และลดเพิ่มเฉพาะร้าน 100 เมื่อขั้นต่ำ 1,500"
+cerave_serum_tiktok_20261117.png,normal_2026-11-17,tiktok,30,799,760,0,gift_threshold,899,,,แบนเนอร์: ครบ 899 ฟรีกันแดด 5ml x5 (300 ออเดอร์แรก) | คูปองลูกค้าใหม่ 50 ขั้นต่ำ 199 (ไม่ชัดว่าใครออก) | ป้ายส่วนลด 10% TikTok (แพลตฟอร์ม)
+cerave_cleanser_shopee_20261117.png,normal_2026-11-17,shopee,88,290,258,0,none,,,,Flash Sale | มีโค้ดร้าน ลด ฿50 แต่ราคาไม่ได้หักโค้ด (น่าจะมีขั้นต่ำ ไม่ใช้กับ 1 ชิ้น) รุ่น Foaming Cleanser (Lazada เป็นคนละรุ่น)
+cerave_cleanser_lazada_20261117.png,normal_2026-11-17,lazada,88,290,267,0,none,,,yes,⚠️ คนละรุ่นกับ Shopee/TikTok (Blemish Control Cleanser vs Foaming Cleanser) ควรแคปใหม่เป็น Foaming Cleanser 88ml | Promotions 3% OFF ไม่รู้ผู้ออก
+cerave_cleanser_tiktok_20261117.png,normal_2026-11-17,tiktok,88,290,267,0,none,,,,เลือกตัวเลือก 88ml | Foaming Cleanser
+cerave_moisturizer_shopee_20261117.png,normal_2026-11-17,shopee,52,,608,50,gift_threshold,700,,,"ภาพแสดงแค่ ""ราคาหลังโค้ด"" ฿558 + โค้ดร้าน ลด ฿50 → ก่อนโค้ด 608 คำนวณเอง | Flash Sale | แบนเนอร์เดียวกับเซรั่ม (ครบ 700 รับของแถม)"
+cerave_moisturizer_lazada_20261117.png,normal_2026-11-17,lazada,52,690,600,0,gift_threshold,1300,,,"LazFlash | Promotions 3% OFF ไม่รู้ผู้ออก | แบนเนอร์: ครบ 1,300 รับฟรี 6 ชิ้น และลดเพิ่ม 100 เมื่อขั้นต่ำ 1,500"
+cerave_moisturizer_tiktok_20261117.png,normal_2026-11-17,tiktok,52,690,640,0,gift_threshold,899,,,แบนเนอร์: ครบ 899 ฟรีกันแดด 5ml x5 | คูปองลูกค้าใหม่ 50 ขั้นต่ำ 199 (ไม่ชัดว่าใครออก) | ป้าย 10% TikTok (แพลตฟอร์ม)
+eucerin_sunscreen_shopee_20261117.png,normal_2026-11-17,shopee,50,1200,1140,0,none,,,,มีโค้ดร้าน ลด 5% แต่ราคาไม่ได้หักโค้ด (น่าจะมีขั้นต่ำ)
+eucerin_sunscreen_lazada_20261117.png,normal_2026-11-17,lazada,50,1200,1080,0,spend_x_save_y,,,,"LazFlash | Promotions ฿150 ไม่รู้ผู้ออก/เงื่อนไข | แบนเนอร์ 11.11: ลดสูงสุด 150/175/225 ตามยอดซื้อ (ตัวเลขขั้นต่ำเล็ก อ่านไม่ชัด กรุณาเติม) + ครบ 2,500 ฟรีเซรั่ม 5ml, ครบ 3,500 ฟรีโลชั่น 200ml"
+eucerin_sunscreen_tiktok_20261117.png,normal_2026-11-17,tiktok,50,1200,1080,0,none,,,,
+eucerin_serum_shopee_20261117.png,normal_2026-11-17,shopee,30,,2490,0,none,,,,ไม่มีราคาขีดฆ่า | มีโค้ดร้าน ลด 5% แต่ราคาไม่ได้หักโค้ด
+eucerin_serum_lazada_20261117.png,normal_2026-11-17,lazada,30,2490,2091,0,spend_x_save_y,,,,"LazFlash | Promotions ฿175 ไม่รู้ผู้ออก/เงื่อนไข | แบนเนอร์ 11.11 เดียวกับกันแดด (ลดสูงสุด 150/175/225 ตามยอด, ขั้นต่ำอ่านไม่ชัด กรุณาเติม)"
+eucerin_serum_tiktok_20261117.png,normal_2026-11-17,tiktok,30,2490,2241,0,none,,,,
+eucerin_cleanser_shopee_20261117.png,normal_2026-11-17,shopee,150,700,665,0,none,,,,มีโค้ดร้าน ลด 5% แต่ราคาไม่ได้หักโค้ด
+eucerin_cleanser_lazada_20261117.png,normal_2026-11-17,lazada,150,700,630,0,spend_x_save_y,,,,LazFlash | ชื่อบอก 150ml แต่ตัวเลือกบอก 150 g | Promotions ฿150 ไม่รู้ผู้ออก/เงื่อนไข | แบนเนอร์ 11.11 (ลดสูงสุด 150/175/225 ตามยอด ขั้นต่ำอ่านไม่ชัด กรุณาเติม)
+eucerin_cleanser_tiktok_20261117.png,normal_2026-11-17,tiktok,150,700,630,0,none,,,,
+eucerin_moisturizer_shopee_20261117.png,normal_2026-11-17,shopee,50,950,903,0,none,,,,มีโค้ดร้าน ลด 5% แต่ราคาไม่ได้หักโค้ด
+eucerin_moisturizer_lazada_20261117.png,normal_2026-11-17,lazada,50,950,855,0,spend_x_save_y,,,,LazFlash | Promotions ฿150 ไม่รู้ผู้ออก/เงื่อนไข | แบนเนอร์ 11.11 (ลดสูงสุด 150/175/225 ตามยอด ขั้นต่ำอ่านไม่ชัด กรุณาเติม)
+eucerin_moisturizer_tiktok_20261117.png,normal_2026-11-17,tiktok,50,950,855,0,none,,,,
+ingu_sunscreen_shopee_20261117.png,normal_2026-11-17,shopee,,,,,none,,,yes,"⚠️ ยังไม่ได้เลือกตัวเลือก (30g / 70g) ราคาไม่รู้ว่าของขนาดไหน ควรแคปใหม่ | แสดงแค่ ""ราคาหลังโค้ด"" ฿371 | โค้ดร้านหลายใบ (10%, 30, 70, 150, 250) ไม่รู้ใบไหนถูกหัก"
+ingu_sunscreen_lazada_20261117.png,normal_2026-11-17,lazada,30,,550,0,none,,,,เลือกตัวเลือก 30g | ไม่มีราคาขีดฆ่า | Promotions ฿30 ไม่รู้ผู้ออก/เงื่อนไข
+ingu_sunscreen_tiktok_20261117.png,normal_2026-11-17,tiktok,30,550,490,0,none,,,,เลือกตัวเลือก 30g
+ingu_serum_shopee_20261117.png,normal_2026-11-17,shopee,30,,,,none,,,,"แสดงแค่ ""ราคาหลังโค้ด"" ฿707 | โค้ดร้านหลายใบ (10%, 30, 70, 150, 250) ไม่รู้ใบไหนถูกหัก จึงหาราคาก่อนโค้ดไม่ได้"
+ingu_serum_lazada_20261117.png,normal_2026-11-17,lazada,30,890,860,0,none,,,,Promotions ฿70 ไม่รู้ผู้ออก/เงื่อนไข
+ingu_serum_tiktok_20261117.png,normal_2026-11-17,tiktok,,890,763.99,0,none,,,,ขนาดไม่แสดงในชื่อ/ภาพ (แพลตฟอร์มอื่นบอก 30 ml)
+ingu_cleanser_shopee_20261117.png,normal_2026-11-17,shopee,30,250,179,0,none,,,,"เลือกตัวเลือก 30ml | โค้ดร้านหลายใบ (10%, 30, 70, 150, 250) แต่ราคาไม่ได้หักโค้ด"
+ingu_cleanser_lazada_20261117.png,normal_2026-11-17,lazada,30,,250,0,none,,,,เลือกตัวเลือก 30ml | ไม่มีราคาขีดฆ่า | Promotions ฿30 ไม่รู้ผู้ออก/เงื่อนไข
+ingu_cleanser_tiktok_20261117.png,normal_2026-11-17,tiktok,30,250,163.99,0,none,,,,เลือกตัวเลือก 30ml
+ingu_moisturizer_shopee_20261117.png,normal_2026-11-17,shopee,20,420,259,0,none,,,,เลือกตัวเลือก 20ml | โค้ดร้านหลายใบ แต่ราคาไม่ได้หักโค้ด
+ingu_moisturizer_lazada_20261117.png,normal_2026-11-17,lazada,20,840,420,0,bundle,2,,yes,"⚠️ ชื่อสินค้า ""1 Get 1 Free (8–13 พ.ย.)"" หมดเขตแล้วแต่ยังแสดง | รูป 2 หลอด ราคาเต็ม 840 = 2×420 ไม่ชัดว่าได้ 1 หรือ 2 ชิ้น (pack_qty) | Promotions ฿70 ไม่รู้ผู้ออก/เงื่อนไข"
+ingu_moisturizer_tiktok_20261117.png,normal_2026-11-17,tiktok,20,420,242.99,0,none,,,,เลือกตัวเลือก 20ml
+innisfree_sunscreen_shopee_20261117.png,normal_2026-11-17,shopee,50,,,,multi_buy,2,,,"แสดงแค่ ""ราคาหลังโค้ด"" ฿618 | โค้ดร้านหลายใบ (50%, 40, 70, 140, 230) ไม่รู้ใบไหนถูกหัก | Bundle Deals: ซื้อ 2 ชิ้น ลด 15% | แบนเนอร์: ครบ 700 ฟรี 1 ชิ้น, 1,300 ฟรี 4 ชิ้น"
+innisfree_sunscreen_lazada_20261117.png,normal_2026-11-17,lazada,50,750,638,0,gift_threshold,700,,,"Promotions ฿70 ไม่รู้ผู้ออก/เงื่อนไข | แบนเนอร์: ครบ 700 ฟรี 1 ชิ้น, 1,300 ฟรี 4 ชิ้น, 1,700 ฟรี 7 ชิ้น | คูปองลดสูงสุด 230"
+innisfree_sunscreen_tiktok_20261117.png,normal_2026-11-17,tiktok,50,750,637,0,multi_buy,2,,yes,"⚠️ แบนเนอร์ ""BUY2 SAVE 30%"" และของแถม 700/1,399/1,999 ระบุวันที่ 21 มิ.ย.–3 ก.ค. 69 (หมดอายุแล้ว) ทีมตัดสินว่ายังนับหรือไม่"
+innisfree_serum_shopee_20261117.png,normal_2026-11-17,shopee,30,,,,none,,,,"Flash Sale | แสดงแค่ ""ราคาหลังโค้ด"" ฿427 | โค้ดร้านหลายใบ (50%, 40, 70, 140, 230) ไม่รู้ใบไหนถูกหัก"
+innisfree_serum_lazada_20261117.png,normal_2026-11-17,lazada,30,550,468,0,gift_threshold,700,,,"Promotions ฿70 ไม่รู้ผู้ออก/เงื่อนไข | แบนเนอร์: ครบ 700 ฟรี 1 ชิ้น, 1,300 ฟรี 4 ชิ้น, 1,700 ฟรี 7 ชิ้น"
+innisfree_serum_tiktok_20261117.png,normal_2026-11-17,tiktok,30,550,467,0,none,,,,
+innisfree_cleanser_shopee_20261117.png,normal_2026-11-17,shopee,150,,,,none,,,yes,"⚠️ ยังไม่ได้เลือกตัวเลือก (""1 แถม 1"" / ""ชิ้นเดียว"") ควรแคปใหม่ | Flash Sale | แสดงแค่ ""ราคาหลังโค้ด"" ฿320 | โค้ดร้านหลายใบ | แบนเนอร์: ครบ 700/1,300 รับของแถม"
+innisfree_cleanser_lazada_20261117.png,normal_2026-11-17,lazada,150,800,624,0,gift_threshold,700,,yes,"⚠️ ตัวเลือกที่เลือกอยู่คือ ""Foam X2"" (2 ชิ้น) ไม่ใช่ 1 ชิ้น ควรเลือก ""150 g. (1ชิ้น)"" แล้วแคปใหม่ | LazFlash | Promotions ฿70 ไม่รู้ผู้ออก | แบนเนอร์: ครบ 700/1,300/1,700 รับของแถม"
+innisfree_cleanser_tiktok_20261117.png,normal_2026-11-17,tiktok,150,400,356,0,gift_threshold,600,,,"แบนเนอร์ 13–18, 20 พ.ย.: ครบ 600 ฟรี 1 ชิ้น, 1,100 ฟรี 3, 1,600 ฟรี 7, 2,000 ฟรี 10 | ชื่อบอก 150 g ตัวเลือกบอก 150ML"
+innisfree_moisturizer_shopee_20261117.png,normal_2026-11-17,shopee,50,,,,multi_buy,2,,,"เลือก ""ชิ้นเดียว"" | แสดงแค่ ""ราคาหลังโค้ด"" ฿950 | โค้ดร้านหลายใบ (70, 40, 50%, 140, 230) ไม่รู้ใบไหนถูกหัก | Bundle Deals: ซื้อ 2 ชิ้น ลด 10% | แบนเนอร์: ครบ 700/1,300 รับของแถม"
+innisfree_moisturizer_lazada_20261117.png,normal_2026-11-17,lazada,50,1200,950,0,multi_buy,2,,,"ชื่อสินค้า ""[Buy 2, Get 40% Off]"" | Promotions ฿140 ไม่รู้ผู้ออก/เงื่อนไข | แบนเนอร์: ครบ 700/1,300/1,700 รับของแถม"
+innisfree_moisturizer_tiktok_20261117.png,normal_2026-11-17,tiktok,50,1200,970,0,gift_threshold,600,,,"แบนเนอร์ 13–18, 20 พ.ย.: ครบ 600 ฟรี 1 ชิ้น, 1,100 ฟรี 3, 1,600 ฟรี 7, 2,000 ฟรี 10"
+mizumi_sunscreen_shopee_20261117.png,normal_2026-11-17,shopee,40,890,519,0,gift_threshold,1699,,yes,"VIP Price 513 (เฉพาะสมาชิก ไม่นับ) | ⚠️ ยังไม่ได้เลือกตัวเลือก (กันแดดฟ้า1 / กันแดดฟ้า-1) | แบนเนอร์: FREE GIFT เมื่อซื้อครบ 1,699"
+mizumi_sunscreen_lazada_20261117.png,normal_2026-11-17,lazada,40,890,479,0,gift_threshold,1699,,,"LazFlash | Promotions 20% OFF ไม่รู้ผู้ออก/เงื่อนไข | แบนเนอร์: Free Gift เมื่อซื้อครบ 1,699"
+mizumi_sunscreen_tiktok_20261117.png,normal_2026-11-17,tiktok,40,890,400.95,0,none,,,,ราคามีเศษสตางค์
+mizumi_serum_shopee_20261117.png,normal_2026-11-17,shopee,30,1780,890,0,gift_threshold,1699,,,"VIP Price 873 (เฉพาะสมาชิก ไม่นับ) | แบนเนอร์: FREE GIFT เมื่อซื้อครบ 1,699"
+mizumi_serum_lazada_20261117.png,normal_2026-11-17,lazada,30,1780,879,0,gift_threshold,1699,,,"LazFlash | Promotions 20% OFF ไม่รู้ผู้ออก/เงื่อนไข | แบนเนอร์: Free Gift เมื่อซื้อครบ 1,699"
+mizumi_serum_tiktok_20261117.png,normal_2026-11-17,tiktok,30,1780,890,0,none,,,,
+mizumi_cleanser_shopee_20261117.png,normal_2026-11-17,shopee,100,290,195,0,gift_threshold,1699,,,"VIP Price 185 (เฉพาะสมาชิก ไม่นับ) | แบนเนอร์: FREE GIFT เมื่อซื้อครบ 1,699"
+mizumi_cleanser_lazada_20261117.png,normal_2026-11-17,lazada,100,290,195,0,gift_threshold,1699,,,"Promotions 20% OFF ไม่รู้ผู้ออก/เงื่อนไข | แบนเนอร์: Free Gift เมื่อซื้อครบ 1,699"
+mizumi_cleanser_tiktok_20261117.png,normal_2026-11-17,tiktok,100,290,168,0,none,,,,
+mizumi_moisturizer_shopee_20261117.png,normal_2026-11-17,shopee,75,890,445,0,gift_threshold,1699,,yes,"VIP Price 437 (เฉพาะสมาชิก ไม่นับ) | ⚠️ ยังไม่ได้เลือกสูตร (LV.1–LV.4) | แบนเนอร์: FREE GIFT เมื่อซื้อครบ 1,699"
+mizumi_moisturizer_lazada_20261117.png,normal_2026-11-17,lazada,75,890,439,0,gift_threshold,1699,,,"เลือก LV.1 ผิวมัน | LazFlash | Promotions 20% OFF ไม่รู้ผู้ออก/เงื่อนไข | แบนเนอร์: Free Gift เมื่อซื้อครบ 1,699"
+mizumi_moisturizer_tiktok_20261117.png,normal_2026-11-17,tiktok,75,890,445,0,none,,,,เลือก Lv.1 ผิวมัน
