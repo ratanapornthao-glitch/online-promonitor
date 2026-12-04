@@ -27,13 +27,16 @@ IS_REAL = DATA.parent.name == "data_real"
 
 
 @st.cache_data
-def load_csv(path: str) -> pd.DataFrame:
+def load_csv(path: str, mtime: float) -> pd.DataFrame:
+    """mtime is part of the cache key, so a re-run of analyze.py (new file, same path)
+    is picked up after a redeploy instead of serving the cached old table."""
     p = Path(path)
     return pd.read_csv(p) if p.exists() else pd.DataFrame()
 
 
 def load(name: str) -> pd.DataFrame:
-    return load_csv(str(METRICS / f"{name}.csv"))
+    p = METRICS / f"{name}.csv"
+    return load_csv(str(p), p.stat().st_mtime if p.exists() else 0.0)
 
 
 NA_NOTE = "– = ไม่มีข้อมูล (screenshot ไม่มีราคาเต็มหรือราคาขาย จึงคำนวณส่วนลดไม่ได้)"
