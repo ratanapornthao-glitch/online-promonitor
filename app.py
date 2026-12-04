@@ -109,6 +109,32 @@ def read_our_products(path: str, mtime: float) -> tuple[dict, dict, list]:
     return ours, gp, problems
 
 
+def parse_baht(text: str) -> float | None:
+    """'15,000' / '15000' / '฿15,000.50' -> 15000.5; None if it is not a number."""
+    try:
+        return max(0.0, float(str(text).replace(",", "").replace("฿", "").replace("บาท", "").strip() or 0))
+    except ValueError:
+        return None
+
+
+def baht_input(container, label: str, value: float, key: str) -> float:
+    """Money box that shows thousands separators (st.number_input cannot). Typed text is
+    re-formatted as 15,000 after Enter; anything that is not a number keeps the last value."""
+    last = f"{key}__last"
+    if key not in st.session_state:
+        st.session_state[key] = f"{value:,.0f}"
+        st.session_state[last] = value
+
+    def tidy():
+        v = parse_baht(st.session_state[key])
+        if v is not None:
+            st.session_state[last] = v
+        st.session_state[key] = f"{st.session_state[last]:,.0f}"
+
+    container.text_input(label, key=key, on_change=tidy)
+    return float(st.session_state[last])
+
+
 def platform_table(rows: pd.DataFrame, gp: dict, our_list: float, our_sell: dict, order: list,
                    platforms: list, our_size: float | None = None) -> pd.DataFrame:
     """One row per brand, metrics split by platform so each GP rate has its own column;
@@ -545,12 +571,10 @@ with tab_sim:
                "ต้องขายให้กำไรต่อชิ้น (หลังส่วนลดและ GP) รวมกันจนเท่ากับก้อนนี้จึงคืนทุน")
     fc = st.columns(3)
     for i, p in enumerate(PLATFORMS):
-        cur["fixed_cost"][p] = fc[i].number_input(f"ค่าใช้จ่ายคงที่ {PLATFORM_LABEL[p]} (บาท)", min_value=0.0,
-                                                  value=float(cur["fixed_cost"][p]), step=1000.0,
-                                                  key=f"fixed_{p}_{k}")
-        cur["target_profit"][p] = fc[i].number_input(f"เป้ากำไร {PLATFORM_LABEL[p]} (บาท)", min_value=0.0,
-                                                     value=float(cur["target_profit"][p]), step=1000.0,
-                                                     key=f"target_{p}_{k}")
+        cur["fixed_cost"][p] = baht_input(fc[i], f"ค่าใช้จ่ายคงที่ {PLATFORM_LABEL[p]} (บาท)",
+                                          float(cur["fixed_cost"][p]), key=f"fixed_{p}_{k}")
+        cur["target_profit"][p] = baht_input(fc[i], f"เป้ากำไร {PLATFORM_LABEL[p]} (บาท)",
+                                             float(cur["target_profit"][p]), key=f"target_{p}_{k}")
 
     def units_needed(amount: float, per_unit: float) -> str:
         return "ขาดทุนทุกชิ้น" if per_unit <= 0 else f"{math.ceil(amount / per_unit):,} ชิ้น"
