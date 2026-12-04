@@ -1,12 +1,12 @@
 campaign_type,brand,platform,avg_discount_pct
 normal,CeraVe,lazada,11.8
-normal,CeraVe,shopee,11.0
-normal,CeraVe,tiktok,6.7
+normal,CeraVe,shopee,17.2
+normal,CeraVe,tiktok,5.0
 normal,Eucerin,lazada,11.5
-normal,Eucerin,shopee,5.0
+normal,Eucerin,shopee,3.7
 normal,Eucerin,tiktok,10.0
-normal,INGU,lazada,26.7
-normal,INGU,shopee,33.4
+normal,INGU,lazada,13.3
+normal,INGU,shopee,30.0
 normal,INGU,tiktok,25.4
 normal,MizuMi,lazada,45.1
 normal,MizuMi,shopee,43.6

@@ -214,8 +214,8 @@ with tab_channel:
         heat = d.pivot(index="brand", columns="platform", values="avg_discount_pct").reindex(columns=PLATFORMS)
         heatmap(heat, "Blues", "{:.1f}%")
         if (DATA.parent / "manual_prices.csv").exists():
-            st.caption("innisfree บน Shopee: ราคาเต็มคนเติมเอง และราคาขายเป็นราคาหลังโค้ดร้านค้า "
-                       "เพราะหน้าสินค้าไม่แสดงราคาขีดฆ่า (ที่มา: data_real/manual_prices.csv)")
+            st.caption("บางรายการ (เช่น innisfree, CeraVe, INGU บน Shopee) คนเติมราคาเต็ม/ราคาขายเอง "
+                       "เพราะหน้าสินค้าไม่แสดงราคาขีดฆ่าหรือแสดงแค่ราคาหลังโค้ด (ที่มา: data_real/manual_prices.csv)")
     share = load("best_channel_share")
     if not share.empty:
         st.subheader("Best Channel Share: แพลตฟอร์มที่ถูกที่สุด (% ของ SKU)")
@@ -294,8 +294,9 @@ with tab_sim:
     fill = pd.Series(False, index=comp.index)
     if manual is not None:
         fill = comp["screenshot_file"].isin(manual.index)
-        for col in ["list_price", "effective_price"]:
-            comp.loc[fill, col] = comp.loc[fill, col].fillna(comp.loc[fill, "screenshot_file"].map(manual[col]))
+        for col in ["size_ml_g", "list_price", "effective_price"]:
+            if col in manual.columns:
+                comp.loc[fill, col] = comp.loc[fill, col].fillna(comp.loc[fill, "screenshot_file"].map(manual[col]))
     # Product type comes from the file name: <brand>_<sku-hint>_<platform>_<date>.png
     comp["product"] = comp["screenshot_file"].str.split("_").str[1].map(PRODUCT_TH).fillna(
         comp["screenshot_file"].str.split("_").str[1])
@@ -360,8 +361,8 @@ with tab_sim:
         used = comp[fill & comp.index.isin(shown.index)]
         if len(used):
             st.caption(f"มี {len(used)} รายการที่คนเติมราคาเอง ({', '.join(sorted(used.brand.unique()))} บน "
-                       f"{', '.join(sorted(used.platform.unique()))}): ราคาเต็มกรอกเอง เพราะหน้าสินค้าไม่แสดงราคาขีดฆ่า "
-                       f"ราคาขายใช้ราคาหลังโค้ดร้านค้าในภาพ ที่มาอยู่ใน {manual_path.parent.name}/manual_prices.csv")
+                       f"{', '.join(sorted(used.platform.unique()))}): ราคาเต็ม/ราคาขาย/ขนาดที่หน้าสินค้าไม่แสดง "
+                       f"เติมจาก ground_truth.xlsx ที่คนตรวจไว้ ที่มารายแถวอยู่ใน {manual_path.parent.name}/manual_prices.csv")
         missing = int((comp["product"] == prod).sum() - (valid["product"] == prod).sum())
         if missing:
             st.caption(f"ไม่นับ {missing} รายการ{prod}ที่ไม่เห็นราคาเต็มหรือราคาขายใน screenshot")

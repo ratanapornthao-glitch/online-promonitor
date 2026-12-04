@@ -1,12 +1,12 @@
 start_date,campaign_name,campaign_type,brand,platform,avg_discount_pct,max_discount_pct,promo_breadth_pct,top_upsell_mechanic,listings
 2026-11-17,normal_2026-11-17,normal,CeraVe,lazada,11.8,15.6,100.0,gift_threshold,4
-2026-11-17,normal_2026-11-17,normal,CeraVe,shopee,11.0,11.0,75.0,gift_threshold,4
-2026-11-17,normal_2026-11-17,normal,CeraVe,tiktok,6.7,7.9,75.0,gift_threshold,4
+2026-11-17,normal_2026-11-17,normal,CeraVe,shopee,17.2,21.2,100.0,gift_threshold,4
+2026-11-17,normal_2026-11-17,normal,CeraVe,tiktok,5.0,7.9,75.0,gift_threshold,4
 2026-11-17,normal_2026-11-17,normal,Eucerin,lazada,11.5,16.0,100.0,gift_threshold,4
-2026-11-17,normal_2026-11-17,normal,Eucerin,shopee,5.0,5.0,75.0,none,4
+2026-11-17,normal_2026-11-17,normal,Eucerin,shopee,3.7,5.0,75.0,none,4
 2026-11-17,normal_2026-11-17,normal,Eucerin,tiktok,10.0,10.0,100.0,none,4
-2026-11-17,normal_2026-11-17,normal,INGU,lazada,26.7,50.0,50.0,bundle,4
-2026-11-17,normal_2026-11-17,normal,INGU,shopee,33.4,38.3,50.0,none,4
+2026-11-17,normal_2026-11-17,normal,INGU,lazada,13.3,50.0,50.0,bundle,4
+2026-11-17,normal_2026-11-17,normal,INGU,shopee,30.0,38.3,100.0,none,4
 2026-11-17,normal_2026-11-17,normal,INGU,tiktok,25.4,42.1,100.0,none,4
 2026-11-17,normal_2026-11-17,normal,MizuMi,lazada,45.1,50.7,100.0,gift_threshold,4
 2026-11-17,normal_2026-11-17,normal,MizuMi,shopee,43.6,50.0,100.0,gift_threshold,4
