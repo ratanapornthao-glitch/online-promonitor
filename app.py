@@ -495,6 +495,11 @@ with tab_sim:
                                        step=10.0, key=f"list_{k}")
     cur["cost"] = b.number_input("ต้นทุนสินค้าต่อชิ้น (บาท)", min_value=0.0, value=cur["cost"], step=10.0,
                                  key=f"cost_{k}")
+    gross = cur["list_price"] - cur["cost"]
+    m1, m2 = st.columns(2)
+    m1.metric("กำไรดิบต่อชิ้น (ราคาเต็ม − ต้นทุน)", f"{gross:,.0f} บาท",
+              help="ยังไม่หักส่วนลดและค่า GP ใช้ดูว่าราคาที่ตั้งเหลือกำไรจากต้นทุนเท่าไหร่")
+    m2.metric("กำไรดิบ % ของราคาเต็ม", f"{gross / cur['list_price'] * 100:.1f}%")
     st.markdown(f"**ส่วนลดที่จะให้ในแต่ละแพลตฟอร์ม (%) · {our_product}**")
     d = st.columns(3)
     for i, p in enumerate(PLATFORMS):
@@ -509,6 +514,7 @@ with tab_sim:
         "platform": PLATFORMS,
         "ส่วนลด %": [discount[p] for p in PLATFORMS],
         "ราคาขาย": [our_sell[p] for p in PLATFORMS],
+        "กำไรก่อนหัก GP": [our_sell[p] - cost for p in PLATFORMS],
         "ค่า GP": [our_sell[p] * gp[p] / 100 for p in PLATFORMS],
     })
     sim["เงินที่แบรนด์ได้รับต่อชิ้น"] = sim["ราคาขาย"] - sim["ค่า GP"]
