@@ -22,6 +22,7 @@ PLATFORMS = ["shopee", "lazada", "tiktok"]
 # Margin simulator: GP / total platform fees (%) the team uses; edit here to change for everyone.
 GP_DEFAULT = {"shopee": 22.47, "lazada": 21.94, "tiktok": 24.08}
 COST_DEFAULT = 180.0  # our product cost per unit (THB), example figure
+DISCOUNT_DEFAULT = {"shopee": 30, "lazada": 30, "tiktok": 30}  # our planned discount per platform (%)
 PLATFORM_LABEL = {"shopee": "Shopee", "lazada": "Lazada", "tiktok": "TikTok Shop"}
 
 
@@ -30,13 +31,13 @@ def platform_names(s: pd.Series) -> str:
     return ", ".join(PLATFORM_LABEL[p] for p in PLATFORMS if p in set(s))
 
 
-def platform_table(rows: pd.DataFrame, gp: dict, our_list: float, our_sell: float, order: list,
+def platform_table(rows: pd.DataFrame, gp: dict, our_list: float, our_sell: dict, order: list,
                    platforms: list) -> pd.DataFrame:
     """One row per brand, metrics split by platform so each GP rate has its own column;
     only the given platforms are shown (and used for the list price).
     Cells are text: Streamlit draws numeric NaN as "None"; "–" = not sold there / price not visible."""
     cols = ["ราคาเต็ม", "ราคาขาย", "ค่า GP", "เหลือเข้าแบรนด์"]
-    ours = pd.DataFrame([[our_list, our_sell, our_sell * gp[p] / 100, our_sell * (1 - gp[p] / 100)]
+    ours = pd.DataFrame([[our_list, our_sell[p], our_sell[p] * gp[p] / 100, our_sell[p] * (1 - gp[p] / 100)]
                          for p in platforms], columns=cols,
                         index=pd.MultiIndex.from_product([["แบรนด์เรา"], platforms], names=["brand", "platform"]))
     rows = rows[rows["platform"].isin(platforms)]
@@ -290,24 +291,29 @@ with tab_sim:
                "แก้บนหน้านี้ได้ แต่ค่าที่แก้จะไม่ถูกบันทึก ถ้าจะเปลี่ยนถาวรให้แก้ GP_DEFAULT / COST_DEFAULT ใน app.py")
     a, b = st.columns(2)
     list_price = a.number_input("ราคาเต็มของเรา (บาท)", min_value=1.0, value=590.0, step=10.0)
-    cost = a.number_input("ต้นทุนสินค้าต่อชิ้น (บาท)", min_value=0.0, value=COST_DEFAULT, step=10.0)
-    discount = b.slider("ส่วนลดที่จะให้ (%)", 0, 80, 30)
+    cost = b.number_input("ต้นทุนสินค้าต่อชิ้น (บาท)", min_value=0.0, value=COST_DEFAULT, step=10.0)
+    st.markdown("**ส่วนลดที่จะให้ในแต่ละแพลตฟอร์ม (%)**")
+    d = st.columns(3)
+    discount = {p: d[i].slider(PLATFORM_LABEL[p], 0, 80, DISCOUNT_DEFAULT[p], key=f"disc_{p}")
+                for i, p in enumerate(PLATFORMS)}
+    our_sell = {p: list_price * (1 - discount[p] / 100) for p in PLATFORMS}
     st.markdown("**GP / ค่าธรรมเนียมรวมของแต่ละแพลตฟอร์ม (%)**")
     g = st.columns(3)
     gp = {p: g[i].number_input(p, min_value=0.0, max_value=60.0, value=GP_DEFAULT[p],
                                step=0.5, key=f"gp_{p}") for i, p in enumerate(PLATFORMS)}
-    price = list_price * (1 - discount / 100)
     sim = pd.DataFrame({
         "platform": PLATFORMS,
-        "ราคาขาย": [price] * 3,
-        "ค่า GP": [price * gp[p] / 100 for p in PLATFORMS],
+        "ส่วนลด %": [discount[p] for p in PLATFORMS],
+        "ราคาขาย": [our_sell[p] for p in PLATFORMS],
+        "ค่า GP": [our_sell[p] * gp[p] / 100 for p in PLATFORMS],
     })
     sim["เงินที่แบรนด์ได้รับต่อชิ้น"] = sim["ราคาขาย"] - sim["ค่า GP"]
     sim["กำไรต่อชิ้น"] = sim["เงินที่แบรนด์ได้รับต่อชิ้น"] - cost
     sim["margin_%"] = sim["กำไรต่อชิ้น"] / sim["ราคาขาย"] * 100
-    st.dataframe(sim.set_index("platform").style.format("{:,.1f}"), use_container_width=True)
+    st.dataframe(sim.set_index("platform").style.format("{:,.1f}").format("{:d}%", subset=["ส่วนลด %"]), use_container_width=True)
     best = sim.loc[sim["กำไรต่อชิ้น"].idxmax(), "platform"]
-    st.info(f"ถ้าลด {discount}% เท่ากันทุกแพลตฟอร์ม {best} เหลือกำไรต่อชิ้นมากที่สุด")
+    st.info(f"ด้วยส่วนลดที่ตั้งไว้ ({', '.join(f'{PLATFORM_LABEL[p]} {discount[p]}%' for p in PLATFORMS)}) "
+            f"{PLATFORM_LABEL[best]} เหลือกำไรต่อชิ้นมากที่สุด")
     if (sim["กำไรต่อชิ้น"] < 0).any():
         st.error("ระดับส่วนลดนี้ขาดทุนในบางแพลตฟอร์ม")
 
@@ -316,7 +322,7 @@ with tab_sim:
                "ค่า GP ที่แพลตฟอร์มหัก และเงินที่เหลือเข้าแบรนด์ (ก่อนหักต้นทุนสินค้า) ราคามาจากหน้าสินค้าจริง"
                "ในแคมเปญที่เลือก ส่วน GP ใช้ค่าที่กรอกด้านบน สันนิษฐานว่าทุกแบรนด์จ่าย GP อัตราเดียวกัน "
                "(GP จริงของคู่แข่งไม่เปิดเผย) ใช้เทียบกันเองเท่านั้น ไม่ใช่กำไรจริงของคู่แข่ง "
-               "แถว “แบรนด์เรา” ใช้ราคาเต็ม ส่วนลด และ GP ที่ตั้งใน simulator ด้านบน")
+               "แถว “แบรนด์เรา” ใช้ราคาเต็ม ส่วนลดรายแพลตฟอร์ม และ GP ที่ตั้งใน simulator ด้านบน")
     comp = extracted[(extracted.campaign_name == campaign) & extracted.brand.isin(picked)].copy()
     for col in ["list_price", "display_price", "shop_voucher_thb", "size_ml_g"]:
         comp[col] = pd.to_numeric(comp[col], errors="coerce")
@@ -353,11 +359,11 @@ with tab_sim:
         table = (shown.groupby("brand")
                       .agg(**{"ขนาด (ml/g)": ("size_ml_g", "median"), "แพลตฟอร์ม": ("platform", platform_names)},
                            **{m: (m, "mean") for m in money}))
-        our_gp = (sum(gp.values()) / len(gp) if view == "เฉลี่ยทุกแพลตฟอร์ม" else gp[view]) / 100
-        our_sell = list_price * (1 - discount / 100)
-        our_where = "ทุกแพลตฟอร์ม (GP เฉลี่ย)" if view == "เฉลี่ยทุกแพลตฟอร์ม" else PLATFORM_LABEL[view]
-        table.loc["แบรนด์เรา"] = [None, our_where, list_price, list_price - our_sell, our_sell,
-                                  our_sell * our_gp, our_sell * (1 - our_gp)]
+        ps = PLATFORMS if view == "เฉลี่ยทุกแพลตฟอร์ม" else [view]
+        sell = sum(our_sell[p] for p in ps) / len(ps)
+        fee = sum(our_sell[p] * gp[p] / 100 for p in ps) / len(ps)
+        our_where = "ทุกแพลตฟอร์ม (เฉลี่ย)" if view == "เฉลี่ยทุกแพลตฟอร์ม" else PLATFORM_LABEL[view]
+        table.loc["แบรนด์เรา"] = [None, our_where, list_price, list_price - sell, sell, fee, sell - fee]
         table["เหลือ % ของราคาเต็ม"] = table["เหลือเข้าแบรนด์"] / table["ราคาเต็ม"] * 100
         table = table.sort_values("เหลือ % ของราคาเต็ม")
         labels = {b: (f"{b} ({r['ขนาด (ml/g)']:g} ml/g)" if pd.notna(r["ขนาด (ml/g)"]) else b)
