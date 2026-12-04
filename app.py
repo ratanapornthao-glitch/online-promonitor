@@ -9,6 +9,7 @@ Run: streamlit run app.py
 import copy
 import html
 import io
+import math
 from pathlib import Path
 
 import altair as alt
@@ -46,15 +47,22 @@ def platform_names(s: pd.Series) -> str:
     return ", ".join(PLATFORM_LABEL[p] for p in PLATFORMS if p in set(s))
 
 
+for _v in OUR_PRODUCTS.values():  # break-even inputs per platform (THB), 0 until the team fills them
+    _v["fixed_cost"] = {p: 0.0 for p in PLATFORMS}
+    _v["target_profit"] = {p: 0.0 for p in PLATFORMS}
 PRODUCT_COLS = ["product_type", "size_ml_g", "list_price", "cost"] + [f"discount_{p}" for p in PLATFORMS]
+# Optional columns (older files may not have them): blank = 0, no warning.
+MONEY_COLS = [f"{kind}_{p}" for kind in ("fixed_cost", "target_profit") for p in PLATFORMS]
 
 
 def our_products_xlsx(ours: dict, gp: dict) -> bytes:
     """Our product inputs + GP rates as an Excel file (same layout the app reads back)."""
     en = {th: en for en, th in PRODUCT_TH.items()}
     products = pd.DataFrame([{"product_type": en[th], "size_ml_g": v["size"], "list_price": v["list_price"],
-                              "cost": v["cost"], **{f"discount_{p}": v["discount"][p] for p in PLATFORMS}}
-                             for th, v in ours.items()], columns=PRODUCT_COLS)
+                              "cost": v["cost"], **{f"discount_{p}": v["discount"][p] for p in PLATFORMS},
+                              **{f"{kind}_{p}": v[kind][p] for kind in ("fixed_cost", "target_profit")
+                                 for p in PLATFORMS}}
+                             for th, v in ours.items()], columns=PRODUCT_COLS + MONEY_COLS)
     rates = pd.DataFrame({"platform": PLATFORMS, "gp_pct": [gp[p] for p in PLATFORMS]})
     buf = io.BytesIO()
     with pd.ExcelWriter(buf, engine="openpyxl") as xw:
@@ -90,6 +98,10 @@ def read_our_products(path: str, mtime: float) -> tuple[dict, dict, list]:
         for p in PLATFORMS:
             v = vals[f"discount_{p}"]
             d["discount"][p] = int(min(max(v, 0), 80)) if pd.notna(v) else d["discount"][p]
+        for kind in ("fixed_cost", "target_profit"):
+            for p in PLATFORMS:
+                v = pd.to_numeric(r.get(f"{kind}_{p}"), errors="coerce")
+                d[kind][p] = float(max(v, 0)) if pd.notna(v) else 0.0
     for _, r in sheets.get("gp", pd.DataFrame()).iterrows():
         p, v = str(r.get("platform", "")).strip().lower(), pd.to_numeric(r.get("gp_pct"), errors="coerce")
         if p in gp and pd.notna(v):
@@ -526,9 +538,39 @@ with tab_sim:
             f"{PLATFORM_LABEL[best]} เหลือกำไรต่อชิ้นมากที่สุด")
     if (sim["กำไรต่อชิ้น"] < 0).any():
         st.error("ระดับส่วนลดนี้ขาดทุนในบางแพลตฟอร์ม")
+
+    st.markdown(f"**จุดคุ้มทุนและเป้ากำไร (ต่อแพลตฟอร์ม) · {our_product}**")
+    st.caption("ค่าใช้จ่ายคงที่ = เงินที่จ่ายก้อนเดียวไม่ว่าจะขายได้กี่ชิ้น เช่น งบโฆษณา/แคมเปญ "
+               "ต้องขายให้กำไรต่อชิ้นรวมกันจนเท่ากับก้อนนี้จึงคืนทุน")
+    fc = st.columns(3)
+    for i, p in enumerate(PLATFORMS):
+        cur["fixed_cost"][p] = fc[i].number_input(f"ค่าใช้จ่ายคงที่ {PLATFORM_LABEL[p]} (บาท)", min_value=0.0,
+                                                  value=float(cur["fixed_cost"][p]), step=1000.0,
+                                                  key=f"fixed_{p}_{k}")
+        cur["target_profit"][p] = fc[i].number_input(f"เป้ากำไร {PLATFORM_LABEL[p]} (บาท)", min_value=0.0,
+                                                     value=float(cur["target_profit"][p]), step=1000.0,
+                                                     key=f"target_{p}_{k}")
+
+    def units_needed(amount: float, per_unit: float) -> str:
+        return "ขาดทุนทุกชิ้น" if per_unit <= 0 else f"{math.ceil(amount / per_unit):,} ชิ้น"
+
+    unit_profit = dict(zip(PLATFORMS, sim["กำไรต่อชิ้น"]))
+    min_price = {p: cost / (1 - gp[p] / 100) for p in PLATFORMS}  # price where (price − GP) = cost
+    be = pd.DataFrame(index=pd.Index([PLATFORM_LABEL[p] for p in PLATFORMS], name="แพลตฟอร์ม"))
+    be["กำไรต่อชิ้น"] = [f"{unit_profit[p]:,.1f}" for p in PLATFORMS]
+    be["ราคาขายต่ำสุดที่ไม่ขาดทุน"] = [f"{min_price[p]:,.1f}" for p in PLATFORMS]
+    be["ลดได้สูงสุด"] = [f"{max(0.0, (1 - min_price[p] / list_price) * 100):.1f}%" for p in PLATFORMS]
+    be["ขายกี่ชิ้นถึงคืนทุน"] = [units_needed(cur["fixed_cost"][p], unit_profit[p]) for p in PLATFORMS]
+    be["ขายกี่ชิ้นถึงได้กำไรตามเป้า"] = [units_needed(cur["fixed_cost"][p] + cur["target_profit"][p], unit_profit[p])
+                                       for p in PLATFORMS]
+    st.dataframe(be, use_container_width=True)
+    st.caption("ราคาขายต่ำสุดที่ไม่ขาดทุน = ต้นทุน ÷ (1 − GP%) · ลดได้สูงสุด = 1 − ราคาต่ำสุด ÷ ราคาเต็ม · "
+               "จำนวนชิ้น = (ค่าใช้จ่ายคงที่ + เป้ากำไร) ÷ กำไรต่อชิ้น ปัดขึ้น")
     saved = pd.DataFrame({n: {"ขนาด (ml/g)": f"{v['size']:g}", "ราคาเต็ม": f"{v['list_price']:,.0f}",
                               "ต้นทุน": f"{v['cost']:,.0f}",
-                              **{f"ส่วนลด {PLATFORM_LABEL[p]}": f"{v['discount'][p]}%" for p in PLATFORMS}}
+                              **{f"ส่วนลด {PLATFORM_LABEL[p]}": f"{v['discount'][p]}%" for p in PLATFORMS},
+                              **{f"ค่าใช้จ่ายคงที่ {PLATFORM_LABEL[p]}": f"{v['fixed_cost'][p]:,.0f}" for p in PLATFORMS},
+                              **{f"เป้ากำไร {PLATFORM_LABEL[p]}": f"{v['target_profit'][p]:,.0f}" for p in PLATFORMS}}
                           for n, v in ours.items()}).T
     saved.index.name = "สินค้าของเรา"
     st.markdown("**ข้อมูลสินค้าของเราที่กรอกไว้ (ทุกประเภท)**")
