@@ -1,0 +1,61 @@
+brand,product_name_raw,platform,sku_id,match_note
+CeraVe,เซราวี BLEMISH CONTROL CLEANSER เจลทำความสะอาดผิวหน้า สูตรสำหรับผิวเป็นสิวง่าย 88 มล.,lazada,cerave-blemish-control-cleanser-88ml,"split: title is Blemish Control Cleanser (gel, acne-prone), a different line from Foaming Cleanser on shopee/tiktok (cerave-foaming-cleanser-88ml); same 88ml size but not the same SKU"
+CeraVe,เซราวี CERAVE Foaming Cleanser คลีนซิ่งโฟมทำความสะอาดผิวหน้าและผิวกาย สำหรับผิวมัน 88ml.,shopee,cerave-foaming-cleanser-88ml,
+CeraVe,เซราวี CERAVE Foaming Cleanser โฟมทำความสะอาดผิวหน้าและผิวกาย สำหรับผิวธรรมดา-ผิวมัน เป็นสิวง่าย(โฟมล้างหน้า),tiktok,cerave-foaming-cleanser-88ml,"size from page (88ml), not in title"
+CeraVe,เซราวี CERAVE Oil Control Moisturising Gel Cream มอยซ์ เจลครีม ปรับสมดุลผิวมัน 52ml.,lazada,cerave-oil-control-gel-cream-52ml,
+CeraVe,เซราวี CERAVE Oil Control Moisturising Gel Cream มอยซ์ เจลครีม ปรับสมดุลผิวมัน 52ml.,shopee,cerave-oil-control-gel-cream-52ml,
+CeraVe,เซราวี CERAVE Oil Control Moisturising Gel Cream มอยซ์ เจลครีม ปรับสมดุลผิวมัน 52ml.,tiktok,cerave-oil-control-gel-cream-52ml,
+CeraVe,เซราวี CERAVE Resurfacing Retinol Serum เรตินอลเซรั่ม ลดเลือนรอยดำสิว 30ml.,lazada,cerave-resurfacing-retinol-serum-30ml,
+CeraVe,เซราวี CERAVE Resurfacing Retinol Serum เรตินอลเซรั่ม 30ml. ผลิตภัณฑ์บำรุงผิวหน้าสำหรับผู้มีปัญหารอยดำรอยสิว,shopee,cerave-resurfacing-retinol-serum-30ml,
+CeraVe,เซราวี CERAVE Resurfacing Retinol Serum เรตินอลเซรั่ม 30ml. ผลิตภัณฑ์บำรุงผิวหน้าสำหรับผู้มีปัญหารอยดำรอยสิว,tiktok,cerave-resurfacing-retinol-serum-30ml,
+CeraVe,CeraVe Invisible Dry Touch Fluid SunScreen SPF50เซราวี อินวิซิเบิ้ล ดราย ทัช ฟลูอิด ซันสกรีน,lazada,cerave-dry-touch-fluid-spf50-sizeunknown,maybe same as cerave-dry-touch-fluid-spf50-50ml; title identical but size not visible on page (size_not_visible); not merged
+CeraVe,CeraVe Invisible Dry Touch Fluid SunScreen SPF50เซราวี อินวิซิเบิ้ล ดราย ทัช ฟลูอิด ซันสกรีน,shopee,cerave-dry-touch-fluid-spf50-50ml,
+CeraVe,CeraVe Invisible Dry Touch Fluid SunScreen SPF50เซราวี อินวิซิเบิ้ล ดราย ทัช ฟลูอิด ซันสกรีน,tiktok,cerave-dry-touch-fluid-spf50-50ml,
+Eucerin,Eucerin Dermopure Clinical Amino Cleansing Foam 150ml,lazada,eucerin-dermopure-amino-cleansing-foam-150ml,
+Eucerin,Eucerin DERMOPURE CLINICAL AMINO CLEANSING FOAM 150 ML โฟมล้างหน้า ลดปัญหาสิว ลดผิวมัน รอยดำ รอยแดง,shopee,eucerin-dermopure-amino-cleansing-foam-150ml,
+Eucerin,Eucerin DERMOPURE CLINICAL AMINO CLEANSING FOAM 150ml,tiktok,eucerin-dermopure-amino-cleansing-foam-150ml,
+Eucerin,"Eucerin Omega Ato-Calming Face Cream 50 ml Eucerin Skin Care Cream for Sensitive Skin, Reduces Dry Skin, Inflamed Skin, Redness, and Irritation.",lazada,eucerin-omega-ato-calming-face-cream-50ml,
+Eucerin,Eucerin OMEGA ATO-CALMING FACE CREAM 50 ML ยูเซอริน ครีมบำรุงผิวสำหรับผิวแพ้ง่าย ลดผิวแห้ง ผิวอักเสบ แดง ระคาย,shopee,eucerin-omega-ato-calming-face-cream-50ml,
+Eucerin,Eucerin OMEGA ATO-CALMING FACE CREAM 50 ML,tiktok,eucerin-omega-ato-calming-face-cream-50ml,
+Eucerin,Eucerin Hyaluron-Filler +Longevity Epicelline Serum 30 ml Serum to Reduce the Appearance of Wrinkles,lazada,eucerin-hyaluron-filler-epicelline-serum-30ml,
+Eucerin,Eucerin HYALURON-FILLER +LONGEVITY EPICELLINE SERUM 30ML เซรั่มลดเลือนริ้วรอย,shopee,eucerin-hyaluron-filler-epicelline-serum-30ml,
+Eucerin,Eucerin HYALURON-FILLER +LONGEVITY EPICELLINE SERUM 30 ML,tiktok,eucerin-hyaluron-filler-epicelline-serum-30ml,
+Eucerin,"Eucerin Sun Hydro Protect Ultra Light Fluid Sfp50+ Pa++++ 50ml Eucerin Sunscreen, Light Texture, Moisturizing.",lazada,eucerin-hydro-protect-ultra-light-fluid-spf50-50ml,"title typo ""Sfp50+"" = SPF50+"
+Eucerin,Eucerin SUN HYDRO PROTECT ULTRA LIGHT FLUID SPF50+ 50 ML (ครีมกันแดด ทาหน้า เนื้อบางเบา ซึมไว SPF50+ ปกป้องยาวนาน),shopee,eucerin-hydro-protect-ultra-light-fluid-spf50-50ml,
+Eucerin,Eucerin SUN HYDRO PROTECT ULTRA LIGHT FLUID SFP50+ 50 ML ยูเซริน กันแดดเนื้อบางเบา ชุ่มชื้น,tiktok,eucerin-hydro-protect-ultra-light-fluid-spf50-50ml,"title typo ""SFP50+"" = SPF50+"
+Ingu,"(New Formula) Ingu Hydrating Gentle Cleanser + Biome Balance Cleanser for Facial Cleansing with Biome Balance Formula for People with Sensitive Skin. with Gentle Cleansing Agents, and Also Helps Maintain Moisture.",lazada,ingu-hydrating-gentle-cleanser-30ml,"""(New Formula)"" tag; all 3 titles carry ""+ Biome Balance"" formula; 30ml variant"
+INGU,INGU Hydrating Gentle Cleanser + Biome Balance คลีนเซอร์ล้างหน้าสูตร Biome Balance สำหรับคนผิวแพ้ง่าย,shopee,ingu-hydrating-gentle-cleanser-30ml,"no new-formula tag but title has ""+ Biome Balance""; 30ml variant selected (options 30/100/250ml)"
+INGU,(สูตรใหม่)INGU Hydrating Gentle Cleanser + Biome Balance คลีนเซอร์ล้างหน้าสูตร Biome Balance สำหรับคนผิวแพ้ง่าย,tiktok,ingu-hydrating-gentle-cleanser-30ml,"""(สูตรใหม่)"" tag; all 3 titles carry ""+ Biome Balance"" formula"
+INGU,"(1 Get 1 Free Only from November 8-13) 2569) Ingu Green Tea Soothing Aqua Gel + Biome Balance, a Light Gel Moisturizer for Oily Skin, 20g",lazada,ingu-green-tea-soothing-aqua-gel-20ml,"1 Get 1 Free listing (pack_qty unclear in extracted.csv); same SKU; title says 20g, Shopee variant says 20ml, numeric size agrees"
+INGU,INGU Green Tea Soothing Aqua Gel + Biome Balance มอยซ์เจอร์ไรเซอร์เนื้อเจลบางเบา สำหรับผิวมัน,shopee,ingu-green-tea-soothing-aqua-gel-20ml,
+INGU,INGU Green Tea Soothing Aqua Gel + Biome Balance มอยซ์เจอร์ไรเซอร์เนื้อเจลบางเบา สำหรับผิวมัน,tiktok,ingu-green-tea-soothing-aqua-gel-20ml,
+INGU,Ingu Green Tea Retinol Serum Shot Ingus Retinol Serum for Those Who Have Wrinkle Problems for Skin That Looks Smooth and Even 30 ml,lazada,ingu-green-tea-retinol-serum-shot-30ml,
+INGU,INGU Green Tea Retinol Serum Shot เรตินอล เซรั่ม 30 ml,shopee,ingu-green-tea-retinol-serum-shot-30ml,
+INGU,INGU Green Tea Retinol Serum Shot อิงกุ เซรั่มเรตินอล,tiktok,ingu-green-tea-retinol-serum-shot-sizeunknown,maybe same as ingu-green-tea-retinol-serum-shot-30ml; size not visible on page (size_not_visible); not merged
+INGU,"Ingu Aqua Defense Hybrid Sunscreen Spf 50+ Pa++++ Very Water Resistant, Waterproof Sunscreen, Lightweight Texture, Absorbs Quickly, Not Sticky.",lazada,ingu-aqua-defense-hybrid-sunscreen-spf50-30g,
+INGU,INGU Aqua Defense Hybrid Sunscreen SPF 50+ PA++++ Very Water Resistant กันแดดกันน้ำเนื้อบางเบา,shopee,ingu-aqua-defense-hybrid-sunscreen-spf50-sizeunknown,"maybe same as ingu-aqua-defense-hybrid-sunscreen-spf50-30g; page offers 30g/70g options with none selected (variant_not_selected), price may be for either size; not merged"
+INGU,INGU Aqua Defense Hybrid Sunscreen SPF 50+ PA++++ Very Water Resistant กันแดดกันน้ำเนื้อบางเบา,tiktok,ingu-aqua-defense-hybrid-sunscreen-spf50-30g,
+INNISFREE,Innisfree Green Tea Hydrating Amino Acid Cleansing Foam 150g. Innisfree Green Tea Hydrating Amino Acid Cleansing Foam 150 Grams Helps Add Water to the Skin and Make It Moisturized.,lazada,innisfree-green-tea-amino-cleansing-foam-150g,pack_qty=2 listing; same SKU as tiktok single
+innisfree,Innisfree Green Tea Cleansing Foam 150g โฟมชาเขียว สำหรับผิวแห้ง,shopee,innisfree-green-tea-cleansing-foam-150g,"maybe same as innisfree-green-tea-amino-cleansing-foam-150g; title lacks ""Amino""/""Hydrating Amino Acid"" and could be the older Green Tea Foam Cleanser line; not merged"
+innisfree,Innisfree Green tea Amino Cleansing foam 150 g Cleanser ทำความสะอาด ผิวหน้า ล้างหน้า ใบหน้า บำรุงความชุ่มชื้น,tiktok,innisfree-green-tea-amino-cleansing-foam-150g,
+INNISFREE,"[Buy 2, Get 40% Off] Innisfree Black Tea Youth Enhancing Cream 50 Ml. Innisfree Black Tea Youth Enhancing 50 Ml. Resetting Cream for Tired Skin, a Cream That Helps Fight Wrinkles and Revitalizes.",lazada,innisfree-black-tea-youth-enhancing-cream-50ml,
+innisfree,innisfree Black Tea Youth Cream 50 ml อินนิสฟรี ครีมชาดำเชจู ฟื้นฟูผิวอ่อนล้า หน้าเฟิร์มกระชับ,shopee,innisfree-black-tea-youth-enhancing-cream-50ml,"title shortened ""Black Tea Youth Cream""; treated as Youth Enhancing Cream 50ml"
+innisfree,[สินค้าขายดี] innisfree Black Tea Enhancing Cream 50ml ครีมแบล็คที บำรุงความอ่อนล้า หย่อนคล้อย เพื่อความเปล่งปลั่ง,tiktok,innisfree-black-tea-youth-enhancing-cream-50ml,"title shortened ""Black Tea Enhancing Cream""; treated as Youth Enhancing Cream 50ml"
+INNISFREE,"Innisfree Green Tea Seed Serum 30ml Innisfree Green Tea Serum for Moisturizing, for Hydrating the Skin.",lazada,innisfree-green-tea-seed-serum-30ml,
+innisfree,[ ขายดีอันดับ 1 ไซส์ 30 ml ] innisfree Green tea seed serum 30ml อินนิสฟรี เซรั่มชาเขียว เติมความชุ่มชื้น ผิวแข็งแรง,shopee,innisfree-green-tea-seed-serum-30ml,
+innisfree,[สินค้าขายดี] Innisfree Green tea seed serum 30ml อินนิสฟรี กรีนที เซรั่ม ผิวชุ่มชื้น สำหรับทุกสภาพผิว Pre skin seru,tiktok,innisfree-green-tea-seed-serum-30ml,
+INNISFREE,Innisfree Hyaluron Moist Sunscreen Spf50+Pa4+ (50 ml) Innisfree Hyaluron Moist Sunscreen Spf50+Pa4+ 50 Ml.,lazada,innisfree-hyaluron-moist-sunscreen-spf50-50ml,
+innisfree,innisfree Hyaluron Moist Sunscreen SPF50+ PA++++ ครีมกันแดดไฮยาลูลอน ขนาด 50 มล.ผิวชุ่มชื้น,shopee,innisfree-hyaluron-moist-sunscreen-spf50-50ml,
+innisfree,innisfree Hyaluron Moist Sun SPF50+PA4+ (50 ml) อินนิสฟรี ไฮยาลูรอน กันแดดชุ่มชื้น เอสพีเอฟ 50+ พีเอ 4+ 50 มล,tiktok,innisfree-hyaluron-moist-sunscreen-spf50-50ml,"title ""Hyaluron Moist Sun""; same line"
+MizuMi,MizuMi pH Balancing Facial Cleanser 100 ml. เจลล้างหน้า pH ผิวเฟรชเนื้อโฟมละเอียด ผิวนุ่มชุ่มชื้น ไม่แห้งตึง,lazada,mizumi-ph-balancing-cleanser-100ml,
+MizuMi,MizuMi pH Balancing Facial Cleanser 100 ml. เจลล้างหน้า pH ผิวเฟรช เนื้อโฟมละเอียด ผิวนุ่มชุ่มชื้น ไม่แห้งตึง,shopee,mizumi-ph-balancing-cleanser-100ml,
+MizuMi,MizuMi pH Balancing Facial Cleanser มิซึมิ พีเอช บาลานซิ่ง เฟเชียล คลีนเซอร์ 100 มล. เจลล้างหน้า pH ทำความสะอาดอย่างอ่อนโยน เนื้อโฟมละเอียด ผิวนุ่มชุ่มชื้น ไม่แห้งตึง,tiktok,mizumi-ph-balancing-cleanser-100ml,
+MizuMi,"Mizumi Moisture Barrier Balance 75g. 4-Level Moisturizer Suitable for All Skin Types.  Moisturizes, Easy to Spread, Light on the Skin, Strong Skin.",lazada,mizumi-moisture-barrier-balance-75g,
+MizuMi,MizuMi Moisture Barrier Balance 75g.มอยส์เจอร์ไรเซอร์ 4 ระดับเหมาะกับทุกสภาพผิว ชุ่มชื้น เกลี่ยง่าย เบาผิว ผิวแข็งแรง,shopee,mizumi-moisture-barrier-balance-75g,
+MizuMi,(มอยส์ 4 ระดับ) MizuMi Moisture Barrier Balance 75g มอยส์เจอร์เพื่อทุกประเภทผิว ปราการผิวแข็งแรง +120% ซึมลึกขึ้น +160% ชุ่มชื้นทันที ยาวนาน 16 ชม.,tiktok,mizumi-moisture-barrier-balance-75g,
+MizuMi,"Mizumi Pdrn Platinum Intensive Booster 30 Ml. Concentrated Skin Booster Revives and Replenishes the Skin, Making It Instantly Firmer and Fuller.",lazada,mizumi-pdrn-platinum-booster-30ml,
+MizuMi,MizuMi PDRN Platinum Intensive Booster 30ml บูสเตอร์ผิวเข้มข้น ฟื้นบำรุงพร้อมเติมเต็มให้ผิวแน่นฟู ลดการเกิดริ้วรอย,shopee,mizumi-pdrn-platinum-booster-30ml,
+MizuMi,"[PDRN Booster บูสเตอร์ผิวฟู] MizuMi PDRN Platinum Intensive Booster - 30 ml มิซึมิ พีดีอาร์เอ็น แพลทตินัม อินเทนซีฟ บูสเตอร์ PDRN Booster เนื้อครีมเข้มข้น PDRN 10,000ppm ผิวแน่นฟูขึ้น ลดโอกาสการเกิดริ้วรอย",tiktok,mizumi-pdrn-platinum-booster-30ml,
+MizuMi,"[1 Tube] Mizumi Uv Water Serum Spf50+ Pa++++ 40g No.1 Best Selling Sunscreen, Light Sunscreen Serum, Does Not Clog, Maximum Protection.",lazada,mizumi-uv-water-serum-spf50-40g,
+MizuMi,[1 หลอด] MizuMi UV Water Serum SPF50+ PA++++ 40g No.1 Best Selling Sunscreen เซรั่มกันแดด บางเบา ไม่อุดตัน ปกป้องสูงสุด,shopee,mizumi-uv-water-serum-spf50-40g,
+MizuMi,[กันแดดฟ้า daily use ผิวแพ้ง่ายใช้ได้] MizuMi UV Water Serum SPF50+ PA++++ 40g กันแดดสำหรับ ใช้ทุกวันเป็นประจำ สกินแคร์ Skincare,tiktok,mizumi-uv-water-serum-spf50-40g,

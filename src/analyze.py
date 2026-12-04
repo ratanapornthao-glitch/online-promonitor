@@ -45,7 +45,16 @@ def load(data_dir: Path) -> pd.DataFrame:
         df["sku_id"] = pd.NA
     # Fall back to the raw title so unmatched rows are still analysable per platform.
     df["sku_id"] = df["sku_id"].fillna(df["brand"] + "|" + df["product_name_raw"])
+    df["brand"] = normalize_brand(df["brand"])
     return df
+
+
+def normalize_brand(brand: pd.Series) -> pd.Series:
+    """Merge spellings that differ only in case (real pages: 'INNISFREE' vs 'innisfree'),
+    keeping the most common spelling. Runs after the sku_map join, which uses raw values."""
+    key = brand.str.strip().str.lower()
+    canon = brand.groupby(key).agg(lambda s: s.value_counts().idxmax())
+    return key.map(canon)
 
 
 def listing_level(df: pd.DataFrame) -> pd.DataFrame:

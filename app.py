@@ -1,7 +1,8 @@
 """Online Promonitor dashboard.
 
-Reads only the files the agents wrote to data/output/, so it runs without an
-API key (safe for public deployment on Streamlit Community Cloud).
+Reads only the files the agents wrote to data/output/ (synthetic demo) or
+data_real/output/ (real-data pilot), so it runs without an API key (safe for
+public deployment on Streamlit Community Cloud).
 
 Run: streamlit run app.py
 """
@@ -10,17 +11,36 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-DATA = Path(__file__).parent / "data" / "output"
-METRICS = DATA / "metrics"
+ROOT = Path(__file__).parent
+SOURCES = {
+    "ข้อมูลจำลอง (สาธิตครบทุกแคมเปญ)": ROOT / "data" / "output",
+    "ข้อมูลจริง (pilot 17 พ.ย. 2026)": ROOT / "data_real" / "output",
+}
 PLATFORMS = ["shopee", "lazada", "tiktok"]
 
 st.set_page_config(page_title="Online Promonitor", page_icon="🔎", layout="wide")
 
+source = st.sidebar.radio("ชุดข้อมูล", list(SOURCES))
+DATA = SOURCES[source]
+METRICS = DATA / "metrics"
+IS_REAL = DATA.parent.name == "data_real"
+
 
 @st.cache_data
+def load_csv(path: str) -> pd.DataFrame:
+    p = Path(path)
+    return pd.read_csv(p) if p.exists() else pd.DataFrame()
+
+
 def load(name: str) -> pd.DataFrame:
-    path = METRICS / f"{name}.csv"
-    return pd.read_csv(path) if path.exists() else pd.DataFrame()
+    return load_csv(str(METRICS / f"{name}.csv"))
+
+
+def normalize_brand(brand: pd.Series) -> pd.Series:
+    """Same rule as src/analyze.py: spellings that differ only in case are one brand."""
+    key = brand.str.strip().str.lower()
+    canon = brand.groupby(key).agg(lambda s: s.value_counts().idxmax())
+    return key.map(canon)
 
 
 st.title("Online Promonitor")
@@ -31,6 +51,10 @@ if not (DATA / "extracted.csv").exists():
     st.stop()
 
 extracted = pd.read_csv(DATA / "extracted.csv")
+extracted["brand"] = normalize_brand(extracted["brand"])
+N_CAMPAIGNS = extracted["campaign_name"].nunique()
+NEED_MORE = ("ข้อมูลชุดนี้มีแคมเปญเดียว ตัวชี้วัดนี้ต้องเทียบอย่างน้อย 2 แคมเปญ (เช่น วันปกติกับช่วงแคมเปญ) "
+             "จึงยังคำนวณไม่ได้")
 # Order campaigns by date so the newest one is selected by default.
 campaigns = (extracted.dropna(subset=["campaign_name"])
              .groupby("campaign_name")["snapshot_date"].min().sort_values().index.tolist())
@@ -58,7 +82,11 @@ if run_log_path.exists():
 else:
     c3.metric("แบรนด์", len(picked))
 
-if (Path(__file__).parent / "data" / "synthetic_truth.csv").exists():
+if IS_REAL:
+    st.warning("ข้อมูลจริงจากหน้าสินค้า 60 ภาพ แคปวันเดียว (17 พ.ย. 2026) ตัวเลขเป็นผลอ่านของ Agent ก่อนคนตรวจ "
+               "(58 จาก 60 แถวติด flag) และ Shopee 9 ภาพมีแค่ราคาหลังโค้ด จึงไม่มีราคาก่อนโค้ด "
+               "ใช้เพื่อทดสอบความแม่นยำของระบบ ไม่ใช่ข้อสรุปเกี่ยวกับแบรนด์")
+elif (ROOT / "data" / "synthetic_truth.csv").exists():
     st.warning("ข้อมูลในหน้านี้เป็นข้อมูลสังเคราะห์ (synthetic) สำหรับสาธิตระบบ แบรนด์ทั้งหมดเป็นชื่อสมมติ")
 
 tab_brief, tab_campaign, tab_calendar, tab_channel, tab_upsell, tab_alert, tab_sim, tab_eval = st.tabs(
@@ -75,7 +103,9 @@ with tab_brief:
 with tab_campaign:
     st.subheader("Campaign Uplift ตามประเภทแคมเปญ (pp เทียบวันปกติ)")
     by_type = load("uplift_by_type")
-    if by_type.empty:
+    if N_CAMPAIGNS < 2:
+        st.info(NEED_MORE)
+    elif by_type.empty:
         st.info("ต้องมีข้อมูลวันปกติ (normal) ของ SKU เดียวกันก่อน จึงจะคำนวณได้")
     else:
         by_type = by_type[by_type.brand.isin(picked)].set_index("brand")
@@ -90,6 +120,8 @@ with tab_campaign:
 with tab_calendar:
     st.subheader("Competitor Promo Calendar: ส่วนลดเฉลี่ยของแต่ละแคมเปญ (%)")
     cal = load("promo_calendar")
+    if N_CAMPAIGNS < 2:
+        st.info("ปฏิทินโปรต้องมีหลายแคมเปญเรียงตามเวลา ตอนนี้มีแคมเปญเดียว ตารางด้านล่างจึงเป็นแค่จุดเริ่มต้น")
     if cal.empty:
         st.info("ยังไม่มีข้อมูลปฏิทิน รัน python src/analyze.py")
     else:
@@ -146,7 +178,9 @@ with tab_alert:
     fake = load("fake_discount")
     st.subheader("ราคาเต็มถูกปรับขึ้นก่อนลด (อาจเป็น fake discount)")
     f = fake[(fake.campaign_name == campaign) & fake.brand.isin(picked)] if not fake.empty else fake
-    if f.empty:
+    if N_CAMPAIGNS < 2:
+        st.info(NEED_MORE)
+    elif f.empty:
         st.success("ไม่พบในแคมเปญนี้")
     else:
         st.dataframe(f, use_container_width=True, hide_index=True)
@@ -180,13 +214,27 @@ with tab_sim:
         st.error("ระดับส่วนลดนี้ขาดทุนในบางแพลตฟอร์ม")
 
 with tab_eval:
-    for live in sorted(METRICS.glob("evaluation_payday_2026-11.csv")):
-        st.subheader("Blind test: Agent อ่านภาพจริง 60 ภาพ (payday_2026-11, ก่อนคนตรวจ)")
-        st.dataframe(pd.read_csv(live), use_container_width=True, hide_index=True)
-        st.caption("ภาพจำลองอ่านง่ายกว่าหน้าจริง ตัวเลขนี้จึงเป็นขอบบนของความแม่นยำ รายละเอียดใน docs/results.md")
-    st.subheader("ความแม่นยำของ Agent เทียบ ground truth (ชุดข้อมูลเดิม, extractor จำลอง)")
+    for live in sorted(METRICS.glob("evaluation_*.csv")):
+        if live.name.startswith("evaluation_errors_"):
+            continue
+        camp = live.stem.removeprefix("evaluation_")
+        if IS_REAL:
+            st.subheader(f"Agent อ่านหน้าสินค้าจริง 60 ภาพ ({camp}, ก่อนคนตรวจ)")
+            st.dataframe(pd.read_csv(live), use_container_width=True, hide_index=True)
+            st.caption("เฉลย: AI ร่างแล้วคนตรวจแก้ทุกแถว Agent ไม่เห็นเฉลยตอนอ่านภาพ "
+                       "จุดที่ไม่ตรงทั้ง 15 จุดมาจากการตีความ ไม่ใช่การอ่านตัวเลขผิด รายละเอียดใน docs/results.md")
+            errors = METRICS / f"evaluation_errors_{camp}.csv"
+            if errors.exists():
+                with st.expander("จุดที่ไม่ตรงเฉลย"):
+                    st.dataframe(pd.read_csv(errors), use_container_width=True, hide_index=True)
+        else:
+            st.subheader(f"Blind test: Agent อ่านภาพจำลอง 60 ภาพ ({camp}, ก่อนคนตรวจ)")
+            st.dataframe(pd.read_csv(live), use_container_width=True, hide_index=True)
+            st.caption("ภาพจำลองอ่านง่ายกว่าหน้าจริง ตัวเลขนี้จึงเป็นขอบบนของความแม่นยำ ดูผลบนหน้าจริงได้ที่ชุดข้อมูลจริง")
     ev = load("evaluation")
-    if ev.empty:
+    if not ev.empty:
+        st.subheader("ความแม่นยำของ Agent เทียบ ground truth (ชุดข้อมูลเดิม, extractor จำลอง)")
+    if ev.empty and not IS_REAL:
         st.info("รัน python src/evaluate.py เพื่อสร้างผลประเมิน")
     else:
         acc = ev[ev.unit == "%"] if "unit" in ev else ev

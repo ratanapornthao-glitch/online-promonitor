@@ -1,0 +1,14 @@
+campaign_type,brand,platform,upsell_mechanic,median_threshold,min_threshold,max_threshold,offers
+normal,CeraVe,lazada,gift_threshold,1300.0,1300.0,1300.0,2
+normal,CeraVe,shopee,gift_threshold,700.0,700.0,700.0,2
+normal,CeraVe,tiktok,gift_threshold,899.0,899.0,899.0,2
+normal,Eucerin,lazada,gift_threshold,2500.0,2500.0,2500.0,4
+normal,INGU,lazada,bundle,1.0,1.0,1.0,1
+normal,MizuMi,lazada,gift_threshold,1699.0,1699.0,1699.0,4
+normal,MizuMi,shopee,gift_threshold,1699.0,1699.0,1699.0,4
+normal,innisfree,lazada,gift_threshold,700.0,700.0,700.0,3
+normal,innisfree,lazada,multi_buy,2.0,2.0,2.0,1
+normal,innisfree,shopee,gift_threshold,700.0,700.0,700.0,1
+normal,innisfree,shopee,multi_buy,2.0,2.0,2.0,2
+normal,innisfree,tiktok,gift_threshold,600.0,600.0,600.0,2
+normal,innisfree,tiktok,multi_buy,2.0,2.0,2.0,1

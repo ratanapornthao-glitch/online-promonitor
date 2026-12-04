@@ -40,7 +40,7 @@ Three subagents plus a Pydantic validator do the work:
 | `sku-matcher` | Matches the same product across platforms; price per ml/g |
 | `analyst` (Insight Agent) | Computes metrics and writes the Thai insight brief with upsell recommendations |
 
-A human checks low-confidence rows before analysis. The Streamlit dashboard shows Campaign Pattern by campaign type, Competitor Promo Calendar, Channel Strategy, upsell mechanics, fake-discount alerts, and a GP margin simulator.
+A human checks low-confidence rows before analysis. The Streamlit dashboard shows Campaign Pattern by campaign type, Competitor Promo Calendar, Channel Strategy, upsell mechanics, fake-discount alerts, and a GP margin simulator. A sidebar switch moves between the synthetic demo (`data/output`, all campaigns) and the real-data pilot (`data_real/output`, one normal day, 60 screenshots); on the real data the cross-campaign views explain that they need at least two campaigns.
 
 ## Report documents
 
