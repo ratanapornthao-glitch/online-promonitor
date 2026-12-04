@@ -17,6 +17,8 @@ SOURCES = {
     "ข้อมูลจริง (pilot 17 พ.ย. 2026)": ROOT / "data_real" / "output",
 }
 PLATFORMS = ["shopee", "lazada", "tiktok"]
+# Margin simulator: GP / total platform fees (%) the team uses; edit here to change for everyone.
+GP_DEFAULT = {"shopee": 22.47, "lazada": 21.94, "tiktok": 24.08}
 
 st.set_page_config(page_title="Online Promonitor", page_icon="🔎", layout="wide")
 
@@ -209,13 +211,14 @@ with tab_alert:
 
 with tab_sim:
     st.subheader("Price Match Margin Simulator")
-    st.caption("กรอกตัวเลขของแบรนด์เราเอง (GP คู่แข่งไม่เปิดเผย ใช้เฉพาะของเรา) ค่าเริ่มต้นเป็นตัวอย่าง ไม่ใช่อัตราจริงของแพลตฟอร์ม")
+    st.caption("กรอกตัวเลขของแบรนด์เราเอง (GP คู่แข่งไม่เปิดเผย ใช้เฉพาะของเรา) ค่า GP เริ่มต้นเป็นอัตราที่ทีมตั้งไว้ "
+               "แก้บนหน้านี้ได้ แต่ค่าที่แก้จะไม่ถูกบันทึก ถ้าจะเปลี่ยนถาวรให้แก้ GP_DEFAULT ใน app.py")
     a, b = st.columns(2)
     list_price = a.number_input("ราคาเต็มของเรา (บาท)", min_value=1.0, value=590.0, step=10.0)
     discount = b.slider("ส่วนลดที่จะให้ (%)", 0, 80, 30)
     st.markdown("**GP / ค่าธรรมเนียมรวมของแต่ละแพลตฟอร์ม (%)**")
     g = st.columns(3)
-    gp = {p: g[i].number_input(p, min_value=0.0, max_value=60.0, value=[10.0, 10.0, 8.0][i],
+    gp = {p: g[i].number_input(p, min_value=0.0, max_value=60.0, value=GP_DEFAULT[p],
                                step=0.5, key=f"gp_{p}") for i, p in enumerate(PLATFORMS)}
     price = list_price * (1 - discount / 100)
     sim = pd.DataFrame({
