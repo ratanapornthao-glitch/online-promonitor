@@ -509,9 +509,9 @@ with tab_sim:
                                  key=f"cost_{k}")
     gross = cur["list_price"] - cur["cost"]
     m1, m2 = st.columns(2)
-    m1.metric("กำไรดิบต่อชิ้น (ราคาเต็ม − ต้นทุน)", f"{gross:,.0f} บาท",
+    m1.metric("กำไรขั้นต้นต่อชิ้น (ราคาเต็ม − ต้นทุน)", f"{gross:,.0f} บาท",
               help="ยังไม่หักส่วนลดและค่า GP ใช้ดูว่าราคาที่ตั้งเหลือกำไรจากต้นทุนเท่าไหร่")
-    m2.metric("กำไรดิบ % ของราคาเต็ม", f"{gross / cur['list_price'] * 100:.1f}%")
+    m2.metric("กำไรขั้นต้น % ของราคาเต็ม", f"{gross / cur['list_price'] * 100:.1f}%")
     st.markdown(f"**ส่วนลดที่จะให้ในแต่ละแพลตฟอร์ม (%) · {our_product}**")
     d = st.columns(3)
     for i, p in enumerate(PLATFORMS):
@@ -529,19 +529,20 @@ with tab_sim:
         "กำไรก่อนหัก GP": [our_sell[p] - cost for p in PLATFORMS],
         "ค่า GP": [our_sell[p] * gp[p] / 100 for p in PLATFORMS],
     })
+    PROFIT_COL = "กำไรต่อชิ้น (หลังส่วนลดและ GP)"
     sim["เงินที่แบรนด์ได้รับต่อชิ้น"] = sim["ราคาขาย"] - sim["ค่า GP"]
-    sim["กำไรต่อชิ้น"] = sim["เงินที่แบรนด์ได้รับต่อชิ้น"] - cost
-    sim["margin_%"] = sim["กำไรต่อชิ้น"] / sim["ราคาขาย"] * 100
+    sim[PROFIT_COL] = sim["เงินที่แบรนด์ได้รับต่อชิ้น"] - cost
+    sim["margin_%"] = sim[PROFIT_COL] / sim["ราคาขาย"] * 100
     st.dataframe(sim.set_index("platform").style.format("{:,.1f}").format("{:d}%", subset=["ส่วนลด %"]), use_container_width=True)
-    best = sim.loc[sim["กำไรต่อชิ้น"].idxmax(), "platform"]
+    best = sim.loc[sim[PROFIT_COL].idxmax(), "platform"]
     st.info(f"ด้วยส่วนลดที่ตั้งไว้ ({', '.join(f'{PLATFORM_LABEL[p]} {discount[p]}%' for p in PLATFORMS)}) "
-            f"{PLATFORM_LABEL[best]} เหลือกำไรต่อชิ้นมากที่สุด")
-    if (sim["กำไรต่อชิ้น"] < 0).any():
+            f"{PLATFORM_LABEL[best]} เหลือกำไรต่อชิ้น (หลังส่วนลดและ GP) มากที่สุด")
+    if (sim[PROFIT_COL] < 0).any():
         st.error("ระดับส่วนลดนี้ขาดทุนในบางแพลตฟอร์ม")
 
     st.markdown(f"**จุดคุ้มทุนและเป้ากำไร (ต่อแพลตฟอร์ม) · {our_product}**")
     st.caption("ค่าใช้จ่ายคงที่ = เงินที่จ่ายก้อนเดียวไม่ว่าจะขายได้กี่ชิ้น เช่น งบโฆษณา/แคมเปญ "
-               "ต้องขายให้กำไรต่อชิ้นรวมกันจนเท่ากับก้อนนี้จึงคืนทุน")
+               "ต้องขายให้กำไรต่อชิ้น (หลังส่วนลดและ GP) รวมกันจนเท่ากับก้อนนี้จึงคืนทุน")
     fc = st.columns(3)
     for i, p in enumerate(PLATFORMS):
         cur["fixed_cost"][p] = fc[i].number_input(f"ค่าใช้จ่ายคงที่ {PLATFORM_LABEL[p]} (บาท)", min_value=0.0,
@@ -554,10 +555,10 @@ with tab_sim:
     def units_needed(amount: float, per_unit: float) -> str:
         return "ขาดทุนทุกชิ้น" if per_unit <= 0 else f"{math.ceil(amount / per_unit):,} ชิ้น"
 
-    unit_profit = dict(zip(PLATFORMS, sim["กำไรต่อชิ้น"]))
+    unit_profit = dict(zip(PLATFORMS, sim[PROFIT_COL]))
     min_price = {p: cost / (1 - gp[p] / 100) for p in PLATFORMS}  # price where (price − GP) = cost
     be = pd.DataFrame(index=pd.Index([PLATFORM_LABEL[p] for p in PLATFORMS], name="แพลตฟอร์ม"))
-    be["กำไรต่อชิ้น"] = [f"{unit_profit[p]:,.1f}" for p in PLATFORMS]
+    be[PROFIT_COL] = [f"{unit_profit[p]:,.1f}" for p in PLATFORMS]
     be["ราคาขายต่ำสุดที่ไม่ขาดทุน"] = [f"{min_price[p]:,.1f}" for p in PLATFORMS]
     be["ลดได้สูงสุด"] = [f"{max(0.0, (1 - min_price[p] / list_price) * 100):.1f}%" for p in PLATFORMS]
     be["ขายกี่ชิ้นถึงคืนทุน"] = [units_needed(cur["fixed_cost"][p], unit_profit[p]) for p in PLATFORMS]
@@ -565,7 +566,7 @@ with tab_sim:
                                        for p in PLATFORMS]
     st.dataframe(be, use_container_width=True)
     st.caption("ราคาขายต่ำสุดที่ไม่ขาดทุน = ต้นทุน ÷ (1 − GP%) · ลดได้สูงสุด = 1 − ราคาต่ำสุด ÷ ราคาเต็ม · "
-               "จำนวนชิ้น = (ค่าใช้จ่ายคงที่ + เป้ากำไร) ÷ กำไรต่อชิ้น ปัดขึ้น")
+               "จำนวนชิ้น = (ค่าใช้จ่ายคงที่ + เป้ากำไร) ÷ กำไรต่อชิ้น (หลังส่วนลดและ GP) ปัดขึ้น")
     saved = pd.DataFrame({n: {"ขนาด (ml/g)": f"{v['size']:g}", "ราคาเต็ม": f"{v['list_price']:,.0f}",
                               "ต้นทุน": f"{v['cost']:,.0f}",
                               **{f"ส่วนลด {PLATFORM_LABEL[p]}": f"{v['discount'][p]}%" for p in PLATFORMS},
