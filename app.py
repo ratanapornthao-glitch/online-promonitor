@@ -6,6 +6,7 @@ public deployment on Streamlit Community Cloud).
 
 Run: streamlit run app.py
 """
+import html
 from pathlib import Path
 
 import altair as alt
@@ -54,11 +55,39 @@ def platform_table(rows: pd.DataFrame, gp: dict, our_list: float, our_sell: floa
     out = pd.DataFrame(index=pd.Index(["แบรนด์เรา"] + order, name="แบรนด์"))
     out["ขนาด (ml/g)"] = [f"{size[b]:g}" if pd.notna(size.get(b)) else "–" for b in out.index]
     out["ราคาเต็ม"] = [list_range(b) for b in out.index]
-    for metric in cols[1:]:
-        for p in PLATFORMS:
-            name = f"{metric} {PLATFORM_LABEL[p]}" + (f" ({gp[p]:g}%)" if metric == "ค่า GP" else "")
-            out[name] = [cell(b, p, metric) for b in out.index]
+    for p in PLATFORMS:  # grouped by platform: ราคาขาย | ค่า GP | เหลือเข้าแบรนด์
+        for metric in cols[1:]:
+            name = f"ค่า GP ({gp[p]:g}%)" if metric == "ค่า GP" else metric
+            out[(PLATFORM_LABEL[p], name)] = [cell(b, p, metric) for b in out.index]
     return out
+
+
+def platform_table_html(t: pd.DataFrame) -> str:
+    """Two-row header: brand / size / list price span both rows, each platform spans its
+    3 sub-columns. st.dataframe cannot draw grouped headers, so this is plain HTML."""
+    esc = html.escape
+    single = [c for c in t.columns if not isinstance(c, tuple)]
+    groups = list(dict.fromkeys(c[0] for c in t.columns if isinstance(c, tuple)))
+    sub = [c for c in t.columns if isinstance(c, tuple)]
+    first = "".join(f"<th rowspan='2'>{esc(c)}</th>" for c in [t.index.name] + single)
+    first += "".join(f"<th colspan='{sum(c[0] == g for c in sub)}' class='grp'>{esc(g)}</th>" for g in groups)
+    second = "".join(f"<th{' class=grp' if i % 3 == 0 else ''}>{esc(c[1])}</th>" for i, c in enumerate(sub))
+    body = ""
+    for b, r in t.iterrows():
+        cls = " class='ours'" if b == "แบรนด์เรา" else ""
+        cells = "".join(f"<td>{esc(r[c])}</td>" for c in single)
+        cells += "".join(f"<td{' class=grp' if i % 3 == 0 else ''}>{esc(r[c])}</td>" for i, c in enumerate(sub))
+        body += f"<tr{cls}><td class='brand'>{esc(b)}</td>{cells}</tr>"
+    style = """<style>
+.pt-wrap{overflow-x:auto;margin-bottom:1rem}
+.pt{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+.pt th,.pt td{border:1px solid rgba(128,128,128,.35);padding:6px 10px;text-align:center}
+.pt thead th{background:rgba(128,128,128,.10);font-weight:600}
+.pt .grp{border-left:2px solid rgba(128,128,128,.7)}
+.pt td.brand{text-align:left}
+.pt tr.ours td{font-weight:600;background:rgba(31,95,191,.08)}
+</style>"""
+    return f"{style}<div class='pt-wrap'><table class='pt'><thead><tr>{first}</tr><tr>{second}</tr></thead><tbody>{body}</tbody></table></div>"
 
 
 PRODUCT_TH = {"sunscreen": "กันแดด", "serum": "เซรั่ม", "cleanser": "โฟมล้างหน้า", "moisturizer": "มอยส์เจอไรเซอร์"}
@@ -347,9 +376,8 @@ with tab_sim:
         st.altair_chart(chart, use_container_width=True)
         st.markdown(f"**ตัวเลขแยกตามแพลตฟอร์ม ({prod})** · เหลือเข้าแบรนด์ แสดงเป็น บาท (% ของราคาเต็ม) "
                     "· – = ไม่มีขายบนแพลตฟอร์มนั้น หรือ screenshot ไม่เห็นราคา")
-        st.dataframe(platform_table(valid[valid["product"] == prod], gp, list_price, our_sell,
-                                    [b for b in table.index if b != "แบรนด์เรา"]),
-                     use_container_width=True)
+        st.html(platform_table_html(platform_table(valid[valid["product"] == prod], gp, list_price, our_sell,
+                                                   [b for b in table.index if b != "แบรนด์เรา"])))
         rivals = table.drop(index="แบรนด์เรา")
         low = rivals["เหลือ % ของราคาเต็ม"].idxmin()
         r = rivals.loc[low]
