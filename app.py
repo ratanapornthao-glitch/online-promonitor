@@ -21,6 +21,14 @@ PLATFORMS = ["shopee", "lazada", "tiktok"]
 # Margin simulator: GP / total platform fees (%) the team uses; edit here to change for everyone.
 GP_DEFAULT = {"shopee": 22.47, "lazada": 21.94, "tiktok": 24.08}
 COST_DEFAULT = 180.0  # our product cost per unit (THB), example figure
+PLATFORM_LABEL = {"shopee": "Shopee", "lazada": "Lazada", "tiktok": "TikTok Shop"}
+
+
+def platform_names(s: pd.Series) -> str:
+    """Platforms a row was averaged over, in the usual order, e.g. 'Shopee, Lazada'."""
+    return ", ".join(PLATFORM_LABEL[p] for p in PLATFORMS if p in set(s))
+
+
 PRODUCT_TH = {"sunscreen": "กันแดด", "serum": "เซรั่ม", "cleanser": "โฟมล้างหน้า", "moisturizer": "มอยส์เจอไรเซอร์"}
 
 st.set_page_config(page_title="Online Promonitor", page_icon="🔎", layout="wide")
@@ -278,11 +286,12 @@ with tab_sim:
         st.info("ไม่มีรายการที่มีทั้งราคาเต็มและราคาขายในแคมเปญ/แบรนด์/สินค้า/แพลตฟอร์มที่เลือก")
     else:
         table = (shown.groupby("brand")
-                      .agg(**{"ขนาด (ml/g)": ("size_ml_g", "median"), "แพลตฟอร์มที่นับ": ("platform", "nunique")},
+                      .agg(**{"ขนาด (ml/g)": ("size_ml_g", "median"), "แพลตฟอร์ม": ("platform", platform_names)},
                            **{m: (m, "mean") for m in money}))
         our_gp = (sum(gp.values()) / len(gp) if view == "เฉลี่ยทุกแพลตฟอร์ม" else gp[view]) / 100
         our_sell = list_price * (1 - discount / 100)
-        table.loc["แบรนด์เรา"] = [None, None, list_price, list_price - our_sell, our_sell,
+        our_where = "ทุกแพลตฟอร์ม (GP เฉลี่ย)" if view == "เฉลี่ยทุกแพลตฟอร์ม" else PLATFORM_LABEL[view]
+        table.loc["แบรนด์เรา"] = [None, our_where, list_price, list_price - our_sell, our_sell,
                                   our_sell * our_gp, our_sell * (1 - our_gp)]
         table["เหลือ % ของราคาเต็ม"] = table["เหลือเข้าแบรนด์"] / table["ราคาเต็ม"] * 100
         table = table.sort_values("เหลือ % ของราคาเต็ม")
@@ -304,7 +313,7 @@ with tab_sim:
                  .properties(height=46 * len(table) + 40))
         st.altair_chart(chart, use_container_width=True)
         fmt = {**{m: "{:,.0f}" for m in money}, "เหลือ % ของราคาเต็ม": "{:.1f}%",
-               "ขนาด (ml/g)": "{:g}", "แพลตฟอร์มที่นับ": "{:g}"}
+               "ขนาด (ml/g)": "{:g}", "แพลตฟอร์ม": "{}"}
         # Text cells: Streamlit draws numeric NaN as "None"; "–" means not shown / not applicable.
         st.dataframe(table.apply(lambda c: c.map(lambda v: "–" if pd.isna(v) else fmt[c.name].format(v))),
                      use_container_width=True)
