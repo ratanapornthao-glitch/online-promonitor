@@ -8,6 +8,7 @@ Run: streamlit run app.py
 """
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -237,40 +238,71 @@ with tab_sim:
     if (sim["กำไรต่อชิ้น"] < 0).any():
         st.error("ระดับส่วนลดนี้ขาดทุนในบางแพลตฟอร์ม")
 
-    st.subheader("เทียบคู่แข่ง: เหลือกี่ % ของราคาเต็ม หลังหักส่วนลดและ GP")
-    st.caption("ใช้ราคาที่คู่แข่งขายจริงในแคมเปญที่เลือก หัก GP ตามที่กรอกด้านบน แล้วหารด้วยราคาเต็ม "
-               "สันนิษฐานว่าทุกแบรนด์จ่าย GP อัตราเดียวกัน (GP จริงของคู่แข่งไม่เปิดเผย และร้าน Mall "
-               "อาจเสียต่างจากร้านทั่วไป) ใช้เทียบกันเองเท่านั้น ไม่ใช่กำไรจริงของคู่แข่ง")
+    st.subheader("เทียบคู่แข่ง: ขายของราคาเต็ม 100 บาท แบรนด์เหลือเงินจริงกี่บาท")
+    st.caption("แต่ละแท่งคือราคาเต็ม 100 บาท แบ่งเป็น ส่วนที่ลดราคาให้ลูกค้า, ค่า GP ที่จ่ายแพลตฟอร์ม "
+               "และเงินที่เหลือเข้าแบรนด์ (ก่อนหักต้นทุนสินค้า) แถว “แบรนด์เรา” ใช้ส่วนลดและ GP ที่ตั้งใน simulator ด้านบน แท่งสีน้ำเงินยิ่งสั้น แปลว่าแบรนด์ยอมเสีย margin มาก "
+               "เพื่อดันยอด ราคามาจากหน้าสินค้าจริงในแคมเปญที่เลือก ส่วน GP ใช้ค่าที่กรอกด้านบน "
+               "สันนิษฐานว่าทุกแบรนด์จ่าย GP อัตราเดียวกัน (GP จริงของคู่แข่งไม่เปิดเผย) ใช้เทียบกันเองเท่านั้น "
+               "ไม่ใช่กำไรจริงของคู่แข่ง")
     comp = extracted[(extracted.campaign_name == campaign) & extracted.brand.isin(picked)].copy()
     for col in ["list_price", "display_price", "shop_voucher_thb"]:
         comp[col] = pd.to_numeric(comp[col], errors="coerce")
     comp["effective_price"] = comp["display_price"] - comp["shop_voucher_thb"].fillna(0)
     manual_path = DATA.parent / "manual_prices.csv"  # human-entered fills, kept out of extracted.csv
     manual = pd.read_csv(manual_path).set_index("screenshot_file") if manual_path.exists() else None
+    fill = pd.Series(False, index=comp.index)
     if manual is not None:
         fill = comp["screenshot_file"].isin(manual.index)
         for col in ["list_price", "effective_price"]:
             comp.loc[fill, col] = comp.loc[fill, col].fillna(comp.loc[fill, "screenshot_file"].map(manual[col]))
-    comp["keep_pct"] = (comp["effective_price"] * (1 - comp["platform"].map(gp) / 100)
-                        / comp["list_price"] * 100)
-    keep = comp.pivot_table(index="brand", columns="platform", values="keep_pct", aggfunc="mean")
-    keep = keep.reindex(columns=[p for p in PLATFORMS if p in keep.columns])
-    if keep.empty:
-        st.info("ไม่มีรายการที่มีทั้งราคาเต็มและราคาขายในแคมเปญ/แบรนด์ที่เลือก")
+    gp_rate = comp["platform"].map(gp) / 100
+    comp["ลดราคาไป"] = (1 - comp["effective_price"] / comp["list_price"]) * 100
+    comp["จ่าย GP"] = comp["effective_price"] * gp_rate / comp["list_price"] * 100
+    comp["เหลือเข้าแบรนด์"] = comp["effective_price"] * (1 - gp_rate) / comp["list_price"] * 100
+    parts = ["ลดราคาไป", "จ่าย GP", "เหลือเข้าแบรนด์"]
+    valid = comp.dropna(subset=parts)
+
+    view = st.radio("ดูแพลตฟอร์ม", ["เฉลี่ยทุกแพลตฟอร์ม"] + PLATFORMS, horizontal=True, key="keep_platform")
+    shown = valid if view == "เฉลี่ยทุกแพลตฟอร์ม" else valid[valid.platform == view]
+    if shown.empty:
+        st.info("ไม่มีรายการที่มีทั้งราคาเต็มและราคาขายในแคมเปญ/แบรนด์/แพลตฟอร์มที่เลือก")
     else:
-        st.bar_chart(keep, stack=False)
-        st.dataframe(keep.style.format("{:,.1f}", na_rep="–"), use_container_width=True)
-        low = keep.stack().idxmin()
-        st.info(f"{low[0]} บน {low[1]} เหลือน้อยที่สุด ≈ {keep.loc[low]:.1f}% ของราคาเต็ม "
-                f"แปลว่าอาจยอมเสีย margin มากที่สุดเพื่อดันยอด")
-        if manual is not None and fill.any():
-            used = comp[fill]
+        table = shown.groupby("brand")[parts].mean()
+        our_gp = (sum(gp.values()) / len(gp) if view == "เฉลี่ยทุกแพลตฟอร์ม" else gp[view]) / 100
+        table.loc["แบรนด์เรา"] = [discount, (100 - discount) * our_gp,
+                                                 (100 - discount) * (1 - our_gp)]
+        table = table.sort_values("เหลือเข้าแบรนด์")
+        long = table.reset_index(names="brand").melt("brand", var_name="ส่วน", value_name="บาท")
+        long["ลำดับ"] = long["ส่วน"].map({p: i for i, p in enumerate(parts)})
+        chart = (alt.Chart(long).mark_bar()
+                 .encode(y=alt.Y("brand:N", sort=list(table.index), title=None, axis=alt.Axis(labelLimit=220)),
+                         x=alt.X("บาท:Q", stack="zero", scale=alt.Scale(domain=[0, 100]),
+                                 title="จากราคาเต็ม 100 บาท"),
+                         color=alt.Color("ส่วน:N", sort=parts,
+                                         scale=alt.Scale(domain=parts, range=["#f4a261", "#bdbdbd", "#1f5fbf"]),
+                                         legend=alt.Legend(orient="bottom", title=None)),
+                         order=alt.Order("ลำดับ:Q"),
+                         tooltip=["brand", "ส่วน", alt.Tooltip("บาท:Q", format=".1f")])
+                 .properties(height=46 * len(table) + 40))
+        st.altair_chart(chart, use_container_width=True)
+        st.dataframe(table.rename(columns=lambda c: f"{c} (บาท)").style.format("{:,.1f}"),
+                     use_container_width=True)
+        rivals = table.drop(index="แบรนด์เรา")
+        low = rivals["เหลือเข้าแบรนด์"].idxmin()
+        r = rivals.loc[low]
+        where = "เฉลี่ยทุกแพลตฟอร์ม" if view == "เฉลี่ยทุกแพลตฟอร์ม" else f"บน {view}"
+        st.info(f"{low} ({where}): ขายของราคาเต็ม 100 บาท ลดราคาไป {r['ลดราคาไป']:.0f} บาท "
+                f"จ่าย GP {r['จ่าย GP']:.0f} บาท เหลือเข้าแบรนด์ {r['เหลือเข้าแบรนด์']:.0f} บาท "
+                f"น้อยที่สุดในกลุ่ม แปลว่าอาจยอมเสีย margin มากที่สุดเพื่อดันยอด "
+                f"(แบรนด์เราตามที่ตั้งด้านบนเหลือ {table.loc['แบรนด์เรา', 'เหลือเข้าแบรนด์']:.0f} บาท)")
+        used = comp[fill & comp.index.isin(shown.index)]
+        if len(used):
             st.caption(f"มี {len(used)} รายการที่คนเติมราคาเอง ({', '.join(sorted(used.brand.unique()))} บน "
                        f"{', '.join(sorted(used.platform.unique()))}): ราคาเต็มกรอกเอง เพราะหน้าสินค้าไม่แสดงราคาขีดฆ่า "
                        f"ราคาขายใช้ราคาหลังโค้ดร้านค้าในภาพ ที่มาอยู่ใน {manual_path.parent.name}/manual_prices.csv")
-        missing = int(comp["keep_pct"].isna().sum())
+        missing = len(comp) - len(valid)
         if missing:
-            st.caption(f"ไม่นับ {missing} รายการที่ไม่เห็นราคาเต็มหรือราคาขายใน screenshot (– = ไม่มีข้อมูล)")
+            st.caption(f"ไม่นับ {missing} รายการที่ไม่เห็นราคาเต็มหรือราคาขายใน screenshot")
 
 with tab_eval:
     for live in sorted(METRICS.glob("evaluation_*.csv")):
