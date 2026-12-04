@@ -30,13 +30,16 @@ def platform_names(s: pd.Series) -> str:
     return ", ".join(PLATFORM_LABEL[p] for p in PLATFORMS if p in set(s))
 
 
-def platform_table(rows: pd.DataFrame, gp: dict, our_list: float, our_sell: float, order: list) -> pd.DataFrame:
-    """One row per brand, metrics split by platform so each GP rate has its own column.
+def platform_table(rows: pd.DataFrame, gp: dict, our_list: float, our_sell: float, order: list,
+                   platforms: list) -> pd.DataFrame:
+    """One row per brand, metrics split by platform so each GP rate has its own column;
+    only the given platforms are shown (and used for the list price).
     Cells are text: Streamlit draws numeric NaN as "None"; "–" = not sold there / price not visible."""
     cols = ["ราคาเต็ม", "ราคาขาย", "ค่า GP", "เหลือเข้าแบรนด์"]
     ours = pd.DataFrame([[our_list, our_sell, our_sell * gp[p] / 100, our_sell * (1 - gp[p] / 100)]
-                         for p in PLATFORMS], columns=cols,
-                        index=pd.MultiIndex.from_product([["แบรนด์เรา"], PLATFORMS], names=["brand", "platform"]))
+                         for p in platforms], columns=cols,
+                        index=pd.MultiIndex.from_product([["แบรนด์เรา"], platforms], names=["brand", "platform"]))
+    rows = rows[rows["platform"].isin(platforms)]
     by = pd.concat([ours, rows.groupby(["brand", "platform"])[cols].mean()])
     size = rows.groupby("brand")["size_ml_g"].median()
 
@@ -55,7 +58,7 @@ def platform_table(rows: pd.DataFrame, gp: dict, our_list: float, our_sell: floa
     out = pd.DataFrame(index=pd.Index(["แบรนด์เรา"] + order, name="แบรนด์"))
     out["ขนาด (ml/g)"] = [f"{size[b]:g}" if pd.notna(size.get(b)) else "–" for b in out.index]
     out["ราคาเต็ม"] = [list_range(b) for b in out.index]
-    for p in PLATFORMS:  # grouped by platform: ราคาขาย | ค่า GP | เหลือเข้าแบรนด์
+    for p in platforms:  # grouped by platform: ราคาขาย | ค่า GP | เหลือเข้าแบรนด์
         for metric in cols[1:]:
             name = f"ค่า GP ({gp[p]:g}%)" if metric == "ค่า GP" else metric
             out[(PLATFORM_LABEL[p], name)] = [cell(b, p, metric) for b in out.index]
@@ -374,10 +377,11 @@ with tab_sim:
                          tooltip=["brand", "ส่วน", alt.Tooltip("บาท:Q", format=",.0f")])
                  .properties(height=46 * len(table) + 40))
         st.altair_chart(chart, use_container_width=True)
-        st.markdown(f"**ตัวเลขแยกตามแพลตฟอร์ม ({prod})** · เหลือเข้าแบรนด์ แสดงเป็น บาท (% ของราคาเต็ม) "
+        st.markdown(f"**ตัวเลข{'แยกตามแพลตฟอร์ม' if view == 'เฉลี่ยทุกแพลตฟอร์ม' else 'บน ' + PLATFORM_LABEL[view]} ({prod})** · เหลือเข้าแบรนด์ แสดงเป็น บาท (% ของราคาเต็ม) "
                     "· – = ไม่มีขายบนแพลตฟอร์มนั้น หรือ screenshot ไม่เห็นราคา")
         st.html(platform_table_html(platform_table(valid[valid["product"] == prod], gp, list_price, our_sell,
-                                                   [b for b in table.index if b != "แบรนด์เรา"])))
+                                                   [b for b in table.index if b != "แบรนด์เรา"],
+                                                   PLATFORMS if view == "เฉลี่ยทุกแพลตฟอร์ม" else [view])))
         rivals = table.drop(index="แบรนด์เรา")
         low = rivals["เหลือ % ของราคาเต็ม"].idxmin()
         r = rivals.loc[low]
