@@ -211,6 +211,30 @@ with tab_sim:
     st.info(f"ถ้าลด {discount}% เท่ากันทุกแพลตฟอร์ม {best} เหลือเงินที่แบรนด์ได้รับต่อชิ้นมากที่สุด "
             f"(ยังไม่หักต้นทุนสินค้า)")
 
+    st.subheader("เทียบคู่แข่ง: เหลือกี่ % ของราคาเต็ม หลังหักส่วนลดและ GP")
+    st.caption("ใช้ราคาที่คู่แข่งขายจริงในแคมเปญที่เลือก หัก GP ตามที่กรอกด้านบน แล้วหารด้วยราคาเต็ม "
+               "สันนิษฐานว่าทุกแบรนด์จ่าย GP อัตราเดียวกัน (GP จริงของคู่แข่งไม่เปิดเผย และร้าน Mall "
+               "อาจเสียต่างจากร้านทั่วไป) ใช้เทียบกันเองเท่านั้น ไม่ใช่กำไรจริงของคู่แข่ง")
+    comp = extracted[(extracted.campaign_name == campaign) & extracted.brand.isin(picked)].copy()
+    for col in ["list_price", "display_price", "shop_voucher_thb"]:
+        comp[col] = pd.to_numeric(comp[col], errors="coerce")
+    comp["effective_price"] = comp["display_price"] - comp["shop_voucher_thb"].fillna(0)
+    comp["keep_pct"] = (comp["effective_price"] * (1 - comp["platform"].map(gp) / 100)
+                        / comp["list_price"] * 100)
+    keep = comp.pivot_table(index="brand", columns="platform", values="keep_pct", aggfunc="mean")
+    keep = keep.reindex(columns=[p for p in PLATFORMS if p in keep.columns])
+    if keep.empty:
+        st.info("ไม่มีรายการที่มีทั้งราคาเต็มและราคาขายในแคมเปญ/แบรนด์ที่เลือก")
+    else:
+        st.bar_chart(keep, stack=False)
+        st.dataframe(keep.style.format("{:,.1f}", na_rep="–"), use_container_width=True)
+        low = keep.stack().idxmin()
+        st.info(f"{low[0]} บน {low[1]} เหลือน้อยที่สุด ≈ {keep.loc[low]:.1f}% ของราคาเต็ม "
+                f"แปลว่าอาจยอมเสีย margin มากที่สุดเพื่อดันยอด")
+        missing = int(comp["keep_pct"].isna().sum())
+        if missing:
+            st.caption(f"ไม่นับ {missing} รายการที่ไม่เห็นราคาเต็มหรือราคาขายใน screenshot (– = ไม่มีข้อมูล)")
+
 with tab_eval:
     for live in sorted(METRICS.glob("evaluation_*.csv")):
         if live.name.startswith("evaluation_errors_"):
