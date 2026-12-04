@@ -6,6 +6,7 @@ public deployment on Streamlit Community Cloud).
 
 Run: streamlit run app.py
 """
+import copy
 import html
 from pathlib import Path
 
@@ -21,10 +22,19 @@ SOURCES = {
 PLATFORMS = ["shopee", "lazada", "tiktok"]
 # Margin simulator: GP / total platform fees (%) the team uses; edit here to change for everyone.
 GP_DEFAULT = {"shopee": 19.26, "lazada": 18.73, "tiktok": 13.91}
-COST_DEFAULT = 180.0  # our product cost per unit (THB), example figure
-OUR_PRODUCT_DEFAULT = "กันแดด"  # our product type (Thai label from PRODUCT_TH)
-OUR_SIZE_DEFAULT = 50.0  # our product size (ml or g)
-DISCOUNT_DEFAULT = {"shopee": 30, "lazada": 30, "tiktok": 30}  # our planned discount per platform (%)
+OUR_PRODUCT_DEFAULT = "กันแดด"  # product shown first in the simulator
+# Our own products, one entry per product type (keys = Thai labels in PRODUCT_TH).
+# Values typed on the page are kept per product while the page is open; edit here to keep them for everyone.
+OUR_PRODUCTS = {
+    "กันแดด": {"size": 30.0, "list_price": 650.0, "cost": 180.0,
+               "discount": {"shopee": 20, "lazada": 15, "tiktok": 10}},
+    "เซรั่ม": {"size": 30.0, "list_price": 590.0, "cost": 180.0,
+              "discount": {"shopee": 30, "lazada": 30, "tiktok": 30}},
+    "โฟมล้างหน้า": {"size": 100.0, "list_price": 290.0, "cost": 80.0,
+                    "discount": {"shopee": 30, "lazada": 30, "tiktok": 30}},
+    "มอยส์เจอไรเซอร์": {"size": 50.0, "list_price": 590.0, "cost": 180.0,
+                         "discount": {"shopee": 30, "lazada": 30, "tiktok": 30}},
+}
 PLATFORM_LABEL = {"shopee": "Shopee", "lazada": "Lazada", "tiktok": "TikTok Shop"}
 
 
@@ -98,6 +108,7 @@ def platform_table_html(t: pd.DataFrame) -> str:
 
 
 PRODUCT_TH = {"sunscreen": "กันแดด", "serum": "เซรั่ม", "cleanser": "โฟมล้างหน้า", "moisturizer": "มอยส์เจอไรเซอร์"}
+PRODUCT_KEY = {th: en for en, th in PRODUCT_TH.items()}
 
 st.set_page_config(page_title="Online Promonitor", page_icon="🔎", layout="wide")
 
@@ -406,18 +417,31 @@ with tab_alert:
 
 with tab_sim:
     st.subheader("Price Match Margin Simulator")
-    st.caption("กรอกตัวเลขของแบรนด์เราเอง (GP คู่แข่งไม่เปิดเผย ใช้เฉพาะของเรา) ค่า GP เริ่มต้นเป็นอัตราที่ทีมตั้งไว้ ต้นทุนเริ่มต้นเป็นตัวอย่าง "
-               "แก้บนหน้านี้ได้ แต่ค่าที่แก้จะไม่ถูกบันทึก ถ้าจะเปลี่ยนถาวรให้แก้ GP_DEFAULT / COST_DEFAULT ใน app.py")
+    st.caption("กรอกตัวเลขของแบรนด์เราเอง (GP คู่แข่งไม่เปิดเผย ใช้เฉพาะของเรา) ค่า GP เริ่มต้นเป็นอัตราที่ทีมตั้งไว้ "
+               "ข้อมูลสินค้าเริ่มต้นเป็นตัวอย่าง แก้บนหน้านี้ได้และจำแยกตามประเภทสินค้าจนกว่าจะรีเฟรช "
+               "ถ้าจะเปลี่ยนถาวรให้แก้ GP_DEFAULT / OUR_PRODUCTS ใน app.py")
+    # Each product type keeps its own inputs. Streamlit drops a widget's value once the widget
+    # is not drawn, so the values live in session_state["ours"] and are fed back as defaults.
+    if "ours" not in st.session_state:
+        st.session_state["ours"] = copy.deepcopy(OUR_PRODUCTS)
+    ours = st.session_state["ours"]
+    product_names = list(OUR_PRODUCTS)
     a, b = st.columns(2)
-    our_product = a.selectbox("ประเภทสินค้าของเรา", list(PRODUCT_TH.values()),
-                              index=list(PRODUCT_TH.values()).index(OUR_PRODUCT_DEFAULT), key="our_product")
-    our_size = b.number_input("ขนาดสินค้าของเรา (ml/g)", min_value=1.0, value=OUR_SIZE_DEFAULT, step=5.0)
-    list_price = a.number_input("ราคาเต็มของเรา (บาท)", min_value=1.0, value=590.0, step=10.0)
-    cost = b.number_input("ต้นทุนสินค้าต่อชิ้น (บาท)", min_value=0.0, value=COST_DEFAULT, step=10.0)
-    st.markdown("**ส่วนลดที่จะให้ในแต่ละแพลตฟอร์ม (%)**")
+    our_product = a.selectbox("ประเภทสินค้าของเรา (เลือกเพื่อกรอก/แก้ข้อมูล)", product_names,
+                              index=product_names.index(OUR_PRODUCT_DEFAULT), key="our_product")
+    cur = ours[our_product]
+    k = PRODUCT_KEY[our_product]
+    cur["size"] = b.number_input("ขนาดสินค้าของเรา (ml/g)", min_value=1.0, value=cur["size"], step=5.0,
+                                 key=f"size_{k}")
+    cur["list_price"] = a.number_input("ราคาเต็มของเรา (บาท)", min_value=1.0, value=cur["list_price"],
+                                       step=10.0, key=f"list_{k}")
+    cur["cost"] = b.number_input("ต้นทุนสินค้าต่อชิ้น (บาท)", min_value=0.0, value=cur["cost"], step=10.0,
+                                 key=f"cost_{k}")
+    st.markdown(f"**ส่วนลดที่จะให้ในแต่ละแพลตฟอร์ม (%) · {our_product}**")
     d = st.columns(3)
-    discount = {p: d[i].slider(PLATFORM_LABEL[p], 0, 80, DISCOUNT_DEFAULT[p], key=f"disc_{p}")
-                for i, p in enumerate(PLATFORMS)}
+    for i, p in enumerate(PLATFORMS):
+        cur["discount"][p] = d[i].slider(PLATFORM_LABEL[p], 0, 80, cur["discount"][p], key=f"disc_{p}_{k}")
+    our_size, list_price, cost, discount = cur["size"], cur["list_price"], cur["cost"], cur["discount"]
     our_sell = {p: list_price * (1 - discount[p] / 100) for p in PLATFORMS}
     st.markdown("**GP / ค่าธรรมเนียมรวมของแต่ละแพลตฟอร์ม (%)**")
     g = st.columns(3)
@@ -438,6 +462,15 @@ with tab_sim:
             f"{PLATFORM_LABEL[best]} เหลือกำไรต่อชิ้นมากที่สุด")
     if (sim["กำไรต่อชิ้น"] < 0).any():
         st.error("ระดับส่วนลดนี้ขาดทุนในบางแพลตฟอร์ม")
+    saved = pd.DataFrame({n: {"ขนาด (ml/g)": f"{v['size']:g}", "ราคาเต็ม": f"{v['list_price']:,.0f}",
+                              "ต้นทุน": f"{v['cost']:,.0f}",
+                              **{f"ส่วนลด {PLATFORM_LABEL[p]}": f"{v['discount'][p]}%" for p in PLATFORMS}}
+                          for n, v in ours.items()}).T
+    saved.index.name = "สินค้าของเรา"
+    st.markdown("**ข้อมูลสินค้าของเราที่กรอกไว้ (ทุกประเภท)**")
+    st.dataframe(saved, use_container_width=True)
+    st.caption("ค่าที่กรอกจะจำแยกตามประเภทสินค้า สลับไปกรอกประเภทอื่นแล้วข้อมูลเดิมไม่หาย (จำไว้จนกว่าจะรีเฟรชหน้า) "
+               "ถ้าจะเก็บถาวรให้ทุกคนเห็น ให้แก้ OUR_PRODUCTS ใน app.py")
 
     st.subheader("เทียบคู่แข่งรายสินค้า: จากราคาเต็ม เหลือเข้าแบรนด์จริงกี่บาท")
     st.caption("จับคู่สินค้าประเภทเดียวกันของแต่ละแบรนด์ แท่งยาวเท่าราคาเต็ม (บาท) แบ่งเป็น ส่วนที่ลดตามโปร, "
@@ -469,10 +502,14 @@ with tab_sim:
     valid = comp.dropna(subset=money)
 
     f1, f2 = st.columns(2)
-    prod = our_product  # compare against the same product type we entered above
-    f1.markdown(f"**ประเภทสินค้า:** {prod} ({our_size:g} ml/g)  \n"
-                "<span style='font-size:0.85em;opacity:0.7'>เปลี่ยนได้ที่ช่อง “ประเภทสินค้าของเรา” ด้านบน</span>",
-                unsafe_allow_html=True)
+    prod = f1.selectbox("ประเภทสินค้าของเรา (ที่จะเทียบ)", product_names,
+                        index=product_names.index(our_product), key="cmp_product")
+    # "แบรนด์เรา" rows below use the saved inputs of the product picked here
+    sel = ours[prod]
+    our_size, list_price = sel["size"], sel["list_price"]
+    our_sell = {p: list_price * (1 - sel["discount"][p] / 100) for p in PLATFORMS}
+    f1.caption(f"แบรนด์เรา: {prod} {our_size:g} ml/g ราคาเต็ม {list_price:,.0f} บาท ส่วนลด "
+               + ", ".join(f"{PLATFORM_LABEL[p]} {sel['discount'][p]}%" for p in PLATFORMS))
     view = f2.radio("แพลตฟอร์ม", ["เฉลี่ยทุกแพลตฟอร์ม"] + PLATFORMS, horizontal=True, key="keep_platform")
     shown = valid[valid["product"] == prod]
     if view != "เฉลี่ยทุกแพลตฟอร์ม":
