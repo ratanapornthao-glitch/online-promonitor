@@ -29,6 +29,38 @@ def platform_names(s: pd.Series) -> str:
     return ", ".join(PLATFORM_LABEL[p] for p in PLATFORMS if p in set(s))
 
 
+def platform_table(rows: pd.DataFrame, gp: dict, our_list: float, our_sell: float, order: list) -> pd.DataFrame:
+    """One row per brand, metrics split by platform so each GP rate has its own column.
+    Cells are text: Streamlit draws numeric NaN as "None"; "–" = not sold there / price not visible."""
+    cols = ["ราคาเต็ม", "ราคาขาย", "ค่า GP", "เหลือเข้าแบรนด์"]
+    ours = pd.DataFrame([[our_list, our_sell, our_sell * gp[p] / 100, our_sell * (1 - gp[p] / 100)]
+                         for p in PLATFORMS], columns=cols,
+                        index=pd.MultiIndex.from_product([["แบรนด์เรา"], PLATFORMS], names=["brand", "platform"]))
+    by = pd.concat([ours, rows.groupby(["brand", "platform"])[cols].mean()])
+    size = rows.groupby("brand")["size_ml_g"].median()
+
+    def cell(b, p, metric):
+        if (b, p) not in by.index:
+            return "–"
+        v = by.loc[(b, p), metric]
+        if metric == "เหลือเข้าแบรนด์":
+            return f"{v:,.0f} ({v / by.loc[(b, p), 'ราคาเต็ม'] * 100:.0f}%)"
+        return f"{v:,.0f}"
+
+    def list_range(b):
+        v = by.loc[b, "ราคาเต็ม"]
+        return f"{v.min():,.0f}" if v.min() == v.max() else f"{v.min():,.0f}–{v.max():,.0f}"
+
+    out = pd.DataFrame(index=pd.Index(["แบรนด์เรา"] + order, name="แบรนด์"))
+    out["ขนาด (ml/g)"] = [f"{size[b]:g}" if pd.notna(size.get(b)) else "–" for b in out.index]
+    out["ราคาเต็ม"] = [list_range(b) for b in out.index]
+    for metric in cols[1:]:
+        for p in PLATFORMS:
+            name = f"{metric} {PLATFORM_LABEL[p]}" + (f" ({gp[p]:g}%)" if metric == "ค่า GP" else "")
+            out[name] = [cell(b, p, metric) for b in out.index]
+    return out
+
+
 PRODUCT_TH = {"sunscreen": "กันแดด", "serum": "เซรั่ม", "cleanser": "โฟมล้างหน้า", "moisturizer": "มอยส์เจอไรเซอร์"}
 
 st.set_page_config(page_title="Online Promonitor", page_icon="🔎", layout="wide")
@@ -312,10 +344,10 @@ with tab_sim:
                          tooltip=["brand", "ส่วน", alt.Tooltip("บาท:Q", format=",.0f")])
                  .properties(height=46 * len(table) + 40))
         st.altair_chart(chart, use_container_width=True)
-        fmt = {**{m: "{:,.0f}" for m in money}, "เหลือ % ของราคาเต็ม": "{:.1f}%",
-               "ขนาด (ml/g)": "{:g}", "แพลตฟอร์ม": "{}"}
-        # Text cells: Streamlit draws numeric NaN as "None"; "–" means not shown / not applicable.
-        st.dataframe(table.apply(lambda c: c.map(lambda v: "–" if pd.isna(v) else fmt[c.name].format(v))),
+        st.markdown(f"**ตัวเลขแยกตามแพลตฟอร์ม ({prod})** · เหลือเข้าแบรนด์ แสดงเป็น บาท (% ของราคาเต็ม) "
+                    "· – = ไม่มีขายบนแพลตฟอร์มนั้น หรือ screenshot ไม่เห็นราคา")
+        st.dataframe(platform_table(valid[valid["product"] == prod], gp, list_price, our_sell,
+                                    [b for b in table.index if b != "แบรนด์เรา"]),
                      use_container_width=True)
         rivals = table.drop(index="แบรนด์เรา")
         low = rivals["เหลือ % ของราคาเต็ม"].idxmin()
