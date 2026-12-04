@@ -48,7 +48,7 @@ CAMPAIGN_PREFIX = [  # folder-name prefix -> campaign_type
     (re.compile(r"^normal_"), "normal"),
     (re.compile(r"^\d{1,2}\.\d{1,2}_"), "double_date"),
     (re.compile(r"^payday_"), "payday"),
-    (re.compile(r"^brand_?day_"), "brand_day"),
+    (re.compile(r"^brand[ _]?(day|sale)_"), "brand_day"),  # e.g. brand_day_..., "Brand Sale_..."
     (re.compile(r"^flash(_sale)?_"), "flash_sale"),
     (re.compile(r"^seasonal_"), "seasonal"),
     (re.compile(r"^launch_"), "launch"),

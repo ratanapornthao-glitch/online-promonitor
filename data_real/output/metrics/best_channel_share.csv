@@ -1,9 +1,9 @@
 campaign_type,campaign_name,brand,platform,cheapest_count,skus_compared,best_channel_share_pct
-normal,normal_2026-11-17,CeraVe,shopee,4,4,100.0
-normal,normal_2026-11-17,Eucerin,lazada,4,4,100.0
-normal,normal_2026-11-17,INGU,shopee,1,4,25.0
-normal,normal_2026-11-17,INGU,tiktok,3,4,75.0
-normal,normal_2026-11-17,MizuMi,lazada,2,4,50.0
-normal,normal_2026-11-17,MizuMi,tiktok,2,4,50.0
-normal,normal_2026-11-17,innisfree,lazada,2,4,50.0
-normal,normal_2026-11-17,innisfree,shopee,2,4,50.0
+brand_day,Brand Sale_2026-11-17,CeraVe,shopee,4,4,100.0
+brand_day,Brand Sale_2026-11-17,Eucerin,lazada,4,4,100.0
+brand_day,Brand Sale_2026-11-17,INGU,shopee,1,4,25.0
+brand_day,Brand Sale_2026-11-17,INGU,tiktok,3,4,75.0
+brand_day,Brand Sale_2026-11-17,MizuMi,lazada,2,4,50.0
+brand_day,Brand Sale_2026-11-17,MizuMi,tiktok,2,4,50.0
+brand_day,Brand Sale_2026-11-17,innisfree,lazada,2,4,50.0
+brand_day,Brand Sale_2026-11-17,innisfree,shopee,2,4,50.0

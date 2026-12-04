@@ -20,8 +20,10 @@ SOURCES = {
 }
 PLATFORMS = ["shopee", "lazada", "tiktok"]
 # Margin simulator: GP / total platform fees (%) the team uses; edit here to change for everyone.
-GP_DEFAULT = {"shopee": 22.47, "lazada": 21.94, "tiktok": 24.08}
+GP_DEFAULT = {"shopee": 19.26, "lazada": 18.73, "tiktok": 13.91}
 COST_DEFAULT = 180.0  # our product cost per unit (THB), example figure
+OUR_PRODUCT_DEFAULT = "กันแดด"  # our product type (Thai label from PRODUCT_TH)
+OUR_SIZE_DEFAULT = 50.0  # our product size (ml or g)
 DISCOUNT_DEFAULT = {"shopee": 30, "lazada": 30, "tiktok": 30}  # our planned discount per platform (%)
 PLATFORM_LABEL = {"shopee": "Shopee", "lazada": "Lazada", "tiktok": "TikTok Shop"}
 
@@ -32,7 +34,7 @@ def platform_names(s: pd.Series) -> str:
 
 
 def platform_table(rows: pd.DataFrame, gp: dict, our_list: float, our_sell: dict, order: list,
-                   platforms: list) -> pd.DataFrame:
+                   platforms: list, our_size: float | None = None) -> pd.DataFrame:
     """One row per brand, metrics split by platform so each GP rate has its own column;
     only the given platforms are shown (and used for the list price).
     Cells are text: Streamlit draws numeric NaN as "None"; "–" = not sold there / price not visible."""
@@ -57,6 +59,7 @@ def platform_table(rows: pd.DataFrame, gp: dict, our_list: float, our_sell: dict
         return f"{v.min():,.0f}" if v.min() == v.max() else f"{v.min():,.0f}–{v.max():,.0f}"
 
     out = pd.DataFrame(index=pd.Index(["แบรนด์เรา"] + order, name="แบรนด์"))
+    size = pd.concat([size, pd.Series({"แบรนด์เรา": our_size})])
     out["ขนาด (ml/g)"] = [f"{size[b]:g}" if pd.notna(size.get(b)) else "–" for b in out.index]
     out["ราคาเต็ม"] = [list_range(b) for b in out.index]
     for p in platforms:  # grouped by platform: ราคาขาย | ค่า GP | เหลือเข้าแบรนด์
@@ -406,6 +409,9 @@ with tab_sim:
     st.caption("กรอกตัวเลขของแบรนด์เราเอง (GP คู่แข่งไม่เปิดเผย ใช้เฉพาะของเรา) ค่า GP เริ่มต้นเป็นอัตราที่ทีมตั้งไว้ ต้นทุนเริ่มต้นเป็นตัวอย่าง "
                "แก้บนหน้านี้ได้ แต่ค่าที่แก้จะไม่ถูกบันทึก ถ้าจะเปลี่ยนถาวรให้แก้ GP_DEFAULT / COST_DEFAULT ใน app.py")
     a, b = st.columns(2)
+    our_product = a.selectbox("ประเภทสินค้าของเรา", list(PRODUCT_TH.values()),
+                              index=list(PRODUCT_TH.values()).index(OUR_PRODUCT_DEFAULT), key="our_product")
+    our_size = b.number_input("ขนาดสินค้าของเรา (ml/g)", min_value=1.0, value=OUR_SIZE_DEFAULT, step=5.0)
     list_price = a.number_input("ราคาเต็มของเรา (บาท)", min_value=1.0, value=590.0, step=10.0)
     cost = b.number_input("ต้นทุนสินค้าต่อชิ้น (บาท)", min_value=0.0, value=COST_DEFAULT, step=10.0)
     st.markdown("**ส่วนลดที่จะให้ในแต่ละแพลตฟอร์ม (%)**")
@@ -463,8 +469,10 @@ with tab_sim:
     valid = comp.dropna(subset=money)
 
     f1, f2 = st.columns(2)
-    products = [p for p in PRODUCT_TH.values() if p in set(valid["product"])]
-    prod = f1.selectbox("ประเภทสินค้า", products) if products else None
+    prod = our_product  # compare against the same product type we entered above
+    f1.markdown(f"**ประเภทสินค้า:** {prod} ({our_size:g} ml/g)  \n"
+                "<span style='font-size:0.85em;opacity:0.7'>เปลี่ยนได้ที่ช่อง “ประเภทสินค้าของเรา” ด้านบน</span>",
+                unsafe_allow_html=True)
     view = f2.radio("แพลตฟอร์ม", ["เฉลี่ยทุกแพลตฟอร์ม"] + PLATFORMS, horizontal=True, key="keep_platform")
     shown = valid[valid["product"] == prod]
     if view != "เฉลี่ยทุกแพลตฟอร์ม":
@@ -479,7 +487,7 @@ with tab_sim:
         sell = sum(our_sell[p] for p in ps) / len(ps)
         fee = sum(our_sell[p] * gp[p] / 100 for p in ps) / len(ps)
         our_where = "ทุกแพลตฟอร์ม (เฉลี่ย)" if view == "เฉลี่ยทุกแพลตฟอร์ม" else PLATFORM_LABEL[view]
-        table.loc["แบรนด์เรา"] = [None, our_where, list_price, list_price - sell, sell, fee, sell - fee]
+        table.loc["แบรนด์เรา"] = [our_size, our_where, list_price, list_price - sell, sell, fee, sell - fee]
         table["เหลือ % ของราคาเต็ม"] = table["เหลือเข้าแบรนด์"] / table["ราคาเต็ม"] * 100
         table = table.sort_values("เหลือ % ของราคาเต็ม")
         labels = {b: (f"{b} ({r['ขนาด (ml/g)']:g} ml/g)" if pd.notna(r["ขนาด (ml/g)"]) else b)
@@ -503,7 +511,7 @@ with tab_sim:
                     "· – = ไม่มีขายบนแพลตฟอร์มนั้น หรือ screenshot ไม่เห็นราคา")
         st.html(platform_table_html(platform_table(valid[valid["product"] == prod], gp, list_price, our_sell,
                                                    [b for b in table.index if b != "แบรนด์เรา"],
-                                                   PLATFORMS if view == "เฉลี่ยทุกแพลตฟอร์ม" else [view])))
+                                                   PLATFORMS if view == "เฉลี่ยทุกแพลตฟอร์ม" else [view], our_size)))
         rivals = table.drop(index="แบรนด์เรา")
         low = rivals["เหลือ % ของราคาเต็ม"].idxmin()
         r = rivals.loc[low]
