@@ -165,6 +165,9 @@ with tab_channel:
         d = depth[(depth.campaign_type == camp_type) & depth.brand.isin(picked)]
         heat = d.pivot(index="brand", columns="platform", values="avg_discount_pct").reindex(columns=PLATFORMS)
         heatmap(heat, "Blues", "{:.1f}%")
+        if (DATA.parent / "manual_prices.csv").exists():
+            st.caption("innisfree บน Shopee: ราคาเต็มคนเติมเอง และราคาขายเป็นราคาหลังโค้ดร้านค้า "
+                       "เพราะหน้าสินค้าไม่แสดงราคาขีดฆ่า (ที่มา: data_real/manual_prices.csv)")
     share = load("best_channel_share")
     if not share.empty:
         st.subheader("Best Channel Share: แพลตฟอร์มที่ถูกที่สุด (% ของ SKU)")

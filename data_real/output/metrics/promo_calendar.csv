@@ -12,5 +12,5 @@ start_date,campaign_name,campaign_type,brand,platform,avg_discount_pct,max_disco
 2026-11-17,normal_2026-11-17,normal,MizuMi,shopee,43.6,50.0,100.0,gift_threshold,4
 2026-11-17,normal_2026-11-17,normal,MizuMi,tiktok,49.3,54.9,100.0,none,4
 2026-11-17,normal_2026-11-17,normal,innisfree,lazada,18.2,22.0,100.0,gift_threshold,4
-2026-11-17,normal_2026-11-17,normal,innisfree,shopee,,,75.0,multi_buy,4
+2026-11-17,normal_2026-11-17,normal,innisfree,shopee,23.2,34.3,100.0,multi_buy,4
 2026-11-17,normal_2026-11-17,normal,innisfree,tiktok,15.1,19.2,100.0,gift_threshold,4

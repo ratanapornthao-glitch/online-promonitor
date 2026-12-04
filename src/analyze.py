@@ -34,6 +34,8 @@ def load(data_dir: Path) -> pd.DataFrame:
     # Recompute derived fields so the formulas in CLAUDE.md always hold.
     df["effective_price"] = df["display_price"] - df["shop_voucher_thb"]
     df["price_per_unit"] = df["effective_price"] / (df["size_ml_g"] * df["pack_qty"])
+    df = apply_manual_prices(df, data_dir.parent / "manual_prices.csv")
+    df["price_per_unit"] = df["effective_price"] / (df["size_ml_g"] * df["pack_qty"])
     df["discount_depth_pct"] = (1 - df["effective_price"] / df["list_price"]) * 100
 
     sku_path = data_dir / "sku_map.csv"
@@ -46,6 +48,20 @@ def load(data_dir: Path) -> pd.DataFrame:
     # Fall back to the raw title so unmatched rows are still analysable per platform.
     df["sku_id"] = df["sku_id"].fillna(df["brand"] + "|" + df["product_name_raw"])
     df["brand"] = normalize_brand(df["brand"])
+    return df
+
+
+def apply_manual_prices(df: pd.DataFrame, path: Path) -> pd.DataFrame:
+    """Fill prices a human entered for screenshots where the page did not show them
+    (e.g. Shopee pages with only the after-code price). Only fills blanks; extracted.csv
+    is left untouched so agent accuracy is still measured on what the agent read."""
+    if not path.exists():
+        return df
+    manual = pd.read_csv(path).set_index("screenshot_file")
+    rows = df["screenshot_file"].isin(manual.index)
+    for col in ["list_price", "effective_price"]:
+        if col in manual.columns:
+            df.loc[rows, col] = df.loc[rows, col].fillna(df.loc[rows, "screenshot_file"].map(manual[col]))
     return df
 
 
