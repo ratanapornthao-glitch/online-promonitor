@@ -8,6 +8,7 @@ Run: streamlit run app.py
 """
 import copy
 import html
+import io
 from pathlib import Path
 
 import altair as alt
@@ -23,8 +24,10 @@ PLATFORMS = ["shopee", "lazada", "tiktok"]
 # Margin simulator: GP / total platform fees (%) the team uses; edit here to change for everyone.
 GP_DEFAULT = {"shopee": 19.26, "lazada": 18.73, "tiktok": 13.91}
 OUR_PRODUCT_DEFAULT = "กันแดด"  # product shown first in the simulator
-# Our own products, one entry per product type (keys = Thai labels in PRODUCT_TH).
-# Values typed on the page are kept per product while the page is open; edit here to keep them for everyone.
+# Our products and GP rates are read from this Excel file (sheets "products" and "gp").
+# The team edits it (or downloads it from the simulator page), then commits and pushes.
+OUR_PRODUCTS_XLSX = ROOT / "data_real" / "our_products.xlsx"
+# Fallback when the Excel file is missing or a product row is incomplete.
 OUR_PRODUCTS = {
     "กันแดด": {"size": 30.0, "list_price": 650.0, "cost": 180.0,
                "discount": {"shopee": 20, "lazada": 15, "tiktok": 10}},
@@ -41,6 +44,57 @@ PLATFORM_LABEL = {"shopee": "Shopee", "lazada": "Lazada", "tiktok": "TikTok Shop
 def platform_names(s: pd.Series) -> str:
     """Platforms a row was averaged over, in the usual order, e.g. 'Shopee, Lazada'."""
     return ", ".join(PLATFORM_LABEL[p] for p in PLATFORMS if p in set(s))
+
+
+PRODUCT_COLS = ["product_type", "size_ml_g", "list_price", "cost"] + [f"discount_{p}" for p in PLATFORMS]
+
+
+def our_products_xlsx(ours: dict, gp: dict) -> bytes:
+    """Our product inputs + GP rates as an Excel file (same layout the app reads back)."""
+    en = {th: en for en, th in PRODUCT_TH.items()}
+    products = pd.DataFrame([{"product_type": en[th], "size_ml_g": v["size"], "list_price": v["list_price"],
+                              "cost": v["cost"], **{f"discount_{p}": v["discount"][p] for p in PLATFORMS}}
+                             for th, v in ours.items()], columns=PRODUCT_COLS)
+    rates = pd.DataFrame({"platform": PLATFORMS, "gp_pct": [gp[p] for p in PLATFORMS]})
+    buf = io.BytesIO()
+    with pd.ExcelWriter(buf, engine="openpyxl") as xw:
+        products.to_excel(xw, sheet_name="products", index=False)
+        rates.to_excel(xw, sheet_name="gp", index=False)
+    return buf.getvalue()
+
+
+@st.cache_data
+def read_our_products(path: str, mtime: float) -> tuple[dict, dict, list]:
+    """(products keyed by Thai label, GP % by platform, problems). Anything missing or not a
+    number falls back to OUR_PRODUCTS / GP_DEFAULT, and is listed in problems."""
+    ours, gp, problems = copy.deepcopy(OUR_PRODUCTS), dict(GP_DEFAULT), []
+    if not mtime:
+        return ours, gp, [f"ไม่พบไฟล์ {Path(path).name} ใช้ค่าตัวอย่างในโค้ด"]
+    try:
+        sheets = pd.read_excel(path, sheet_name=None)
+    except Exception as e:  # unreadable file: keep the defaults, tell the user
+        return ours, gp, [f"อ่าน {Path(path).name} ไม่ได้ ({e.__class__.__name__}) ใช้ค่าตัวอย่างในโค้ด"]
+    for _, r in sheets.get("products", pd.DataFrame()).iterrows():
+        th = PRODUCT_TH.get(str(r.get("product_type", "")).strip().lower())
+        if th is None:
+            problems.append(f"ไม่รู้จัก product_type “{r.get('product_type')}”")
+            continue
+        vals = {c: pd.to_numeric(r.get(c), errors="coerce") for c in PRODUCT_COLS[1:]}
+        bad = [c for c, v in vals.items() if pd.isna(v)]
+        if bad:
+            problems.append(f"{th}: ช่อง {', '.join(bad)} ว่างหรือไม่ใช่ตัวเลข ใช้ค่าตัวอย่างแทนช่องนั้น")
+        d = ours[th]
+        d["size"] = float(vals["size_ml_g"]) if pd.notna(vals["size_ml_g"]) else d["size"]
+        d["list_price"] = float(vals["list_price"]) if pd.notna(vals["list_price"]) else d["list_price"]
+        d["cost"] = float(vals["cost"]) if pd.notna(vals["cost"]) else d["cost"]
+        for p in PLATFORMS:
+            v = vals[f"discount_{p}"]
+            d["discount"][p] = int(min(max(v, 0), 80)) if pd.notna(v) else d["discount"][p]
+    for _, r in sheets.get("gp", pd.DataFrame()).iterrows():
+        p, v = str(r.get("platform", "")).strip().lower(), pd.to_numeric(r.get("gp_pct"), errors="coerce")
+        if p in gp and pd.notna(v):
+            gp[p] = float(v)
+    return ours, gp, problems
 
 
 def platform_table(rows: pd.DataFrame, gp: dict, our_list: float, our_sell: dict, order: list,
@@ -418,12 +472,16 @@ with tab_alert:
 with tab_sim:
     st.subheader("Price Match Margin Simulator")
     st.caption("กรอกตัวเลขของแบรนด์เราเอง (GP คู่แข่งไม่เปิดเผย ใช้เฉพาะของเรา) ค่า GP เริ่มต้นเป็นอัตราที่ทีมตั้งไว้ "
-               "ข้อมูลสินค้าเริ่มต้นเป็นตัวอย่าง แก้บนหน้านี้ได้และจำแยกตามประเภทสินค้าจนกว่าจะรีเฟรช "
-               "ถ้าจะเปลี่ยนถาวรให้แก้ GP_DEFAULT / OUR_PRODUCTS ใน app.py")
+               "ข้อมูลสินค้าแก้บนหน้านี้ได้และจำแยกตามประเภทสินค้าจนกว่าจะรีเฟรช "
+               f"ค่าเริ่มต้นอ่านจาก {OUR_PRODUCTS_XLSX.parent.name}/{OUR_PRODUCTS_XLSX.name}")
     # Each product type keeps its own inputs. Streamlit drops a widget's value once the widget
     # is not drawn, so the values live in session_state["ours"] and are fed back as defaults.
+    file_products, file_gp, file_problems = read_our_products(
+        str(OUR_PRODUCTS_XLSX), OUR_PRODUCTS_XLSX.stat().st_mtime if OUR_PRODUCTS_XLSX.exists() else 0.0)
+    for msg in file_problems:
+        st.warning(msg)
     if "ours" not in st.session_state:
-        st.session_state["ours"] = copy.deepcopy(OUR_PRODUCTS)
+        st.session_state["ours"] = copy.deepcopy(file_products)
     ours = st.session_state["ours"]
     product_names = list(OUR_PRODUCTS)
     a, b = st.columns(2)
@@ -445,7 +503,7 @@ with tab_sim:
     our_sell = {p: list_price * (1 - discount[p] / 100) for p in PLATFORMS}
     st.markdown("**GP / ค่าธรรมเนียมรวมของแต่ละแพลตฟอร์ม (%)**")
     g = st.columns(3)
-    gp = {p: g[i].number_input(p, min_value=0.0, max_value=60.0, value=GP_DEFAULT[p],
+    gp = {p: g[i].number_input(p, min_value=0.0, max_value=60.0, value=file_gp[p],
                                step=0.5, key=f"gp_{p}") for i, p in enumerate(PLATFORMS)}
     sim = pd.DataFrame({
         "platform": PLATFORMS,
@@ -469,8 +527,12 @@ with tab_sim:
     saved.index.name = "สินค้าของเรา"
     st.markdown("**ข้อมูลสินค้าของเราที่กรอกไว้ (ทุกประเภท)**")
     st.dataframe(saved, use_container_width=True)
-    st.caption("ค่าที่กรอกจะจำแยกตามประเภทสินค้า สลับไปกรอกประเภทอื่นแล้วข้อมูลเดิมไม่หาย (จำไว้จนกว่าจะรีเฟรชหน้า) "
-               "ถ้าจะเก็บถาวรให้ทุกคนเห็น ให้แก้ OUR_PRODUCTS ใน app.py")
+    st.download_button("ดาวน์โหลดข้อมูลสินค้าและ GP เป็น Excel", our_products_xlsx(ours, gp),
+                       file_name=OUR_PRODUCTS_XLSX.name,
+                       mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    st.caption("ค่าที่กรอกจะจำแยกตามประเภทสินค้าจนกว่าจะรีเฟรชหน้า ถ้าจะเก็บถาวรให้ทุกคนเห็น: กดดาวน์โหลด "
+               f"แล้วนำไฟล์ไปแทน {OUR_PRODUCTS_XLSX.parent.name}/{OUR_PRODUCTS_XLSX.name} ในโฟลเดอร์โปรเจกต์ "
+               "จากนั้น commit + push (หรือแก้ไฟล์ Excel นั้นโดยตรงก็ได้)")
 
     st.subheader("เทียบคู่แข่งรายสินค้า: จากราคาเต็ม เหลือเข้าแบรนด์จริงกี่บาท")
     st.caption("จับคู่สินค้าประเภทเดียวกันของแต่ละแบรนด์ แท่งยาวเท่าราคาเต็ม (บาท) แบ่งเป็น ส่วนที่ลดตามโปร, "
