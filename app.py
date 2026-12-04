@@ -185,6 +185,10 @@ if IS_REAL:
 elif (ROOT / "data" / "synthetic_truth.csv").exists():
     st.warning("ข้อมูลในหน้านี้เป็นข้อมูลสังเคราะห์ (synthetic) สำหรับสาธิตระบบ แบรนด์ทั้งหมดเป็นชื่อสมมติ")
 
+CAMP = load("campaign_listing")
+CAMP = CAMP[(CAMP.campaign_name == campaign) & CAMP.brand.isin(picked)] if not CAMP.empty else CAMP
+HAS_CAMP = bool(not CAMP.empty and CAMP.has_campaign.any())  # synthetic data has no banner text
+
 tab_brief, tab_campaign, tab_calendar, tab_channel, tab_upsell, tab_alert, tab_sim, tab_eval = st.tabs(
     ["สรุป Insight", "Campaign Pattern", "ปฏิทินโปรคู่แข่ง", "Channel Strategy", "กลไกอัพเซลล์",
      "สัญญาณเตือน", "Margin Simulator", "ความแม่นยำ Agent"])
@@ -207,6 +211,27 @@ with tab_campaign:
         by_type = by_type[by_type.brand.isin(picked)].set_index("brand")
         st.bar_chart(by_type)
         st.dataframe(by_type, use_container_width=True)
+    if HAS_CAMP:
+        st.subheader("ส่วนลดตอนมีแคมเปญ เทียบกับไม่มีแคมเปญ (ในวันเดียวกัน)")
+        c = CAMP.dropna(subset=["discount_depth_pct"])
+        g = c.groupby(["brand", "has_campaign"]).discount_depth_pct.agg(["mean", "size"]).unstack("has_campaign")
+        cmp_ = pd.DataFrame(index=g.index)
+        cmp_["มีแคมเปญ (%)"] = g.get(("mean", True))
+        cmp_["ไม่มีแคมเปญ (%)"] = g.get(("mean", False))
+        cmp_["ต่างกัน (pp)"] = cmp_["มีแคมเปญ (%)"] - cmp_["ไม่มีแคมเปญ (%)"]
+        cmp_["จำนวน listing (มี / ไม่มี)"] = [f"{int(a) if pd.notna(a) else 0} / {int(b) if pd.notna(b) else 0}"
+                                            for a, b in zip(g.get(("size", True)), g.get(("size", False)))]
+        allrow = c.groupby("has_campaign").discount_depth_pct.agg(["mean", "size"])
+        cmp_.loc["ทุกแบรนด์"] = [allrow["mean"].get(True), allrow["mean"].get(False),
+                                 allrow["mean"].get(True, float("nan")) - allrow["mean"].get(False, float("nan")),
+                                 f"{int(allrow['size'].get(True, 0))} / {int(allrow['size'].get(False, 0))}"]
+        fmt4 = {"มีแคมเปญ (%)": "{:.1f}", "ไม่มีแคมเปญ (%)": "{:.1f}", "ต่างกัน (pp)": "{:+.1f}",
+                "จำนวน listing (มี / ไม่มี)": "{}"}
+        st.dataframe(cmp_.apply(lambda col: col.map(lambda v: "–" if pd.isna(v) else fmt4[col.name].format(v))),
+                     use_container_width=True)
+        st.caption("ใช้แทน Campaign Uplift ชั่วคราวเมื่อมีข้อมูลวันเดียว เทียบส่วนลดเฉลี่ยของ listing ที่มีแบนเนอร์แคมเปญที่ยังไม่หมดเขต "
+                   "กับ listing ที่ไม่มี ตัวอย่างน้อยและเป็นคนละสินค้า/แพลตฟอร์ม ตัวเลขจึง **อาจ** สะท้อนการเลือกสินค้าเข้าแคมเปญ "
+                   "มากกว่าผลของแคมเปญเอง")
     breadth = load("promo_breadth")
     if not breadth.empty:
         st.subheader("Promo Breadth: % ของรายการที่ร่วมโปร")
@@ -248,11 +273,8 @@ with tab_calendar:
         if not undated.empty:
             u = (undated.groupby("row").campaign_label.agg(lambda x: ", ".join(sorted(set(x)))))
             st.markdown("**แคมเปญที่เห็นแต่ไม่มีวันที่บนหน้า:** " + " · ".join(f"{r}: {c}" for r, c in u.items()))
-        old_banner = tl[tl.status == "ended"]
-        if not old_banner.empty:
-            st.warning("แบนเนอร์หมดเขตแล้วแต่ยังแสดงบนหน้าสินค้า (ราคาหรือส่วนลดที่เห็นอาจไม่ใช่ของจริง): " + " · ".join(
-                f"{r.row} {r.campaign_label} ({pd.Timestamp(r.start_date):%d/%m}–{pd.Timestamp(r.end_date):%d/%m})"
-                for r in old_banner.itertuples()))
+        if (tl.status == "ended").any():
+            st.caption("แบนเนอร์ที่หมดเขตแล้วแต่ยังแสดงอยู่ ดูรายละเอียดที่แท็บสัญญาณเตือน")
         quiet = sorted(set(picked) - set(tl.brand))
         if quiet:
             st.caption(f"ไม่พบแบนเนอร์แคมเปญในภาพของ: {', '.join(quiet)}")
@@ -292,6 +314,34 @@ with tab_channel:
         if (DATA.parent / "manual_prices.csv").exists():
             st.caption("บางรายการ (เช่น innisfree, CeraVe, INGU บน Shopee) คนเติมราคาเต็ม/ราคาขายเอง "
                        "เพราะหน้าสินค้าไม่แสดงราคาขีดฆ่าหรือแสดงแค่ราคาหลังโค้ด (ที่มา: data_real/manual_prices.csv)")
+    if HAS_CAMP:
+        st.subheader("ใครทำแคมเปญบนแพลตฟอร์มไหน (จากแบนเนอร์ในภาพ)")
+        cov = (CAMP.groupby(["brand", "platform"]).has_campaign.mean() * 100).unstack().reindex(columns=PLATFORMS)
+        heatmap(cov, "Greens", "{:.0f}%")
+        n_live, n_all = int(CAMP.has_campaign.sum()), len(CAMP)
+        st.caption(f"% ของ listing ที่มีแบนเนอร์แคมเปญที่ยังไม่หมดเขต รวม {n_live} จาก {n_all} listing "
+                   f"({n_all - n_live} listing ไม่พบแคมเปญ)")
+
+        def labels_by_platform(df, col):
+            parts = []
+            for p in PLATFORMS:
+                names = sorted({n for v in df.loc[df.platform == p, col] if isinstance(v, str) and v
+                                for n in v.split(";")})
+                if names:
+                    parts.append(f"{PLATFORM_LABEL[p]}: {', '.join(names)}")
+            return " · ".join(parts) or "–"
+
+        who = pd.DataFrame({
+            "แบรนด์จัดเอง (สันนิษฐาน)": CAMP.groupby("brand").apply(labels_by_platform, "brand_campaigns"),
+            "เข้าร่วมแคมเปญของแพลตฟอร์ม": CAMP.groupby("brand").apply(labels_by_platform, "platform_campaigns"),
+            "ไม่พบแคมเปญบน": CAMP.groupby("brand").apply(
+                lambda d: ", ".join(PLATFORM_LABEL[p] for p in PLATFORMS
+                                    if p in set(d.platform) and not d[d.platform == p].has_campaign.any()) or "–"),
+        })
+        st.subheader("แคมเปญของแพลตฟอร์ม vs แคมเปญที่แบรนด์จัดเอง")
+        st.dataframe(who, use_container_width=True)
+        st.caption("แคมเปญของแพลตฟอร์ม = Mid-Month Brands Sale, Shopee ทุกวันที่ 15, Flash Sale, LazFlash "
+                   "ที่เหลือเป็นแบนเนอร์ของร้าน จึงสันนิษฐานว่าแบรนด์จัดและออกเงินเอง (แบรนด์อาจได้ส่วนร่วมจากแพลตฟอร์ม)")
     share = load("best_channel_share")
     if not share.empty:
         st.subheader("Best Channel Share: แพลตฟอร์มที่ถูกที่สุด (% ของ SKU)")
@@ -315,6 +365,29 @@ with tab_upsell:
                      use_container_width=True, hide_index=True)
 
 with tab_alert:
+    tla = load("campaign_timeline")
+    tla = tla[(tla.campaign_name == campaign) & tla.brand.isin(picked)] if not tla.empty else tla
+    if not tla.empty:
+        running = tla[tla.status == "running"]
+        if camp_type == "normal" and not running.empty:
+            st.subheader("“วันปกติ” นี้มีแคมเปญทับอยู่")
+            st.warning(f"แคมเปญนี้ตั้งเป็นวันปกติ แต่วันที่แคปมีแคมเปญกำลังวิ่งอยู่ {running.campaign_label.nunique()} แคมเปญ "
+                       f"ใน {running.brand.nunique()} แบรนด์ ({', '.join(sorted(running.brand.unique()))}) "
+                       "ส่วนลดที่เห็นจึงอาจสูงกว่าราคาปกติจริง ไม่ควรใช้เป็น baseline ของ Campaign Uplift")
+            st.dataframe(running.assign(แพลตฟอร์ม=running.platform.map(PLATFORM_LABEL))
+                         [["brand", "แพลตฟอร์ม", "campaign_label", "start_date", "end_date"]]
+                         .rename(columns={"brand": "แบรนด์", "campaign_label": "แคมเปญ",
+                                          "start_date": "เริ่ม", "end_date": "จบ"}),
+                         use_container_width=True, hide_index=True)
+        ended = tla[tla.status == "ended"]
+        if not ended.empty:
+            st.subheader("แบนเนอร์หมดเขตแล้วแต่ยังแสดงบนหน้าสินค้า")
+            st.warning("ราคาเต็มหรือส่วนลดที่เห็นบนหน้าเหล่านี้อาจอิงโปรที่จบไปแล้ว ควรตรวจก่อนใช้ตัวเลข")
+            st.dataframe(ended.assign(แพลตฟอร์ม=ended.platform.map(PLATFORM_LABEL))
+                         [["brand", "แพลตฟอร์ม", "campaign_label", "start_date", "end_date", "listings"]]
+                         .rename(columns={"brand": "แบรนด์", "campaign_label": "แคมเปญ", "start_date": "เริ่ม",
+                                          "end_date": "จบ", "listings": "จำนวนภาพ"}),
+                         use_container_width=True, hide_index=True)
     fake = load("fake_discount")
     st.subheader("ราคาเต็มถูกปรับขึ้นก่อนลด (อาจเป็น fake discount)")
     f = fake[(fake.campaign_name == campaign) & fake.brand.isin(picked)] if not fake.empty else fake

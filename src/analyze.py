@@ -219,43 +219,65 @@ UNDATED_CAMPAIGNS = [
 ]
 
 
+def find_campaigns(text: str, snap: pd.Timestamp) -> list[dict]:
+    """Campaign banners named in one listing's text, with the dates the banner shows.
+    status is relative to the screenshot date: running / ended (banner still shown) / upcoming / no_date."""
+    found = []
+    for pat, label, org in DATED_CAMPAIGNS:
+        m = re.search(pat, text)
+        if not m or label in {f["campaign_label"] for f in found}:
+            continue
+        g = m.groupdict()
+        m2 = MONTHS[g["m2"].lower()]
+        m1 = MONTHS[g["m1"].lower()] if g.get("m1") else m2
+        start = pd.Timestamp(snap.year, m1, int(g["d1"]))
+        end = pd.Timestamp(snap.year, m2, int(g["d2"]))
+        status = "ended" if end < snap else ("upcoming" if start > snap else "running")
+        found.append({"campaign_label": label, "organizer": org, "start_date": start, "end_date": end,
+                      "status": status})
+    labels = {f["campaign_label"] for f in found}
+    for pat, label, org in UNDATED_CAMPAIGNS:
+        if re.search(pat, text) and not (label == "Flash Sale" and "LazFlash" in labels):
+            labels.add(label)
+            found.append({"campaign_label": label, "organizer": org, "start_date": pd.NaT,
+                          "end_date": pd.NaT, "status": "no_date"})
+    return found
+
+
+def _listing_text(r: pd.Series) -> str:
+    return " ".join(str(v) for v in [r.get("platform_voucher_note"), r.get("upsell_detail")] if pd.notna(v))
+
+
 def campaign_timeline(df: pd.DataFrame) -> pd.DataFrame:
-    """Competitor campaigns seen on banners, with the start/end dates the banner shows.
-    status is relative to the screenshot date: running / ended (banner still shown) / no_date."""
-    rows = []
-    for _, r in df.iterrows():
-        text = " ".join(str(v) for v in [r.get("platform_voucher_note"), r.get("upsell_detail")] if pd.notna(v))
-        snap = r["snapshot_date"]
-        found = set()
-        for pat, label, org in DATED_CAMPAIGNS:
-            m = re.search(pat, text)
-            if not m or label in found:
-                continue
-            found.add(label)
-            g = m.groupdict()
-            m2 = MONTHS[g["m2"].lower()]
-            m1 = MONTHS[g["m1"].lower()] if g.get("m1") else m2
-            start = pd.Timestamp(snap.year, m1, int(g["d1"]))
-            end = pd.Timestamp(snap.year, m2, int(g["d2"]))
-            status = "ended" if end < snap else ("upcoming" if start > snap else "running")
-            rows.append((r, label, org, start, end, status))
-        for pat, label, org in UNDATED_CAMPAIGNS:
-            if re.search(pat, text) and not (label == "Flash Sale" and "LazFlash" in found):
-                found.add(label)
-                rows.append((r, label, org, pd.NaT, pd.NaT, "no_date"))
+    """Competitor campaigns seen on banners: one row per campaign × brand × platform."""
+    rows = [{"campaign_name": r["campaign_name"], "snapshot_date": r["snapshot_date"], "brand": r["brand"],
+             "platform": r["platform"], **f}
+            for _, r in df.iterrows() for f in find_campaigns(_listing_text(r), r["snapshot_date"])]
     cols = ["campaign_name", "snapshot_date", "brand", "platform", "campaign_label", "organizer",
             "start_date", "end_date", "status", "listings"]
     if not rows:
         return pd.DataFrame(columns=cols)
-    out = pd.DataFrame([{"campaign_name": r["campaign_name"], "snapshot_date": r["snapshot_date"],
-                         "brand": r["brand"], "platform": r["platform"], "campaign_label": label,
-                         "organizer": org, "start_date": start, "end_date": end, "status": status}
-                        for r, label, org, start, end, status in rows])
-    keys = cols[:-1]
-    out = out.groupby(keys, dropna=False).size().rename("listings").reset_index()
+    out = pd.DataFrame(rows).groupby(cols[:-1], dropna=False).size().rename("listings").reset_index()
     for c in ["snapshot_date", "start_date", "end_date"]:
         out[c] = pd.to_datetime(out[c]).dt.strftime("%Y-%m-%d")
     return out.sort_values(["campaign_name", "brand", "platform", "start_date"]).reset_index(drop=True)
+
+
+def campaign_listing(df: pd.DataFrame) -> pd.DataFrame:
+    """One row per screenshot: which campaigns are live on the page (running, or shown with no date),
+    split into platform-run and brand-run, next to the listing's discount depth."""
+    out = []
+    for _, r in df.iterrows():
+        f = find_campaigns(_listing_text(r), r["snapshot_date"])
+        live = [c for c in f if c["status"] in ("running", "no_date")]
+        out.append({"campaign_name": r["campaign_name"], "campaign_type": r["campaign_type"],
+                    "brand": r["brand"], "platform": r["platform"], "screenshot_file": r["screenshot_file"],
+                    "brand_campaigns": ";".join(c["campaign_label"] for c in live if c["organizer"] == "brand"),
+                    "platform_campaigns": ";".join(c["campaign_label"] for c in live if c["organizer"] == "platform"),
+                    "expired_banners": ";".join(c["campaign_label"] for c in f if c["status"] == "ended"),
+                    "has_campaign": bool(live),
+                    "discount_depth_pct": round(r["discount_depth_pct"], 1) if pd.notna(r["discount_depth_pct"]) else None})
+    return pd.DataFrame(out)
 
 
 def main() -> None:
@@ -281,6 +303,7 @@ def main() -> None:
         "promo_frequency": promo_frequency(df),
         "promo_calendar": promo_calendar(df, lst),
         "campaign_timeline": campaign_timeline(df),
+        "campaign_listing": campaign_listing(df),
     }
     for name, table in tables.items():
         table.to_csv(out / f"{name}.csv", index=False)

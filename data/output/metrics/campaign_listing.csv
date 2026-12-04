@@ -1,0 +1,421 @@
+campaign_name,campaign_type,brand,platform,screenshot_file,brand_campaigns,platform_campaigns,expired_banners,has_campaign,discount_depth_pct
+normal_2026-10-05,normal,Lumira,shopee,lumira_sunscreen_shopee_20261005.png,,,,False,9.5
+normal_2026-10-05,normal,Lumira,lazada,lumira_sunscreen_lazada_20261005.png,,,,False,9.8
+normal_2026-10-05,normal,Lumira,tiktok,lumira_sunscreen_tiktok_20261005.png,,,,False,7.6
+normal_2026-10-05,normal,Lumira,shopee,lumira_serum_shopee_20261005.png,,,,False,12.4
+normal_2026-10-05,normal,Lumira,lazada,lumira_serum_lazada_20261005.png,,,,False,11.4
+normal_2026-10-05,normal,Lumira,tiktok,lumira_serum_tiktok_20261005.png,,,,False,11.4
+normal_2026-10-05,normal,Lumira,shopee,lumira_cleanser_shopee_20261005.png,,,,False,13.4
+normal_2026-10-05,normal,Lumira,lazada,lumira_cleanser_lazada_20261005.png,,,,False,8.2
+normal_2026-10-05,normal,Lumira,tiktok,lumira_cleanser_tiktok_20261005.png,,,,False,7.7
+normal_2026-10-05,normal,Lumira,shopee,lumira_moisturizer_shopee_20261005.png,,,,False,11.5
+normal_2026-10-05,normal,Lumira,lazada,lumira_moisturizer_lazada_20261005.png,,,,False,10.8
+normal_2026-10-05,normal,Lumira,tiktok,lumira_moisturizer_tiktok_20261005.png,,,,False,8.3
+normal_2026-10-05,normal,Hadaso,shopee,hadaso_sunscreen_shopee_20261005.png,,,,False,14.5
+normal_2026-10-05,normal,Hadaso,lazada,hadaso_sunscreen_lazada_20261005.png,,,,False,13.0
+normal_2026-10-05,normal,Hadaso,tiktok,hadaso_sunscreen_tiktok_20261005.png,,,,False,14.5
+normal_2026-10-05,normal,Hadaso,shopee,hadaso_serum_shopee_20261005.png,,,,False,10.7
+normal_2026-10-05,normal,Hadaso,lazada,hadaso_serum_lazada_20261005.png,,,,False,10.0
+normal_2026-10-05,normal,Hadaso,tiktok,hadaso_serum_tiktok_20261005.png,,,,False,16.8
+normal_2026-10-05,normal,Hadaso,shopee,hadaso_cleanser_shopee_20261005.png,,,,False,12.0
+normal_2026-10-05,normal,Hadaso,lazada,hadaso_cleanser_lazada_20261005.png,,,,False,12.6
+normal_2026-10-05,normal,Hadaso,tiktok,hadaso_cleanser_tiktok_20261005.png,,,,False,13.9
+normal_2026-10-05,normal,Hadaso,shopee,hadaso_moisturizer_shopee_20261005.png,,,,False,12.2
+normal_2026-10-05,normal,Hadaso,lazada,hadaso_moisturizer_lazada_20261005.png,,,,False,9.0
+normal_2026-10-05,normal,Hadaso,tiktok,hadaso_moisturizer_tiktok_20261005.png,,,,False,16.0
+normal_2026-10-05,normal,Vela Skin,shopee,velaskin_sunscreen_shopee_20261005.png,,,,False,8.0
+normal_2026-10-05,normal,Vela Skin,lazada,velaskin_sunscreen_lazada_20261005.png,,,,False,7.1
+normal_2026-10-05,normal,Vela Skin,tiktok,velaskin_sunscreen_tiktok_20261005.png,,,,False,10.6
+normal_2026-10-05,normal,Vela Skin,shopee,velaskin_serum_shopee_20261005.png,,,,False,8.1
+normal_2026-10-05,normal,Vela Skin,lazada,velaskin_serum_lazada_20261005.png,,,,False,6.8
+normal_2026-10-05,normal,Vela Skin,tiktok,velaskin_serum_tiktok_20261005.png,,,,False,5.3
+normal_2026-10-05,normal,Vela Skin,shopee,velaskin_cleanser_shopee_20261005.png,,,,False,10.3
+normal_2026-10-05,normal,Vela Skin,lazada,velaskin_cleanser_lazada_20261005.png,,,,False,9.3
+normal_2026-10-05,normal,Vela Skin,tiktok,velaskin_cleanser_tiktok_20261005.png,,,,False,7.9
+normal_2026-10-05,normal,Vela Skin,shopee,velaskin_moisturizer_shopee_20261005.png,,,,False,10.4
+normal_2026-10-05,normal,Vela Skin,lazada,velaskin_moisturizer_lazada_20261005.png,,,,False,8.2
+normal_2026-10-05,normal,Vela Skin,tiktok,velaskin_moisturizer_tiktok_20261005.png,,,,False,10.6
+normal_2026-10-05,normal,Nurish Lab,shopee,nurishlab_sunscreen_shopee_20261005.png,,,,False,10.2
+normal_2026-10-05,normal,Nurish Lab,lazada,nurishlab_sunscreen_lazada_20261005.png,,,,False,11.3
+normal_2026-10-05,normal,Nurish Lab,tiktok,nurishlab_sunscreen_tiktok_20261005.png,,,,False,11.7
+normal_2026-10-05,normal,Nurish Lab,shopee,nurishlab_serum_shopee_20261005.png,,,,False,9.9
+normal_2026-10-05,normal,Nurish Lab,lazada,nurishlab_serum_lazada_20261005.png,,,,False,2.4
+normal_2026-10-05,normal,Nurish Lab,tiktok,nurishlab_serum_tiktok_20261005.png,,,,False,8.6
+normal_2026-10-05,normal,Nurish Lab,shopee,nurishlab_cleanser_shopee_20261005.png,,,,False,10.9
+normal_2026-10-05,normal,Nurish Lab,lazada,nurishlab_cleanser_lazada_20261005.png,,,,False,10.0
+normal_2026-10-05,normal,Nurish Lab,tiktok,nurishlab_cleanser_tiktok_20261005.png,,,,False,-7.2
+normal_2026-10-05,normal,Nurish Lab,shopee,nurishlab_moisturizer_shopee_20261005.png,,,,False,8.5
+normal_2026-10-05,normal,Nurish Lab,lazada,nurishlab_moisturizer_lazada_20261005.png,,,,False,10.3
+normal_2026-10-05,normal,Nurish Lab,tiktok,nurishlab_moisturizer_tiktok_20261005.png,,,,False,11.8
+normal_2026-10-05,normal,Kiriya,shopee,kiriya_sunscreen_shopee_20261005.png,,,,False,7.5
+normal_2026-10-05,normal,Kiriya,lazada,kiriya_sunscreen_lazada_20261005.png,,,,False,3.9
+normal_2026-10-05,normal,Kiriya,tiktok,kiriya_sunscreen_tiktok_20261005.png,,,,False,2.6
+normal_2026-10-05,normal,Kiriya,shopee,kiriya_serum_shopee_20261005.png,,,,False,6.7
+normal_2026-10-05,normal,Kiriya,lazada,kiriya_serum_lazada_20261005.png,,,,False,4.7
+normal_2026-10-05,normal,Kiriya,tiktok,kiriya_serum_tiktok_20261005.png,,,,False,7.8
+normal_2026-10-05,normal,Kiriya,shopee,kiriya_cleanser_shopee_20261005.png,,,,False,4.8
+normal_2026-10-05,normal,Kiriya,lazada,kiriya_cleanser_lazada_20261005.png,,,,False,3.6
+normal_2026-10-05,normal,Kiriya,tiktok,kiriya_cleanser_tiktok_20261005.png,,,,False,2.6
+normal_2026-10-05,normal,Kiriya,shopee,kiriya_moisturizer_shopee_20261005.png,,,,False,4.5
+normal_2026-10-05,normal,Kiriya,lazada,kiriya_moisturizer_lazada_20261005.png,,,,False,2.1
+normal_2026-10-05,normal,Kiriya,tiktok,kiriya_moisturizer_tiktok_20261005.png,,,,False,5.5
+10.10_2026,double_date,Lumira,shopee,lumira_sunscreen_shopee_20261010.png,,,,False,53.5
+10.10_2026,double_date,Lumira,lazada,lumira_sunscreen_lazada_20261010.png,,,,False,32.9
+10.10_2026,double_date,Lumira,tiktok,lumira_sunscreen_tiktok_20261010.png,,,,False,46.5
+10.10_2026,double_date,Lumira,shopee,lumira_serum_shopee_20261010.png,,,,False,56.2
+10.10_2026,double_date,Lumira,lazada,lumira_serum_lazada_20261010.png,,,,False,41.6
+10.10_2026,double_date,Lumira,tiktok,lumira_serum_tiktok_20261010.png,,,,False,36.7
+10.10_2026,double_date,Lumira,shopee,lumira_cleanser_shopee_20261010.png,,,,False,57.8
+10.10_2026,double_date,Lumira,lazada,lumira_cleanser_lazada_20261010.png,,,,False,29.0
+10.10_2026,double_date,Lumira,tiktok,lumira_cleanser_tiktok_20261010.png,,,,False,34.2
+10.10_2026,double_date,Lumira,shopee,lumira_moisturizer_shopee_20261010.png,,,,False,61.7
+10.10_2026,double_date,Lumira,lazada,lumira_moisturizer_lazada_20261010.png,,,,False,31.2
+10.10_2026,double_date,Lumira,tiktok,lumira_moisturizer_tiktok_20261010.png,,,,False,33.2
+10.10_2026,double_date,Hadaso,shopee,hadaso_sunscreen_shopee_20261010.png,,,,False,25.6
+10.10_2026,double_date,Hadaso,lazada,hadaso_sunscreen_lazada_20261010.png,,,,False,19.6
+10.10_2026,double_date,Hadaso,tiktok,hadaso_sunscreen_tiktok_20261010.png,,,,False,48.2
+10.10_2026,double_date,Hadaso,shopee,hadaso_serum_shopee_20261010.png,,,,False,21.4
+10.10_2026,double_date,Hadaso,lazada,hadaso_serum_lazada_20261010.png,,,,False,28.2
+10.10_2026,double_date,Hadaso,tiktok,hadaso_serum_tiktok_20261010.png,,,,False,52.5
+10.10_2026,double_date,Hadaso,shopee,hadaso_cleanser_shopee_20261010.png,,,,False,23.9
+10.10_2026,double_date,Hadaso,lazada,hadaso_cleanser_lazada_20261010.png,,,,False,19.7
+10.10_2026,double_date,Hadaso,tiktok,hadaso_cleanser_tiktok_20261010.png,,,,False,52.4
+10.10_2026,double_date,Hadaso,shopee,hadaso_moisturizer_shopee_20261010.png,,,,False,27.0
+10.10_2026,double_date,Hadaso,lazada,hadaso_moisturizer_lazada_20261010.png,,,,False,23.4
+10.10_2026,double_date,Hadaso,tiktok,hadaso_moisturizer_tiktok_20261010.png,,,,False,50.1
+10.10_2026,double_date,Vela Skin,shopee,velaskin_sunscreen_shopee_20261010.png,,,,False,28.4
+10.10_2026,double_date,Vela Skin,lazada,velaskin_sunscreen_lazada_20261010.png,,,,False,42.8
+10.10_2026,double_date,Vela Skin,tiktok,velaskin_sunscreen_tiktok_20261010.png,,,,False,33.7
+10.10_2026,double_date,Vela Skin,shopee,velaskin_serum_shopee_20261010.png,,,,False,26.1
+10.10_2026,double_date,Vela Skin,lazada,velaskin_serum_lazada_20261010.png,,,,False,50.0
+10.10_2026,double_date,Vela Skin,tiktok,velaskin_serum_tiktok_20261010.png,,,,False,25.1
+10.10_2026,double_date,Vela Skin,shopee,velaskin_cleanser_shopee_20261010.png,,,,False,37.8
+10.10_2026,double_date,Vela Skin,lazada,velaskin_cleanser_lazada_20261010.png,,,,False,45.0
+10.10_2026,double_date,Vela Skin,tiktok,velaskin_cleanser_tiktok_20261010.png,,,,False,29.6
+10.10_2026,double_date,Vela Skin,shopee,velaskin_moisturizer_shopee_20261010.png,,,,False,34.1
+10.10_2026,double_date,Vela Skin,lazada,velaskin_moisturizer_lazada_20261010.png,,,,False,49.7
+10.10_2026,double_date,Vela Skin,tiktok,velaskin_moisturizer_tiktok_20261010.png,,,,False,36.6
+10.10_2026,double_date,Nurish Lab,shopee,nurishlab_sunscreen_shopee_20261010.png,,,,False,28.7
+10.10_2026,double_date,Nurish Lab,lazada,nurishlab_sunscreen_lazada_20261010.png,,,,False,35.5
+10.10_2026,double_date,Nurish Lab,tiktok,nurishlab_sunscreen_tiktok_20261010.png,,,,False,21.0
+10.10_2026,double_date,Nurish Lab,shopee,nurishlab_serum_shopee_20261010.png,,,,False,21.5
+10.10_2026,double_date,Nurish Lab,lazada,nurishlab_serum_lazada_20261010.png,,,,False,31.5
+10.10_2026,double_date,Nurish Lab,tiktok,nurishlab_serum_tiktok_20261010.png,,,,False,26.3
+10.10_2026,double_date,Nurish Lab,shopee,nurishlab_cleanser_shopee_20261010.png,,,,False,20.9
+10.10_2026,double_date,Nurish Lab,lazada,nurishlab_cleanser_lazada_20261010.png,,,,False,40.1
+10.10_2026,double_date,Nurish Lab,tiktok,nurishlab_cleanser_tiktok_20261010.png,,,,False,14.9
+10.10_2026,double_date,Nurish Lab,shopee,nurishlab_moisturizer_shopee_20261010.png,,,,False,14.3
+10.10_2026,double_date,Nurish Lab,lazada,nurishlab_moisturizer_lazada_20261010.png,,,,False,17.7
+10.10_2026,double_date,Nurish Lab,tiktok,nurishlab_moisturizer_tiktok_20261010.png,,,,False,19.0
+10.10_2026,double_date,Kiriya,shopee,kiriya_sunscreen_shopee_20261010.png,,,,False,8.3
+10.10_2026,double_date,Kiriya,lazada,kiriya_sunscreen_lazada_20261010.png,,,,False,11.5
+10.10_2026,double_date,Kiriya,tiktok,kiriya_sunscreen_tiktok_20261010.png,,,,False,9.2
+10.10_2026,double_date,Kiriya,shopee,kiriya_serum_shopee_20261010.png,,,,False,8.7
+10.10_2026,double_date,Kiriya,lazada,kiriya_serum_lazada_20261010.png,,,,False,9.7
+10.10_2026,double_date,Kiriya,tiktok,kiriya_serum_tiktok_20261010.png,,,,False,11.1
+10.10_2026,double_date,Kiriya,shopee,kiriya_cleanser_shopee_20261010.png,,,,False,9.5
+10.10_2026,double_date,Kiriya,lazada,kiriya_cleanser_lazada_20261010.png,,,,False,9.0
+10.10_2026,double_date,Kiriya,tiktok,kiriya_cleanser_tiktok_20261010.png,,,,False,9.4
+10.10_2026,double_date,Kiriya,shopee,kiriya_moisturizer_shopee_20261010.png,,,,False,8.8
+10.10_2026,double_date,Kiriya,lazada,kiriya_moisturizer_lazada_20261010.png,,,,False,11.3
+10.10_2026,double_date,Kiriya,tiktok,kiriya_moisturizer_tiktok_20261010.png,,,,False,12.1
+payday_2026-10,payday,Lumira,shopee,lumira_sunscreen_shopee_20261028.png,,,,False,31.2
+payday_2026-10,payday,Lumira,lazada,lumira_sunscreen_lazada_20261028.png,,,,False,22.6
+payday_2026-10,payday,Lumira,tiktok,lumira_sunscreen_tiktok_20261028.png,,,,False,27.5
+payday_2026-10,payday,Lumira,shopee,lumira_serum_shopee_20261028.png,,,,False,28.9
+payday_2026-10,payday,Lumira,lazada,lumira_serum_lazada_20261028.png,,,,False,22.2
+payday_2026-10,payday,Lumira,tiktok,lumira_serum_tiktok_20261028.png,,,,False,19.1
+payday_2026-10,payday,Lumira,shopee,lumira_cleanser_shopee_20261028.png,,,,False,31.1
+payday_2026-10,payday,Lumira,lazada,lumira_cleanser_lazada_20261028.png,,,,False,23.1
+payday_2026-10,payday,Lumira,tiktok,lumira_cleanser_tiktok_20261028.png,,,,False,20.8
+payday_2026-10,payday,Lumira,shopee,lumira_moisturizer_shopee_20261028.png,,,,False,28.0
+payday_2026-10,payday,Lumira,lazada,lumira_moisturizer_lazada_20261028.png,,,,False,22.7
+payday_2026-10,payday,Lumira,tiktok,lumira_moisturizer_tiktok_20261028.png,,,,False,17.8
+payday_2026-10,payday,Hadaso,shopee,hadaso_sunscreen_shopee_20261028.png,,,,False,13.6
+payday_2026-10,payday,Hadaso,lazada,hadaso_sunscreen_lazada_20261028.png,,,,False,23.5
+payday_2026-10,payday,Hadaso,tiktok,hadaso_sunscreen_tiktok_20261028.png,,,,False,31.6
+payday_2026-10,payday,Hadaso,shopee,hadaso_serum_shopee_20261028.png,,,,False,15.9
+payday_2026-10,payday,Hadaso,lazada,hadaso_serum_lazada_20261028.png,,,,False,13.5
+payday_2026-10,payday,Hadaso,tiktok,hadaso_serum_tiktok_20261028.png,,,,False,30.2
+payday_2026-10,payday,Hadaso,shopee,hadaso_cleanser_shopee_20261028.png,,,,False,31.4
+payday_2026-10,payday,Hadaso,lazada,hadaso_cleanser_lazada_20261028.png,,,,False,12.3
+payday_2026-10,payday,Hadaso,tiktok,hadaso_cleanser_tiktok_20261028.png,,,,False,47.2
+payday_2026-10,payday,Hadaso,shopee,hadaso_moisturizer_shopee_20261028.png,,,,False,15.5
+payday_2026-10,payday,Hadaso,lazada,hadaso_moisturizer_lazada_20261028.png,,,,False,12.0
+payday_2026-10,payday,Hadaso,tiktok,hadaso_moisturizer_tiktok_20261028.png,,,,False,21.4
+payday_2026-10,payday,Vela Skin,shopee,velaskin_sunscreen_shopee_20261028.png,,,,False,12.5
+payday_2026-10,payday,Vela Skin,lazada,velaskin_sunscreen_lazada_20261028.png,,,,False,33.7
+payday_2026-10,payday,Vela Skin,tiktok,velaskin_sunscreen_tiktok_20261028.png,,,,False,13.7
+payday_2026-10,payday,Vela Skin,shopee,velaskin_serum_shopee_20261028.png,,,,False,15.9
+payday_2026-10,payday,Vela Skin,lazada,velaskin_serum_lazada_20261028.png,,,,False,33.6
+payday_2026-10,payday,Vela Skin,tiktok,velaskin_serum_tiktok_20261028.png,,,,False,16.8
+payday_2026-10,payday,Vela Skin,shopee,velaskin_cleanser_shopee_20261028.png,,,,False,17.5
+payday_2026-10,payday,Vela Skin,lazada,velaskin_cleanser_lazada_20261028.png,,,,False,29.7
+payday_2026-10,payday,Vela Skin,tiktok,velaskin_cleanser_tiktok_20261028.png,,,,False,13.1
+payday_2026-10,payday,Vela Skin,shopee,velaskin_moisturizer_shopee_20261028.png,,,,False,19.3
+payday_2026-10,payday,Vela Skin,lazada,velaskin_moisturizer_lazada_20261028.png,,,,False,34.4
+payday_2026-10,payday,Vela Skin,tiktok,velaskin_moisturizer_tiktok_20261028.png,,,,False,18.9
+payday_2026-10,payday,Nurish Lab,shopee,nurishlab_sunscreen_shopee_20261028.png,,,,False,25.1
+payday_2026-10,payday,Nurish Lab,lazada,nurishlab_sunscreen_lazada_20261028.png,,,,False,44.0
+payday_2026-10,payday,Nurish Lab,tiktok,nurishlab_sunscreen_tiktok_20261028.png,,,,False,29.9
+payday_2026-10,payday,Nurish Lab,shopee,nurishlab_serum_shopee_20261028.png,,,,False,28.0
+payday_2026-10,payday,Nurish Lab,lazada,nurishlab_serum_lazada_20261028.png,,,,False,31.5
+payday_2026-10,payday,Nurish Lab,tiktok,nurishlab_serum_tiktok_20261028.png,,,,False,27.9
+payday_2026-10,payday,Nurish Lab,shopee,nurishlab_cleanser_shopee_20261028.png,,,,False,28.4
+payday_2026-10,payday,Nurish Lab,lazada,nurishlab_cleanser_lazada_20261028.png,,,,False,33.5
+payday_2026-10,payday,Nurish Lab,tiktok,nurishlab_cleanser_tiktok_20261028.png,,,,False,30.7
+payday_2026-10,payday,Nurish Lab,shopee,nurishlab_moisturizer_shopee_20261028.png,,,,False,27.5
+payday_2026-10,payday,Nurish Lab,lazada,nurishlab_moisturizer_lazada_20261028.png,,,,False,33.0
+payday_2026-10,payday,Nurish Lab,tiktok,nurishlab_moisturizer_tiktok_20261028.png,,,,False,29.0
+payday_2026-10,payday,Kiriya,shopee,kiriya_sunscreen_shopee_20261028.png,,,,False,7.2
+payday_2026-10,payday,Kiriya,lazada,kiriya_sunscreen_lazada_20261028.png,,,,False,7.7
+payday_2026-10,payday,Kiriya,tiktok,kiriya_sunscreen_tiktok_20261028.png,,,,False,4.9
+payday_2026-10,payday,Kiriya,shopee,kiriya_serum_shopee_20261028.png,,,,False,8.8
+payday_2026-10,payday,Kiriya,lazada,kiriya_serum_lazada_20261028.png,,,,False,5.8
+payday_2026-10,payday,Kiriya,tiktok,kiriya_serum_tiktok_20261028.png,,,,False,9.8
+payday_2026-10,payday,Kiriya,shopee,kiriya_cleanser_shopee_20261028.png,,,,False,5.0
+payday_2026-10,payday,Kiriya,lazada,kiriya_cleanser_lazada_20261028.png,,,,False,6.5
+payday_2026-10,payday,Kiriya,tiktok,kiriya_cleanser_tiktok_20261028.png,,,,False,5.8
+payday_2026-10,payday,Kiriya,shopee,kiriya_moisturizer_shopee_20261028.png,,,,False,8.1
+payday_2026-10,payday,Kiriya,lazada,kiriya_moisturizer_lazada_20261028.png,,,,False,7.1
+payday_2026-10,payday,Kiriya,tiktok,kiriya_moisturizer_tiktok_20261028.png,,,,False,6.1
+normal_2026-11-04,normal,Lumira,shopee,lumira_sunscreen_shopee_20261104.png,,,,False,13.8
+normal_2026-11-04,normal,Lumira,lazada,lumira_sunscreen_lazada_20261104.png,,,,False,6.8
+normal_2026-11-04,normal,Lumira,tiktok,lumira_sunscreen_tiktok_20261104.png,,,,False,12.2
+normal_2026-11-04,normal,Lumira,shopee,lumira_serum_shopee_20261104.png,,,,False,12.8
+normal_2026-11-04,normal,Lumira,lazada,lumira_serum_lazada_20261104.png,,,,False,11.7
+normal_2026-11-04,normal,Lumira,tiktok,lumira_serum_tiktok_20261104.png,,,,False,11.0
+normal_2026-11-04,normal,Lumira,shopee,lumira_cleanser_shopee_20261104.png,,,,False,11.1
+normal_2026-11-04,normal,Lumira,lazada,lumira_cleanser_lazada_20261104.png,,,,False,11.8
+normal_2026-11-04,normal,Lumira,tiktok,lumira_cleanser_tiktok_20261104.png,,,,False,9.8
+normal_2026-11-04,normal,Lumira,shopee,lumira_moisturizer_shopee_20261104.png,,,,False,10.0
+normal_2026-11-04,normal,Lumira,lazada,lumira_moisturizer_lazada_20261104.png,,,,False,3.1
+normal_2026-11-04,normal,Lumira,tiktok,lumira_moisturizer_tiktok_20261104.png,,,,False,10.4
+normal_2026-11-04,normal,Hadaso,shopee,hadaso_sunscreen_shopee_20261104.png,,,,False,13.9
+normal_2026-11-04,normal,Hadaso,lazada,hadaso_sunscreen_lazada_20261104.png,,,,False,9.4
+normal_2026-11-04,normal,Hadaso,tiktok,hadaso_sunscreen_tiktok_20261104.png,,,,False,13.6
+normal_2026-11-04,normal,Hadaso,shopee,hadaso_serum_shopee_20261104.png,,,,False,12.8
+normal_2026-11-04,normal,Hadaso,lazada,hadaso_serum_lazada_20261104.png,,,,False,9.4
+normal_2026-11-04,normal,Hadaso,tiktok,hadaso_serum_tiktok_20261104.png,,,,False,16.9
+normal_2026-11-04,normal,Hadaso,shopee,hadaso_cleanser_shopee_20261104.png,,,,False,11.3
+normal_2026-11-04,normal,Hadaso,lazada,hadaso_cleanser_lazada_20261104.png,,,,False,9.1
+normal_2026-11-04,normal,Hadaso,tiktok,hadaso_cleanser_tiktok_20261104.png,,,,False,15.2
+normal_2026-11-04,normal,Hadaso,shopee,hadaso_moisturizer_shopee_20261104.png,,,,False,13.0
+normal_2026-11-04,normal,Hadaso,lazada,hadaso_moisturizer_lazada_20261104.png,,,,False,11.2
+normal_2026-11-04,normal,Hadaso,tiktok,hadaso_moisturizer_tiktok_20261104.png,,,,False,13.2
+normal_2026-11-04,normal,Vela Skin,shopee,velaskin_sunscreen_shopee_20261104.png,,,,False,10.9
+normal_2026-11-04,normal,Vela Skin,lazada,velaskin_sunscreen_lazada_20261104.png,,,,False,6.3
+normal_2026-11-04,normal,Vela Skin,tiktok,velaskin_sunscreen_tiktok_20261104.png,,,,False,7.1
+normal_2026-11-04,normal,Vela Skin,shopee,velaskin_serum_shopee_20261104.png,,,,False,8.8
+normal_2026-11-04,normal,Vela Skin,lazada,velaskin_serum_lazada_20261104.png,,,,False,9.7
+normal_2026-11-04,normal,Vela Skin,tiktok,velaskin_serum_tiktok_20261104.png,,,,False,9.5
+normal_2026-11-04,normal,Vela Skin,shopee,velaskin_cleanser_shopee_20261104.png,,,,False,5.4
+normal_2026-11-04,normal,Vela Skin,lazada,velaskin_cleanser_lazada_20261104.png,,,,False,8.9
+normal_2026-11-04,normal,Vela Skin,tiktok,velaskin_cleanser_tiktok_20261104.png,,,,False,10.0
+normal_2026-11-04,normal,Vela Skin,shopee,velaskin_moisturizer_shopee_20261104.png,,,,False,9.9
+normal_2026-11-04,normal,Vela Skin,lazada,velaskin_moisturizer_lazada_20261104.png,,,,False,5.9
+normal_2026-11-04,normal,Vela Skin,tiktok,velaskin_moisturizer_tiktok_20261104.png,,,,False,8.2
+normal_2026-11-04,normal,Nurish Lab,shopee,nurishlab_sunscreen_shopee_20261104.png,,,,False,7.6
+normal_2026-11-04,normal,Nurish Lab,lazada,nurishlab_sunscreen_lazada_20261104.png,,,,False,12.1
+normal_2026-11-04,normal,Nurish Lab,tiktok,nurishlab_sunscreen_tiktok_20261104.png,,,,False,10.6
+normal_2026-11-04,normal,Nurish Lab,shopee,nurishlab_serum_shopee_20261104.png,,,,False,7.9
+normal_2026-11-04,normal,Nurish Lab,lazada,nurishlab_serum_lazada_20261104.png,,,,False,7.5
+normal_2026-11-04,normal,Nurish Lab,tiktok,nurishlab_serum_tiktok_20261104.png,,,,False,8.0
+normal_2026-11-04,normal,Nurish Lab,shopee,nurishlab_cleanser_shopee_20261104.png,,,,False,7.2
+normal_2026-11-04,normal,Nurish Lab,lazada,nurishlab_cleanser_lazada_20261104.png,,,,False,13.2
+normal_2026-11-04,normal,Nurish Lab,tiktok,nurishlab_cleanser_tiktok_20261104.png,,,,False,10.0
+normal_2026-11-04,normal,Nurish Lab,shopee,nurishlab_moisturizer_shopee_20261104.png,,,,False,12.1
+normal_2026-11-04,normal,Nurish Lab,lazada,nurishlab_moisturizer_lazada_20261104.png,,,,False,8.2
+normal_2026-11-04,normal,Nurish Lab,tiktok,nurishlab_moisturizer_tiktok_20261104.png,,,,False,8.4
+normal_2026-11-04,normal,Kiriya,shopee,kiriya_sunscreen_shopee_20261104.png,,,,False,4.8
+normal_2026-11-04,normal,Kiriya,lazada,kiriya_sunscreen_lazada_20261104.png,,,,False,3.4
+normal_2026-11-04,normal,Kiriya,tiktok,kiriya_sunscreen_tiktok_20261104.png,,,,False,3.8
+normal_2026-11-04,normal,Kiriya,shopee,kiriya_serum_shopee_20261104.png,,,,False,3.5
+normal_2026-11-04,normal,Kiriya,lazada,kiriya_serum_lazada_20261104.png,,,,False,3.1
+normal_2026-11-04,normal,Kiriya,tiktok,kiriya_serum_tiktok_20261104.png,,,,False,4.9
+normal_2026-11-04,normal,Kiriya,shopee,kiriya_cleanser_shopee_20261104.png,,,,False,5.2
+normal_2026-11-04,normal,Kiriya,lazada,kiriya_cleanser_lazada_20261104.png,,,,False,3.2
+normal_2026-11-04,normal,Kiriya,tiktok,kiriya_cleanser_tiktok_20261104.png,,,,False,5.2
+normal_2026-11-04,normal,Kiriya,shopee,kiriya_moisturizer_shopee_20261104.png,,,,False,3.8
+normal_2026-11-04,normal,Kiriya,lazada,kiriya_moisturizer_lazada_20261104.png,,,,False,3.9
+normal_2026-11-04,normal,Kiriya,tiktok,kiriya_moisturizer_tiktok_20261104.png,,,,False,7.2
+11.11_2026,double_date,Lumira,shopee,lumira_sunscreen_shopee_20261111.png,,,,False,55.2
+11.11_2026,double_date,Lumira,lazada,lumira_sunscreen_lazada_20261111.png,,,,False,31.9
+11.11_2026,double_date,Lumira,tiktok,lumira_sunscreen_tiktok_20261111.png,,,,False,34.8
+11.11_2026,double_date,Lumira,shopee,lumira_serum_shopee_20261111.png,,,,False,55.5
+11.11_2026,double_date,Lumira,lazada,lumira_serum_lazada_20261111.png,,,,False,38.6
+11.11_2026,double_date,Lumira,tiktok,lumira_serum_tiktok_20261111.png,,,,False,33.0
+11.11_2026,double_date,Lumira,shopee,lumira_cleanser_shopee_20261111.png,,,,False,57.8
+11.11_2026,double_date,Lumira,lazada,lumira_cleanser_lazada_20261111.png,,,,False,28.8
+11.11_2026,double_date,Lumira,tiktok,lumira_cleanser_tiktok_20261111.png,,,,False,37.0
+11.11_2026,double_date,Lumira,shopee,lumira_moisturizer_shopee_20261111.png,,,,False,58.5
+11.11_2026,double_date,Lumira,lazada,lumira_moisturizer_lazada_20261111.png,,,,False,31.5
+11.11_2026,double_date,Lumira,tiktok,lumira_moisturizer_tiktok_20261111.png,,,,False,42.3
+11.11_2026,double_date,Hadaso,shopee,hadaso_sunscreen_shopee_20261111.png,,,,False,24.5
+11.11_2026,double_date,Hadaso,lazada,hadaso_sunscreen_lazada_20261111.png,,,,False,32.2
+11.11_2026,double_date,Hadaso,tiktok,hadaso_sunscreen_tiktok_20261111.png,,,,False,60.6
+11.11_2026,double_date,Hadaso,shopee,hadaso_serum_shopee_20261111.png,,,,False,29.6
+11.11_2026,double_date,Hadaso,lazada,hadaso_serum_lazada_20261111.png,,,,False,27.4
+11.11_2026,double_date,Hadaso,tiktok,hadaso_serum_tiktok_20261111.png,,,,False,43.3
+11.11_2026,double_date,Hadaso,shopee,hadaso_cleanser_shopee_20261111.png,,,,False,50.2
+11.11_2026,double_date,Hadaso,lazada,hadaso_cleanser_lazada_20261111.png,,,,False,29.8
+11.11_2026,double_date,Hadaso,tiktok,hadaso_cleanser_tiktok_20261111.png,,,,False,43.4
+11.11_2026,double_date,Hadaso,shopee,hadaso_moisturizer_shopee_20261111.png,,,,False,23.4
+11.11_2026,double_date,Hadaso,lazada,hadaso_moisturizer_lazada_20261111.png,,,,False,22.0
+11.11_2026,double_date,Hadaso,tiktok,hadaso_moisturizer_tiktok_20261111.png,,,,False,44.7
+11.11_2026,double_date,Vela Skin,shopee,velaskin_sunscreen_shopee_20261111.png,,,,False,26.8
+11.11_2026,double_date,Vela Skin,lazada,velaskin_sunscreen_lazada_20261111.png,,,,False,45.1
+11.11_2026,double_date,Vela Skin,tiktok,velaskin_sunscreen_tiktok_20261111.png,,,,False,27.9
+11.11_2026,double_date,Vela Skin,shopee,velaskin_serum_shopee_20261111.png,,,,False,32.1
+11.11_2026,double_date,Vela Skin,lazada,velaskin_serum_lazada_20261111.png,,,,False,42.1
+11.11_2026,double_date,Vela Skin,tiktok,velaskin_serum_tiktok_20261111.png,,,,False,32.7
+11.11_2026,double_date,Vela Skin,shopee,velaskin_cleanser_shopee_20261111.png,,,,False,31.0
+11.11_2026,double_date,Vela Skin,lazada,velaskin_cleanser_lazada_20261111.png,,,,False,53.6
+11.11_2026,double_date,Vela Skin,tiktok,velaskin_cleanser_tiktok_20261111.png,,,,False,39.2
+11.11_2026,double_date,Vela Skin,shopee,velaskin_moisturizer_shopee_20261111.png,,,,False,34.4
+11.11_2026,double_date,Vela Skin,lazada,velaskin_moisturizer_lazada_20261111.png,,,,False,43.3
+11.11_2026,double_date,Vela Skin,tiktok,velaskin_moisturizer_tiktok_20261111.png,,,,False,31.6
+11.11_2026,double_date,Nurish Lab,shopee,nurishlab_sunscreen_shopee_20261111.png,,,,False,32.9
+11.11_2026,double_date,Nurish Lab,lazada,nurishlab_sunscreen_lazada_20261111.png,,,,False,30.6
+11.11_2026,double_date,Nurish Lab,tiktok,nurishlab_sunscreen_tiktok_20261111.png,,,,False,30.2
+11.11_2026,double_date,Nurish Lab,shopee,nurishlab_serum_shopee_20261111.png,,,,False,19.9
+11.11_2026,double_date,Nurish Lab,lazada,nurishlab_serum_lazada_20261111.png,,,,False,20.2
+11.11_2026,double_date,Nurish Lab,tiktok,nurishlab_serum_tiktok_20261111.png,,,,False,25.3
+11.11_2026,double_date,Nurish Lab,shopee,nurishlab_cleanser_shopee_20261111.png,,,,False,32.1
+11.11_2026,double_date,Nurish Lab,lazada,nurishlab_cleanser_lazada_20261111.png,,,,False,15.8
+11.11_2026,double_date,Nurish Lab,tiktok,nurishlab_cleanser_tiktok_20261111.png,,,,False,16.0
+11.11_2026,double_date,Nurish Lab,shopee,nurishlab_moisturizer_shopee_20261111.png,,,,False,16.2
+11.11_2026,double_date,Nurish Lab,lazada,nurishlab_moisturizer_lazada_20261111.png,,,,False,8.1
+11.11_2026,double_date,Nurish Lab,tiktok,nurishlab_moisturizer_tiktok_20261111.png,,,,False,14.9
+11.11_2026,double_date,Kiriya,shopee,kiriya_sunscreen_shopee_20261111.png,,,,False,12.9
+11.11_2026,double_date,Kiriya,lazada,kiriya_sunscreen_lazada_20261111.png,,,,False,9.7
+11.11_2026,double_date,Kiriya,tiktok,kiriya_sunscreen_tiktok_20261111.png,,,,False,12.2
+11.11_2026,double_date,Kiriya,shopee,kiriya_serum_shopee_20261111.png,,,,False,8.9
+11.11_2026,double_date,Kiriya,lazada,kiriya_serum_lazada_20261111.png,,,,False,10.9
+11.11_2026,double_date,Kiriya,tiktok,kiriya_serum_tiktok_20261111.png,,,,False,10.9
+11.11_2026,double_date,Kiriya,shopee,kiriya_cleanser_shopee_20261111.png,,,,False,11.8
+11.11_2026,double_date,Kiriya,lazada,kiriya_cleanser_lazada_20261111.png,,,,False,8.1
+11.11_2026,double_date,Kiriya,tiktok,kiriya_cleanser_tiktok_20261111.png,,,,False,9.7
+11.11_2026,double_date,Kiriya,shopee,kiriya_moisturizer_shopee_20261111.png,,,,False,10.3
+11.11_2026,double_date,Kiriya,lazada,kiriya_moisturizer_lazada_20261111.png,,,,False,7.1
+11.11_2026,double_date,Kiriya,tiktok,kiriya_moisturizer_tiktok_20261111.png,,,,False,10.0
+flash_2026-11-13,flash_sale,Lumira,shopee,lumira_sunscreen_shopee_20261113.png,,,,False,37.9
+flash_2026-11-13,flash_sale,Lumira,lazada,lumira_sunscreen_lazada_20261113.png,,,,False,21.1
+flash_2026-11-13,flash_sale,Lumira,tiktok,lumira_sunscreen_tiktok_20261113.png,,,,False,20.0
+flash_2026-11-13,flash_sale,Lumira,shopee,lumira_serum_shopee_20261113.png,,,,False,33.7
+flash_2026-11-13,flash_sale,Lumira,lazada,lumira_serum_lazada_20261113.png,,,,False,19.0
+flash_2026-11-13,flash_sale,Lumira,tiktok,lumira_serum_tiktok_20261113.png,,,,False,22.5
+flash_2026-11-13,flash_sale,Lumira,shopee,lumira_cleanser_shopee_20261113.png,,,,False,45.0
+flash_2026-11-13,flash_sale,Lumira,lazada,lumira_cleanser_lazada_20261113.png,,,,False,40.6
+flash_2026-11-13,flash_sale,Lumira,tiktok,lumira_cleanser_tiktok_20261113.png,,,,False,44.7
+flash_2026-11-13,flash_sale,Lumira,shopee,lumira_moisturizer_shopee_20261113.png,,,,False,36.7
+flash_2026-11-13,flash_sale,Lumira,lazada,lumira_moisturizer_lazada_20261113.png,,,,False,22.3
+flash_2026-11-13,flash_sale,Lumira,tiktok,lumira_moisturizer_tiktok_20261113.png,,,,False,24.6
+flash_2026-11-13,flash_sale,Hadaso,shopee,hadaso_sunscreen_shopee_20261113.png,,,,False,35.6
+flash_2026-11-13,flash_sale,Hadaso,lazada,hadaso_sunscreen_lazada_20261113.png,,,,False,31.1
+flash_2026-11-13,flash_sale,Hadaso,tiktok,hadaso_sunscreen_tiktok_20261113.png,,,,False,59.9
+flash_2026-11-13,flash_sale,Hadaso,shopee,hadaso_serum_shopee_20261113.png,,,,False,42.3
+flash_2026-11-13,flash_sale,Hadaso,lazada,hadaso_serum_lazada_20261113.png,,,,False,34.3
+flash_2026-11-13,flash_sale,Hadaso,tiktok,hadaso_serum_tiktok_20261113.png,,,,False,51.5
+flash_2026-11-13,flash_sale,Hadaso,shopee,hadaso_cleanser_shopee_20261113.png,,,,False,50.8
+flash_2026-11-13,flash_sale,Hadaso,lazada,hadaso_cleanser_lazada_20261113.png,,,,False,45.6
+flash_2026-11-13,flash_sale,Hadaso,tiktok,hadaso_cleanser_tiktok_20261113.png,,,,False,66.3
+flash_2026-11-13,flash_sale,Hadaso,shopee,hadaso_moisturizer_shopee_20261113.png,,,,False,38.9
+flash_2026-11-13,flash_sale,Hadaso,lazada,hadaso_moisturizer_lazada_20261113.png,,,,False,29.4
+flash_2026-11-13,flash_sale,Hadaso,tiktok,hadaso_moisturizer_tiktok_20261113.png,,,,False,59.9
+flash_2026-11-13,flash_sale,Vela Skin,shopee,velaskin_sunscreen_shopee_20261113.png,,,,False,25.3
+flash_2026-11-13,flash_sale,Vela Skin,lazada,velaskin_sunscreen_lazada_20261113.png,,,,False,31.5
+flash_2026-11-13,flash_sale,Vela Skin,tiktok,velaskin_sunscreen_tiktok_20261113.png,,,,False,16.8
+flash_2026-11-13,flash_sale,Vela Skin,shopee,velaskin_serum_shopee_20261113.png,,,,False,13.3
+flash_2026-11-13,flash_sale,Vela Skin,lazada,velaskin_serum_lazada_20261113.png,,,,False,31.5
+flash_2026-11-13,flash_sale,Vela Skin,tiktok,velaskin_serum_tiktok_20261113.png,,,,False,17.7
+flash_2026-11-13,flash_sale,Vela Skin,shopee,velaskin_cleanser_shopee_20261113.png,,,,False,17.5
+flash_2026-11-13,flash_sale,Vela Skin,lazada,velaskin_cleanser_lazada_20261113.png,,,,False,33.2
+flash_2026-11-13,flash_sale,Vela Skin,tiktok,velaskin_cleanser_tiktok_20261113.png,,,,False,34.5
+flash_2026-11-13,flash_sale,Vela Skin,shopee,velaskin_moisturizer_shopee_20261113.png,,,,False,13.0
+flash_2026-11-13,flash_sale,Vela Skin,lazada,velaskin_moisturizer_lazada_20261113.png,,,,False,35.1
+flash_2026-11-13,flash_sale,Vela Skin,tiktok,velaskin_moisturizer_tiktok_20261113.png,,,,False,16.3
+flash_2026-11-13,flash_sale,Nurish Lab,shopee,nurishlab_sunscreen_shopee_20261113.png,,,,False,22.3
+flash_2026-11-13,flash_sale,Nurish Lab,lazada,nurishlab_sunscreen_lazada_20261113.png,,,,False,29.3
+flash_2026-11-13,flash_sale,Nurish Lab,tiktok,nurishlab_sunscreen_tiktok_20261113.png,,,,False,16.8
+flash_2026-11-13,flash_sale,Nurish Lab,shopee,nurishlab_serum_shopee_20261113.png,,,,False,18.3
+flash_2026-11-13,flash_sale,Nurish Lab,lazada,nurishlab_serum_lazada_20261113.png,,,,False,19.1
+flash_2026-11-13,flash_sale,Nurish Lab,tiktok,nurishlab_serum_tiktok_20261113.png,,,,False,27.5
+flash_2026-11-13,flash_sale,Nurish Lab,shopee,nurishlab_cleanser_shopee_20261113.png,,,,False,32.1
+flash_2026-11-13,flash_sale,Nurish Lab,lazada,nurishlab_cleanser_lazada_20261113.png,,,,False,32.7
+flash_2026-11-13,flash_sale,Nurish Lab,tiktok,nurishlab_cleanser_tiktok_20261113.png,,,,False,17.8
+flash_2026-11-13,flash_sale,Nurish Lab,shopee,nurishlab_moisturizer_shopee_20261113.png,,,,False,20.9
+flash_2026-11-13,flash_sale,Nurish Lab,lazada,nurishlab_moisturizer_lazada_20261113.png,,,,False,13.5
+flash_2026-11-13,flash_sale,Nurish Lab,tiktok,nurishlab_moisturizer_tiktok_20261113.png,,,,False,25.6
+flash_2026-11-13,flash_sale,Kiriya,shopee,kiriya_sunscreen_shopee_20261113.png,,,,False,5.6
+flash_2026-11-13,flash_sale,Kiriya,lazada,kiriya_sunscreen_lazada_20261113.png,,,,False,5.0
+flash_2026-11-13,flash_sale,Kiriya,tiktok,kiriya_sunscreen_tiktok_20261113.png,,,,False,2.3
+flash_2026-11-13,flash_sale,Kiriya,shopee,kiriya_serum_shopee_20261113.png,,,,False,7.6
+flash_2026-11-13,flash_sale,Kiriya,lazada,kiriya_serum_lazada_20261113.png,,,,False,6.8
+flash_2026-11-13,flash_sale,Kiriya,tiktok,kiriya_serum_tiktok_20261113.png,,,,False,7.3
+flash_2026-11-13,flash_sale,Kiriya,shopee,kiriya_cleanser_shopee_20261113.png,,,,False,7.6
+flash_2026-11-13,flash_sale,Kiriya,lazada,kiriya_cleanser_lazada_20261113.png,,,,False,4.8
+flash_2026-11-13,flash_sale,Kiriya,tiktok,kiriya_cleanser_tiktok_20261113.png,,,,False,2.7
+flash_2026-11-13,flash_sale,Kiriya,shopee,kiriya_moisturizer_shopee_20261113.png,,,,False,3.6
+flash_2026-11-13,flash_sale,Kiriya,lazada,kiriya_moisturizer_lazada_20261113.png,,,,False,3.3
+flash_2026-11-13,flash_sale,Kiriya,tiktok,kiriya_moisturizer_tiktok_20261113.png,,,,False,6.1
+payday_2026-11,payday,Hadaso,lazada,hadaso_cleanser_lazada_20261125.png,,,,False,31.7
+payday_2026-11,payday,Hadaso,shopee,hadaso_cleanser_shopee_20261125.png,,,,False,17.8
+payday_2026-11,payday,Hadaso,tiktok,hadaso_cleanser_tiktok_20261125.png,,,,False,44.7
+payday_2026-11,payday,Hadaso,lazada,hadaso_moisturizer_lazada_20261125.png,,,,False,17.5
+payday_2026-11,payday,Hadaso,shopee,hadaso_moisturizer_shopee_20261125.png,,,,False,26.7
+payday_2026-11,payday,Hadaso,tiktok,hadaso_moisturizer_tiktok_20261125.png,,,,False,32.4
+payday_2026-11,payday,Hadaso,lazada,hadaso_serum_lazada_20261125.png,,,,False,11.7
+payday_2026-11,payday,Hadaso,shopee,hadaso_serum_shopee_20261125.png,,,,False,18.6
+payday_2026-11,payday,Hadaso,tiktok,hadaso_serum_tiktok_20261125.png,,,,False,33.1
+payday_2026-11,payday,Hadaso,lazada,hadaso_sunscreen_lazada_20261125.png,,,,False,13.0
+payday_2026-11,payday,Hadaso,shopee,hadaso_sunscreen_shopee_20261125.png,,,,False,28.1
+payday_2026-11,payday,Hadaso,tiktok,hadaso_sunscreen_tiktok_20261125.png,,,,False,30.9
+payday_2026-11,payday,Kiriya,lazada,kiriya_cleanser_lazada_20261125.png,,,,False,4.5
+payday_2026-11,payday,Kiriya,shopee,kiriya_cleanser_shopee_20261125.png,,,,False,7.6
+payday_2026-11,payday,Kiriya,tiktok,kiriya_cleanser_tiktok_20261125.png,,,,False,6.3
+payday_2026-11,payday,Kiriya,lazada,kiriya_moisturizer_lazada_20261125.png,,,,False,7.9
+payday_2026-11,payday,Kiriya,shopee,kiriya_moisturizer_shopee_20261125.png,,,,False,8.5
+payday_2026-11,payday,Kiriya,tiktok,kiriya_moisturizer_tiktok_20261125.png,,,,False,7.2
+payday_2026-11,payday,Kiriya,lazada,kiriya_serum_lazada_20261125.png,,,,False,5.4
+payday_2026-11,payday,Kiriya,shopee,kiriya_serum_shopee_20261125.png,,,,False,5.6
+payday_2026-11,payday,Kiriya,tiktok,kiriya_serum_tiktok_20261125.png,,,,False,6.9
+payday_2026-11,payday,Kiriya,lazada,kiriya_sunscreen_lazada_20261125.png,,,,False,5.8
+payday_2026-11,payday,Kiriya,shopee,kiriya_sunscreen_shopee_20261125.png,,,,False,5.9
+payday_2026-11,payday,Kiriya,tiktok,kiriya_sunscreen_tiktok_20261125.png,,,,False,8.9
+payday_2026-11,payday,Lumira,lazada,lumira_cleanser_lazada_20261125.png,,,,False,33.9
+payday_2026-11,payday,Lumira,shopee,lumira_cleanser_shopee_20261125.png,,,,False,28.3
+payday_2026-11,payday,Lumira,tiktok,lumira_cleanser_tiktok_20261125.png,,,,False,20.3
+payday_2026-11,payday,Lumira,lazada,lumira_moisturizer_lazada_20261125.png,,,,False,21.4
+payday_2026-11,payday,Lumira,shopee,lumira_moisturizer_shopee_20261125.png,,,,False,34.4
+payday_2026-11,payday,Lumira,tiktok,lumira_moisturizer_tiktok_20261125.png,,,,False,24.3
+payday_2026-11,payday,Lumira,lazada,lumira_serum_lazada_20261125.png,,,,False,25.5
+payday_2026-11,payday,Lumira,shopee,lumira_serum_shopee_20261125.png,,,,False,26.4
+payday_2026-11,payday,Lumira,tiktok,lumira_serum_tiktok_20261125.png,,,,False,17.1
+payday_2026-11,payday,Lumira,lazada,lumira_sunscreen_lazada_20261125.png,,,,False,18.2
+payday_2026-11,payday,Lumira,shopee,lumira_sunscreen_shopee_20261125.png,,,,False,27.3
+payday_2026-11,payday,Lumira,tiktok,lumira_sunscreen_tiktok_20261125.png,,,,False,20.7
+payday_2026-11,payday,Nurish Lab,lazada,nurishlab_cleanser_lazada_20261125.png,,,,False,30.1
+payday_2026-11,payday,Nurish Lab,shopee,nurishlab_cleanser_shopee_20261125.png,,,,False,34.7
+payday_2026-11,payday,Nurish Lab,tiktok,nurishlab_cleanser_tiktok_20261125.png,,,,False,49.0
+payday_2026-11,payday,Nurish Lab,lazada,nurishlab_moisturizer_lazada_20261125.png,,,,False,34.8
+payday_2026-11,payday,Nurish Lab,shopee,nurishlab_moisturizer_shopee_20261125.png,,,,False,28.9
+payday_2026-11,payday,Nurish Lab,tiktok,nurishlab_moisturizer_tiktok_20261125.png,,,,False,25.2
+payday_2026-11,payday,Nurish Lab,lazada,nurishlab_serum_lazada_20261125.png,,,,False,31.4
+payday_2026-11,payday,Nurish Lab,shopee,nurishlab_serum_shopee_20261125.png,,,,False,26.8
+payday_2026-11,payday,Nurish Lab,tiktok,nurishlab_serum_tiktok_20261125.png,,,,False,30.4
+payday_2026-11,payday,Nurish Lab,lazada,nurishlab_sunscreen_lazada_20261125.png,,,,False,35.5
+payday_2026-11,payday,Nurish Lab,shopee,nurishlab_sunscreen_shopee_20261125.png,,,,False,39.7
+payday_2026-11,payday,Nurish Lab,tiktok,nurishlab_sunscreen_tiktok_20261125.png,,,,False,25.1
+payday_2026-11,payday,Vela Skin,lazada,velaskin_cleanser_lazada_20261125.png,,,,False,35.0
+payday_2026-11,payday,Vela Skin,shopee,velaskin_cleanser_shopee_20261125.png,,,,False,16.1
+payday_2026-11,payday,Vela Skin,tiktok,velaskin_cleanser_tiktok_20261125.png,,,,False,12.4
+payday_2026-11,payday,Vela Skin,lazada,velaskin_moisturizer_lazada_20261125.png,,,,False,31.3
+payday_2026-11,payday,Vela Skin,shopee,velaskin_moisturizer_shopee_20261125.png,,,,False,11.6
+payday_2026-11,payday,Vela Skin,tiktok,velaskin_moisturizer_tiktok_20261125.png,,,,False,14.1
+payday_2026-11,payday,Vela Skin,lazada,velaskin_serum_lazada_20261125.png,,,,False,35.2
+payday_2026-11,payday,Vela Skin,shopee,velaskin_serum_shopee_20261125.png,,,,False,16.9
+payday_2026-11,payday,Vela Skin,tiktok,velaskin_serum_tiktok_20261125.png,,,,False,13.8
+payday_2026-11,payday,Vela Skin,lazada,velaskin_sunscreen_lazada_20261125.png,,,,False,39.9
+payday_2026-11,payday,Vela Skin,shopee,velaskin_sunscreen_shopee_20261125.png,,,,False,14.3
+payday_2026-11,payday,Vela Skin,tiktok,velaskin_sunscreen_tiktok_20261125.png,,,,False,10.8

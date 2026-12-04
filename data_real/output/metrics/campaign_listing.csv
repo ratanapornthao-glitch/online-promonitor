@@ -1,0 +1,61 @@
+campaign_name,campaign_type,brand,platform,screenshot_file,brand_campaigns,platform_campaigns,expired_banners,has_campaign,discount_depth_pct
+normal_2026-11-17,normal,CeraVe,lazada,cerave_cleanser_lazada_20261117.png,,Mid-Month Brands Sale,,True,7.9
+normal_2026-11-17,normal,CeraVe,shopee,cerave_cleanser_shopee_20261117.png,,Flash Sale,,True,11.0
+normal_2026-11-17,normal,CeraVe,tiktok,cerave_cleanser_tiktok_20261117.png,,,,False,7.9
+normal_2026-11-17,normal,CeraVe,lazada,cerave_moisturizer_lazada_20261117.png,,Mid-Month Brands Sale;LazFlash,,True,13.0
+normal_2026-11-17,normal,CeraVe,shopee,cerave_moisturizer_shopee_20261117.png,Super Brand Day,Flash Sale,,True,19.1
+normal_2026-11-17,normal,CeraVe,tiktok,cerave_moisturizer_tiktok_20261117.png,,,ช้อปกลางเดือน,False,7.2
+normal_2026-11-17,normal,CeraVe,lazada,cerave_serum_lazada_20261117.png,,Mid-Month Brands Sale,,True,10.8
+normal_2026-11-17,normal,CeraVe,shopee,cerave_serum_shopee_20261117.png,Super Brand Day,Flash Sale,,True,17.5
+normal_2026-11-17,normal,CeraVe,tiktok,cerave_serum_tiktok_20261117.png,,,ช้อปกลางเดือน,False,4.9
+normal_2026-11-17,normal,CeraVe,lazada,cerave_sunscreen_lazada_20261117.png,,LazFlash,,True,15.6
+normal_2026-11-17,normal,CeraVe,shopee,cerave_sunscreen_shopee_20261117.png,,,,False,21.2
+normal_2026-11-17,normal,CeraVe,tiktok,cerave_sunscreen_tiktok_20261117.png,,,,False,0.0
+normal_2026-11-17,normal,Eucerin,lazada,eucerin_cleanser_lazada_20261117.png,11.11 เซลใหญ่แห่งปี,LazFlash,,True,10.0
+normal_2026-11-17,normal,Eucerin,shopee,eucerin_cleanser_shopee_20261117.png,,,,False,5.0
+normal_2026-11-17,normal,Eucerin,tiktok,eucerin_cleanser_tiktok_20261117.png,,,,False,10.0
+normal_2026-11-17,normal,Eucerin,lazada,eucerin_moisturizer_lazada_20261117.png,11.11 เซลใหญ่แห่งปี,LazFlash,,True,10.0
+normal_2026-11-17,normal,Eucerin,shopee,eucerin_moisturizer_shopee_20261117.png,,,,False,4.9
+normal_2026-11-17,normal,Eucerin,tiktok,eucerin_moisturizer_tiktok_20261117.png,,,,False,10.0
+normal_2026-11-17,normal,Eucerin,lazada,eucerin_serum_lazada_20261117.png,11.11 เซลใหญ่แห่งปี,LazFlash,,True,16.0
+normal_2026-11-17,normal,Eucerin,shopee,eucerin_serum_shopee_20261117.png,,,,False,0.0
+normal_2026-11-17,normal,Eucerin,tiktok,eucerin_serum_tiktok_20261117.png,,,,False,10.0
+normal_2026-11-17,normal,Eucerin,lazada,eucerin_sunscreen_lazada_20261117.png,11.11 เซลใหญ่แห่งปี,LazFlash,,True,10.0
+normal_2026-11-17,normal,Eucerin,shopee,eucerin_sunscreen_shopee_20261117.png,,,,False,5.0
+normal_2026-11-17,normal,Eucerin,tiktok,eucerin_sunscreen_tiktok_20261117.png,,,,False,10.0
+normal_2026-11-17,normal,INGU,lazada,ingu_cleanser_lazada_20261117.png,,Mid-Month Brands Sale,,True,0.0
+normal_2026-11-17,normal,INGU,shopee,ingu_cleanser_shopee_20261117.png,,,,False,28.4
+normal_2026-11-17,normal,INGU,tiktok,ingu_cleanser_tiktok_20261117.png,,,,False,34.4
+normal_2026-11-17,normal,INGU,lazada,ingu_moisturizer_lazada_20261117.png,,Mid-Month Brands Sale,1 Get 1 Free,True,50.0
+normal_2026-11-17,normal,INGU,shopee,ingu_moisturizer_shopee_20261117.png,,,,False,38.3
+normal_2026-11-17,normal,INGU,tiktok,ingu_moisturizer_tiktok_20261117.png,,,,False,42.1
+normal_2026-11-17,normal,INGU,lazada,ingu_serum_lazada_20261117.png,,,,False,3.4
+normal_2026-11-17,normal,INGU,shopee,ingu_serum_shopee_20261117.png,,,,False,20.6
+normal_2026-11-17,normal,INGU,tiktok,ingu_serum_tiktok_20261117.png,,,,False,14.2
+normal_2026-11-17,normal,INGU,lazada,ingu_sunscreen_lazada_20261117.png,,,,False,0.0
+normal_2026-11-17,normal,INGU,shopee,ingu_sunscreen_shopee_20261117.png,,,,False,32.5
+normal_2026-11-17,normal,INGU,tiktok,ingu_sunscreen_tiktok_20261117.png,,,,False,10.9
+normal_2026-11-17,normal,innisfree,lazada,innisfree_cleanser_lazada_20261117.png,Mid Month,LazFlash,,True,22.0
+normal_2026-11-17,normal,innisfree,shopee,innisfree_cleanser_shopee_20261117.png,Mid Month,Shopee ทุกวันที่ 15;Flash Sale,,True,20.0
+normal_2026-11-17,normal,innisfree,tiktok,innisfree_cleanser_tiktok_20261117.png,SPECIAL GIFT,,,True,11.0
+normal_2026-11-17,normal,innisfree,lazada,innisfree_moisturizer_lazada_20261117.png,Mid Month,Mid-Month Brands Sale,,True,20.8
+normal_2026-11-17,normal,innisfree,shopee,innisfree_moisturizer_shopee_20261117.png,Mid Month,Shopee ทุกวันที่ 15,,True,20.8
+normal_2026-11-17,normal,innisfree,tiktok,innisfree_moisturizer_tiktok_20261117.png,SPECIAL GIFT,,,True,19.2
+normal_2026-11-17,normal,innisfree,lazada,innisfree_serum_lazada_20261117.png,Mid Month,Mid-Month Brands Sale,,True,14.9
+normal_2026-11-17,normal,innisfree,shopee,innisfree_serum_shopee_20261117.png,,Flash Sale,,True,34.3
+normal_2026-11-17,normal,innisfree,tiktok,innisfree_serum_tiktok_20261117.png,,,,False,15.1
+normal_2026-11-17,normal,innisfree,lazada,innisfree_sunscreen_lazada_20261117.png,Mid Month,Mid-Month Brands Sale,,True,14.9
+normal_2026-11-17,normal,innisfree,shopee,innisfree_sunscreen_shopee_20261117.png,Mid Month,Shopee ทุกวันที่ 15,,True,17.6
+normal_2026-11-17,normal,innisfree,tiktok,innisfree_sunscreen_tiktok_20261117.png,,,BUY2 SAVE 30%,False,15.1
+normal_2026-11-17,normal,MizuMi,lazada,mizumi_cleanser_lazada_20261117.png,Mid Month Sale,Mid-Month Brands Sale,,True,32.8
+normal_2026-11-17,normal,MizuMi,shopee,mizumi_cleanser_shopee_20261117.png,โปรใหญ่บิวตี้,,,True,32.8
+normal_2026-11-17,normal,MizuMi,tiktok,mizumi_cleanser_tiktok_20261117.png,,,,False,42.1
+normal_2026-11-17,normal,MizuMi,lazada,mizumi_moisturizer_lazada_20261117.png,Mid Month Sale,LazFlash,,True,50.7
+normal_2026-11-17,normal,MizuMi,shopee,mizumi_moisturizer_shopee_20261117.png,โปรใหญ่บิวตี้,,,True,50.0
+normal_2026-11-17,normal,MizuMi,tiktok,mizumi_moisturizer_tiktok_20261117.png,,,,False,50.0
+normal_2026-11-17,normal,MizuMi,lazada,mizumi_serum_lazada_20261117.png,Mid Month Sale,LazFlash,,True,50.6
+normal_2026-11-17,normal,MizuMi,shopee,mizumi_serum_shopee_20261117.png,โปรใหญ่บิวตี้,,,True,50.0
+normal_2026-11-17,normal,MizuMi,tiktok,mizumi_serum_tiktok_20261117.png,,,,False,50.0
+normal_2026-11-17,normal,MizuMi,lazada,mizumi_sunscreen_lazada_20261117.png,Mid Month Sale,LazFlash,,True,46.2
+normal_2026-11-17,normal,MizuMi,shopee,mizumi_sunscreen_shopee_20261117.png,โปรใหญ่บิวตี้,,,True,41.7
+normal_2026-11-17,normal,MizuMi,tiktok,mizumi_sunscreen_tiktok_20261117.png,,,,False,54.9
