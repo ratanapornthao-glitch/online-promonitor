@@ -47,7 +47,9 @@ def platform_names(s: pd.Series) -> str:
     return ", ".join(PLATFORM_LABEL[p] for p in PLATFORMS if p in set(s))
 
 
+UNITS = ["ml", "g"]
 for _v in OUR_PRODUCTS.values():  # break-even inputs per platform (THB), 0 until the team fills them
+    _v["unit"] = "ml"
     _v["fixed_cost"] = {p: 0.0 for p in PLATFORMS}
     _v["target_profit"] = {p: 0.0 for p in PLATFORMS}
 PRODUCT_COLS = ["product_type", "size_ml_g", "list_price", "cost"] + [f"discount_{p}" for p in PLATFORMS]
@@ -58,11 +60,13 @@ MONEY_COLS = [f"{kind}_{p}" for kind in ("fixed_cost", "target_profit") for p in
 def our_products_xlsx(ours: dict, gp: dict) -> bytes:
     """Our product inputs + GP rates as an Excel file (same layout the app reads back)."""
     en = {th: en for en, th in PRODUCT_TH.items()}
-    products = pd.DataFrame([{"product_type": en[th], "size_ml_g": v["size"], "list_price": v["list_price"],
+    products = pd.DataFrame([{"product_type": en[th], "size_ml_g": v["size"], "size_unit": v["unit"],
+                              "list_price": v["list_price"],
                               "cost": v["cost"], **{f"discount_{p}": v["discount"][p] for p in PLATFORMS},
                               **{f"{kind}_{p}": v[kind][p] for kind in ("fixed_cost", "target_profit")
                                  for p in PLATFORMS}}
-                             for th, v in ours.items()], columns=PRODUCT_COLS + MONEY_COLS)
+                             for th, v in ours.items()],
+                            columns=PRODUCT_COLS[:2] + ["size_unit"] + PRODUCT_COLS[2:] + MONEY_COLS)
     rates = pd.DataFrame({"platform": PLATFORMS, "gp_pct": [gp[p] for p in PLATFORMS]})
     buf = io.BytesIO()
     with pd.ExcelWriter(buf, engine="openpyxl") as xw:
@@ -92,6 +96,8 @@ def read_our_products(path: str, mtime: float) -> tuple[dict, dict, list]:
         if bad:
             problems.append(f"{th}: ช่อง {', '.join(bad)} ว่างหรือไม่ใช่ตัวเลข ใช้ค่าตัวอย่างแทนช่องนั้น")
         d = ours[th]
+        unit = str(r.get("size_unit", "")).strip().lower()
+        d["unit"] = unit if unit in UNITS else "ml"
         d["size"] = float(vals["size_ml_g"]) if pd.notna(vals["size_ml_g"]) else d["size"]
         d["list_price"] = float(vals["list_price"]) if pd.notna(vals["list_price"]) else d["list_price"]
         d["cost"] = float(vals["cost"]) if pd.notna(vals["cost"]) else d["cost"]
@@ -136,7 +142,7 @@ def baht_input(container, label: str, value: float, key: str) -> float:
 
 
 def platform_table(rows: pd.DataFrame, gp: dict, our_list: float, our_sell: dict, order: list,
-                   platforms: list, our_size: float | None = None) -> pd.DataFrame:
+                   platforms: list, our_size: float | None = None, our_unit: str = "ml") -> pd.DataFrame:
     """One row per brand, metrics split by platform so each GP rate has its own column;
     only the given platforms are shown (and used for the list price).
     Cells are text: Streamlit draws numeric NaN as "None"; "–" = not sold there / price not visible."""
@@ -163,6 +169,8 @@ def platform_table(rows: pd.DataFrame, gp: dict, our_list: float, our_sell: dict
     out = pd.DataFrame(index=pd.Index(["แบรนด์เรา"] + order, name="แบรนด์"))
     size = pd.concat([size, pd.Series({"แบรนด์เรา": our_size})])
     out["ขนาด (ml/g)"] = [f"{size[b]:g}" if pd.notna(size.get(b)) else "–" for b in out.index]
+    if our_size is not None:
+        out.loc["แบรนด์เรา", "ขนาด (ml/g)"] = f"{our_size:g} {our_unit}"
     out["ราคาเต็ม"] = [list_range(b) for b in out.index]
     for p in platforms:  # grouped by platform: ราคาขาย | ค่า GP | เหลือเข้าแบรนด์
         for metric in cols[1:]:
@@ -527,8 +535,10 @@ with tab_sim:
                               index=product_names.index(OUR_PRODUCT_DEFAULT), key="our_product")
     cur = ours[our_product]
     k = PRODUCT_KEY[our_product]
-    cur["size"] = b.number_input("ขนาดสินค้าของเรา (ml/g)", min_value=1.0, value=cur["size"], step=5.0,
-                                 key=f"size_{k}")
+    b1, b2 = b.columns([3, 1])
+    cur["size"] = float(b1.number_input("ขนาดสินค้าของเรา", min_value=1, value=int(round(cur["size"])), step=5,
+                                        key=f"size_{k}"))
+    cur["unit"] = b2.selectbox("หน่วย", UNITS, index=UNITS.index(cur["unit"]), key=f"unit_{k}")
     cur["list_price"] = a.number_input("ราคาเต็มของเรา (บาท)", min_value=1.0, value=cur["list_price"],
                                        step=10.0, key=f"list_{k}")
     cur["cost"] = b.number_input("ต้นทุนสินค้าต่อชิ้น (บาท)", min_value=0.0, value=cur["cost"], step=10.0,
@@ -591,7 +601,7 @@ with tab_sim:
     st.dataframe(be, use_container_width=True)
     st.caption("ราคาขายต่ำสุดที่ไม่ขาดทุน = ต้นทุน ÷ (1 − GP%) · ลดได้สูงสุด = 1 − ราคาต่ำสุด ÷ ราคาเต็ม · "
                "จำนวนชิ้น = (ค่าใช้จ่ายคงที่ + เป้ากำไร) ÷ กำไรต่อชิ้น (หลังส่วนลดและ GP) ปัดขึ้น")
-    saved = pd.DataFrame({n: {"ขนาด (ml/g)": f"{v['size']:g}", "ราคาเต็ม": f"{v['list_price']:,.0f}",
+    saved = pd.DataFrame({n: {"ขนาด": f"{v['size']:g} {v['unit']}", "ราคาเต็ม": f"{v['list_price']:,.0f}",
                               "ต้นทุน": f"{v['cost']:,.0f}",
                               **{f"ส่วนลด {PLATFORM_LABEL[p]}": f"{v['discount'][p]}%" for p in PLATFORMS},
                               **{f"ค่าใช้จ่ายคงที่ {PLATFORM_LABEL[p]}": f"{v['fixed_cost'][p]:,.0f}" for p in PLATFORMS},
@@ -641,9 +651,9 @@ with tab_sim:
                         index=product_names.index(our_product), key="cmp_product")
     # "แบรนด์เรา" rows below use the saved inputs of the product picked here
     sel = ours[prod]
-    our_size, list_price = sel["size"], sel["list_price"]
+    our_size, our_unit, list_price = sel["size"], sel["unit"], sel["list_price"]
     our_sell = {p: list_price * (1 - sel["discount"][p] / 100) for p in PLATFORMS}
-    f1.caption(f"แบรนด์เรา: {prod} {our_size:g} ml/g ราคาเต็ม {list_price:,.0f} บาท ส่วนลด "
+    f1.caption(f"แบรนด์เรา: {prod} {our_size:g} {our_unit} ราคาเต็ม {list_price:,.0f} บาท ส่วนลด "
                + ", ".join(f"{PLATFORM_LABEL[p]} {sel['discount'][p]}%" for p in PLATFORMS))
     view = f2.radio("แพลตฟอร์ม", ["เฉลี่ยทุกแพลตฟอร์ม"] + PLATFORMS, horizontal=True, key="keep_platform")
     shown = valid[valid["product"] == prod]
@@ -662,7 +672,8 @@ with tab_sim:
         table.loc["แบรนด์เรา"] = [our_size, our_where, list_price, list_price - sell, sell, fee, sell - fee]
         table["เหลือ % ของราคาเต็ม"] = table["เหลือเข้าแบรนด์"] / table["ราคาเต็ม"] * 100
         table = table.sort_values("เหลือ % ของราคาเต็ม")
-        labels = {b: (f"{b} ({r['ขนาด (ml/g)']:g} ml/g)" if pd.notna(r["ขนาด (ml/g)"]) else b)
+        labels = {b: (f"{b} ({r['ขนาด (ml/g)']:g} {our_unit if b == 'แบรนด์เรา' else 'ml/g'})"
+                      if pd.notna(r["ขนาด (ml/g)"]) else b)
                   for b, r in table.iterrows()}
         parts = ["ลดตามโปร", "ค่า GP", "เหลือเข้าแบรนด์"]
         long = (table[parts].rename(index=labels).reset_index(names="brand")
@@ -683,7 +694,8 @@ with tab_sim:
                     "· – = ไม่มีขายบนแพลตฟอร์มนั้น หรือ screenshot ไม่เห็นราคา")
         st.html(platform_table_html(platform_table(valid[valid["product"] == prod], gp, list_price, our_sell,
                                                    [b for b in table.index if b != "แบรนด์เรา"],
-                                                   PLATFORMS if view == "เฉลี่ยทุกแพลตฟอร์ม" else [view], our_size)))
+                                                   PLATFORMS if view == "เฉลี่ยทุกแพลตฟอร์ม" else [view], our_size,
+                                                   our_unit)))
         rivals = table.drop(index="แบรนด์เรา")
         low = rivals["เหลือ % ของราคาเต็ม"].idxmin()
         r = rivals.loc[low]
