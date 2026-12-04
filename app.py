@@ -193,7 +193,6 @@ with tab_sim:
     st.caption("กรอกตัวเลขของแบรนด์เราเอง (GP คู่แข่งไม่เปิดเผย ใช้เฉพาะของเรา) ค่าเริ่มต้นเป็นตัวอย่าง ไม่ใช่อัตราจริงของแพลตฟอร์ม")
     a, b = st.columns(2)
     list_price = a.number_input("ราคาเต็มของเรา (บาท)", min_value=1.0, value=590.0, step=10.0)
-    cost = a.number_input("ต้นทุนสินค้าต่อชิ้น (บาท)", min_value=0.0, value=180.0, step=10.0)
     discount = b.slider("ส่วนลดที่จะให้ (%)", 0, 80, 30)
     st.markdown("**GP / ค่าธรรมเนียมรวมของแต่ละแพลตฟอร์ม (%)**")
     g = st.columns(3)
@@ -205,13 +204,12 @@ with tab_sim:
         "ราคาขาย": [price] * 3,
         "ค่า GP": [price * gp[p] / 100 for p in PLATFORMS],
     })
-    sim["กำไรต่อชิ้น"] = sim["ราคาขาย"] - sim["ค่า GP"] - cost
-    sim["margin_%"] = sim["กำไรต่อชิ้น"] / sim["ราคาขาย"] * 100
+    sim["เงินที่แบรนด์ได้รับต่อชิ้น"] = sim["ราคาขาย"] - sim["ค่า GP"]
+    sim["% ที่ได้รับ"] = sim["เงินที่แบรนด์ได้รับต่อชิ้น"] / sim["ราคาขาย"] * 100
     st.dataframe(sim.set_index("platform").style.format("{:,.1f}"), use_container_width=True)
-    best = sim.loc[sim["กำไรต่อชิ้น"].idxmax(), "platform"]
-    st.info(f"ถ้าลด {discount}% เท่ากันทุกแพลตฟอร์ม {best} เหลือกำไรต่อชิ้นมากที่สุด")
-    if (sim["กำไรต่อชิ้น"] < 0).any():
-        st.error("ระดับส่วนลดนี้ขาดทุนในบางแพลตฟอร์ม")
+    best = sim.loc[sim["เงินที่แบรนด์ได้รับต่อชิ้น"].idxmax(), "platform"]
+    st.info(f"ถ้าลด {discount}% เท่ากันทุกแพลตฟอร์ม {best} เหลือเงินที่แบรนด์ได้รับต่อชิ้นมากที่สุด "
+            f"(ยังไม่หักต้นทุนสินค้า)")
 
 with tab_eval:
     for live in sorted(METRICS.glob("evaluation_*.csv")):
