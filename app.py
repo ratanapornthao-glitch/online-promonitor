@@ -219,6 +219,12 @@ with tab_sim:
     for col in ["list_price", "display_price", "shop_voucher_thb"]:
         comp[col] = pd.to_numeric(comp[col], errors="coerce")
     comp["effective_price"] = comp["display_price"] - comp["shop_voucher_thb"].fillna(0)
+    manual_path = DATA.parent / "manual_prices.csv"  # human-entered fills, kept out of extracted.csv
+    manual = pd.read_csv(manual_path).set_index("screenshot_file") if manual_path.exists() else None
+    if manual is not None:
+        fill = comp["screenshot_file"].isin(manual.index)
+        for col in ["list_price", "effective_price"]:
+            comp.loc[fill, col] = comp.loc[fill, col].fillna(comp.loc[fill, "screenshot_file"].map(manual[col]))
     comp["keep_pct"] = (comp["effective_price"] * (1 - comp["platform"].map(gp) / 100)
                         / comp["list_price"] * 100)
     keep = comp.pivot_table(index="brand", columns="platform", values="keep_pct", aggfunc="mean")
@@ -231,6 +237,11 @@ with tab_sim:
         low = keep.stack().idxmin()
         st.info(f"{low[0]} บน {low[1]} เหลือน้อยที่สุด ≈ {keep.loc[low]:.1f}% ของราคาเต็ม "
                 f"แปลว่าอาจยอมเสีย margin มากที่สุดเพื่อดันยอด")
+        if manual is not None and fill.any():
+            used = comp[fill]
+            st.caption(f"มี {len(used)} รายการที่คนเติมราคาเอง ({', '.join(sorted(used.brand.unique()))} บน "
+                       f"{', '.join(sorted(used.platform.unique()))}): ราคาเต็มกรอกเอง เพราะหน้าสินค้าไม่แสดงราคาขีดฆ่า "
+                       f"ราคาขายใช้ราคาหลังโค้ดร้านค้าในภาพ ที่มาอยู่ใน {manual_path.parent.name}/manual_prices.csv")
         missing = int(comp["keep_pct"].isna().sum())
         if missing:
             st.caption(f"ไม่นับ {missing} รายการที่ไม่เห็นราคาเต็มหรือราคาขายใน screenshot (– = ไม่มีข้อมูล)")

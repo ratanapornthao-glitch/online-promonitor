@@ -1,0 +1,5 @@
+screenshot_file,list_price,effective_price,flags,source
+innisfree_cleanser_shopee_20261117.png,400,320,list_price_manual;effective_from_after_code,list_price: human-entered (matches TikTok list price same day; Shopee page shows no crossed-out price); effective_price: Shopee after-shop-code price shown in screenshot
+innisfree_moisturizer_shopee_20261117.png,1200,950,list_price_manual;effective_from_after_code,list_price: human-entered (matches Lazada/TikTok list price same day; Shopee page shows no crossed-out price); effective_price: Shopee after-shop-code price shown in screenshot
+innisfree_serum_shopee_20261117.png,650,427,list_price_manual;effective_from_after_code,list_price: human-entered (Lazada/TikTok show 550 same day; Shopee page shows no crossed-out price); effective_price: Shopee after-shop-code price shown in screenshot
+innisfree_sunscreen_shopee_20261117.png,750,618,list_price_manual;effective_from_after_code,list_price: human-entered (matches Lazada/TikTok list price same day; Shopee page shows no crossed-out price); effective_price: Shopee after-shop-code price shown in screenshot
