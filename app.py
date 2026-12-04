@@ -36,6 +36,21 @@ def load(name: str) -> pd.DataFrame:
     return load_csv(str(METRICS / f"{name}.csv"))
 
 
+NA_NOTE = "– = ไม่มีข้อมูล (screenshot ไม่มีราคาเต็มหรือราคาขาย จึงคำนวณส่วนลดไม่ได้)"
+
+
+def heatmap(df: pd.DataFrame, cmap: str, fmt: str) -> None:
+    """Coloured table; empty cells show a grey "–" (Streamlit draws numeric NaN as black "None").
+    Cells are passed as text so the "–" survives, coloured by the numbers via gmap."""
+    text = df.apply(lambda col: col.map(lambda v: "–" if pd.isna(v) else fmt.format(v)))
+    st.dataframe(text.style.background_gradient(cmap=cmap, axis=None, gmap=df.to_numpy())
+                     .apply(lambda _: df.isna().replace({True: "background-color: #f0f0f0; color: #555",
+                                                         False: ""}), axis=None),
+                 use_container_width=True)
+    if df.isna().any().any():
+        st.caption(NA_NOTE)
+
+
 def normalize_brand(brand: pd.Series) -> pd.Series:
     """Same rule as src/analyze.py: spellings that differ only in case are one brand."""
     key = brand.str.strip().str.lower()
@@ -131,8 +146,7 @@ with tab_calendar:
             cal = cal[cal.platform == plat]
         cal = cal.assign(campaign=cal.start_date + " · " + cal.campaign_name)
         heat = cal.pivot_table(index="brand", columns="campaign", values="avg_discount_pct", aggfunc="mean")
-        st.dataframe(heat.style.background_gradient(cmap="Reds", axis=None).format("{:.1f}"),
-                     use_container_width=True)
+        heatmap(heat, "Reds", "{:.1f}")
         st.caption("แถว = คู่แข่ง, คอลัมน์ = แคมเปญเรียงตามวันที่ ใช้ดูจังหวะว่าใครอัดโปรหนักช่วงไหน")
         st.subheader("รายละเอียดต่อแคมเปญ")
         st.dataframe(cal.drop(columns="campaign"), use_container_width=True, hide_index=True)
@@ -150,8 +164,7 @@ with tab_channel:
     if not depth.empty:
         d = depth[(depth.campaign_type == camp_type) & depth.brand.isin(picked)]
         heat = d.pivot(index="brand", columns="platform", values="avg_discount_pct").reindex(columns=PLATFORMS)
-        st.dataframe(heat.style.background_gradient(cmap="Blues", axis=None).format("{:.1f}%"),
-                     use_container_width=True)
+        heatmap(heat, "Blues", "{:.1f}%")
     share = load("best_channel_share")
     if not share.empty:
         st.subheader("Best Channel Share: แพลตฟอร์มที่ถูกที่สุด (% ของ SKU)")
