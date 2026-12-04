@@ -9,6 +9,7 @@ Usage: python src/analyze.py [--data-dir data/output]
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -194,6 +195,69 @@ def promo_calendar(df: pd.DataFrame, lst: pd.DataFrame) -> pd.DataFrame:
     return cal[cols].sort_values(["start_date", "brand", "platform"]).reset_index(drop=True)
 
 
+MONTHS = {"nov": 11, "november": 11, "พ.ย.": 11, "ต.ค.": 10, "oct": 10, "ธ.ค.": 12, "dec": 12,
+          "มิ.ย.": 6, "jun": 6, "ก.ค.": 7, "jul": 7}
+# Campaign banners as the extractor wrote them (platform_voucher_note / upsell_detail).
+# Each pattern captures the dates shown on the banner; nothing is inferred beyond the text.
+# organizer: "platform" only for platform-wide sales; "brand" means the shop's own banner (assumed).
+DATED_CAMPAIGNS = [
+    (r"Mid-Month Brands Sale (?P<d1>\d{1,2})-(?P<d2>\d{1,2}) (?P<m2>Nov)", "Mid-Month Brands Sale", "platform"),
+    (r"11\.11 เซลใหญ่แห่งปี (?P<d1>\d{1,2}) (?P<m1>พ\.ย\.) \d+ - (?P<d2>\d{1,2}) (?P<m2>พ\.ย\.)", "11.11 เซลใหญ่แห่งปี", "brand"),
+    (r"Mid Month Sale (?P<d1>\d{1,2})-(?P<d2>\d{1,2}) (?P<m2>พ\.ย\.)", "Mid Month Sale", "brand"),
+    (r"(?i:mid month) (?P<d1>\d{1,2})-(?P<d2>\d{1,2}) (?P<m2>พ\.ย\.)", "Mid Month", "brand"),
+    (r"โปรใหญ่บิวตี้ (?P<d1>\d{1,2})-(?P<d2>\d{1,2}) (?P<m2>พ\.ย\.)", "โปรใหญ่บิวตี้", "brand"),
+    (r"ช้อปกลางเดือน (?P<d1>\d{1,2})-(?P<d2>\d{1,2}) (?P<m2>พ\.ย\.)", "ช้อปกลางเดือน", "brand"),
+    (r"SPECIAL GIFT (?P<d1>\d{1,2})-\d{1,2}, (?P<d2>\d{1,2}) \([^)]*\) (?P<m2>พ\.ย\.)", "SPECIAL GIFT", "brand"),
+    (r"1 Get 1 Free Only from (?P<m2>November) (?P<d1>\d{1,2})-(?P<d2>\d{1,2})", "1 Get 1 Free", "brand"),
+    (r"BUY2 SAVE 30% \(วันที่ (?P<d1>\d{1,2}) (?P<m1>มิ\.ย\.) - (?P<d2>\d{1,2}) (?P<m2>ก\.ค\.)", "BUY2 SAVE 30%", "brand"),
+]
+UNDATED_CAMPAIGNS = [
+    (r"Super Brand Day", "Super Brand Day", "brand"),
+    (r"Shopee ทุกวันที่ 15", "Shopee ทุกวันที่ 15", "platform"),
+    (r"LazFlash", "LazFlash", "platform"),
+    (r"Flash Sale", "Flash Sale", "platform"),
+]
+
+
+def campaign_timeline(df: pd.DataFrame) -> pd.DataFrame:
+    """Competitor campaigns seen on banners, with the start/end dates the banner shows.
+    status is relative to the screenshot date: running / ended (banner still shown) / no_date."""
+    rows = []
+    for _, r in df.iterrows():
+        text = " ".join(str(v) for v in [r.get("platform_voucher_note"), r.get("upsell_detail")] if pd.notna(v))
+        snap = r["snapshot_date"]
+        found = set()
+        for pat, label, org in DATED_CAMPAIGNS:
+            m = re.search(pat, text)
+            if not m or label in found:
+                continue
+            found.add(label)
+            g = m.groupdict()
+            m2 = MONTHS[g["m2"].lower()]
+            m1 = MONTHS[g["m1"].lower()] if g.get("m1") else m2
+            start = pd.Timestamp(snap.year, m1, int(g["d1"]))
+            end = pd.Timestamp(snap.year, m2, int(g["d2"]))
+            status = "ended" if end < snap else ("upcoming" if start > snap else "running")
+            rows.append((r, label, org, start, end, status))
+        for pat, label, org in UNDATED_CAMPAIGNS:
+            if re.search(pat, text) and not (label == "Flash Sale" and "LazFlash" in found):
+                found.add(label)
+                rows.append((r, label, org, pd.NaT, pd.NaT, "no_date"))
+    cols = ["campaign_name", "snapshot_date", "brand", "platform", "campaign_label", "organizer",
+            "start_date", "end_date", "status", "listings"]
+    if not rows:
+        return pd.DataFrame(columns=cols)
+    out = pd.DataFrame([{"campaign_name": r["campaign_name"], "snapshot_date": r["snapshot_date"],
+                         "brand": r["brand"], "platform": r["platform"], "campaign_label": label,
+                         "organizer": org, "start_date": start, "end_date": end, "status": status}
+                        for r, label, org, start, end, status in rows])
+    keys = cols[:-1]
+    out = out.groupby(keys, dropna=False).size().rename("listings").reset_index()
+    for c in ["snapshot_date", "start_date", "end_date"]:
+        out[c] = pd.to_datetime(out[c]).dt.strftime("%Y-%m-%d")
+    return out.sort_values(["campaign_name", "brand", "platform", "start_date"]).reset_index(drop=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default="data/output")
@@ -216,6 +280,7 @@ def main() -> None:
         "fake_discount": fake_discount(lst),
         "promo_frequency": promo_frequency(df),
         "promo_calendar": promo_calendar(df, lst),
+        "campaign_timeline": campaign_timeline(df),
     }
     for name, table in tables.items():
         table.to_csv(out / f"{name}.csv", index=False)

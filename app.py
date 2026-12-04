@@ -214,6 +214,49 @@ with tab_campaign:
         st.bar_chart(b.set_index("brand")["promo_breadth_pct"])
 
 with tab_calendar:
+    tl = load("campaign_timeline")
+    tl = tl[(tl.campaign_name == campaign) & tl.brand.isin(picked)] if not tl.empty else tl
+    if not tl.empty:
+        st.subheader("ไทม์ไลน์แคมเปญคู่แข่ง (จากแบนเนอร์ในภาพ)")
+        snap = pd.Timestamp(tl.snapshot_date.iloc[0])
+        tl = tl.assign(row=tl.brand + " · " + tl.platform.map(PLATFORM_LABEL),
+                       start=pd.to_datetime(tl.start_date), end=pd.to_datetime(tl.end_date) + pd.Timedelta(days=1),
+                       ผู้จัด=tl.organizer.map({"platform": "แพลตฟอร์มจัด", "brand": "แบรนด์จัดเอง (สันนิษฐาน)"}))
+        dated = tl[tl.start.notna() & (tl.end >= snap - pd.Timedelta(days=30))].copy()
+        dated["ป้าย"] = dated.campaign_label + dated.status.map({"ended": " (จบแล้ว)"}).fillna("")
+        dated["ช่วง"] = dated.start.dt.strftime("%d/%m") + "–" + (dated.end - pd.Timedelta(days=1)).dt.strftime("%d/%m")
+        if not dated.empty:
+            dated["แถว"] = dated.row + " — " + dated["ป้าย"]  # one row per campaign: no overlapping labels
+            order = dated.sort_values(["row", "start"])["แถว"].tolist()
+            bars = alt.Chart(dated).mark_bar(cornerRadius=3).encode(
+                y=alt.Y("แถว:N", title=None, sort=order, axis=alt.Axis(labelLimit=420)),
+                x=alt.X("start:T", title=None, axis=alt.Axis(format="%d %b", tickCount="day")),
+                x2="end:T",
+                color=alt.Color("ผู้จัด:N", scale=alt.Scale(domain=["แพลตฟอร์มจัด", "แบรนด์จัดเอง (สันนิษฐาน)"],
+                                                            range=["#9e9e9e", "#1f5fbf"]),
+                                legend=alt.Legend(orient="bottom", title=None)),
+                opacity=alt.condition(alt.datum.status == "ended", alt.value(0.35), alt.value(1.0)),
+                tooltip=[alt.Tooltip("row:N", title="แบรนด์ · แพลตฟอร์ม"), alt.Tooltip("ป้าย:N", title="แคมเปญ"),
+                         alt.Tooltip("ช่วง:N", title="วันที่"), "ผู้จัด:N",
+                         alt.Tooltip("listings:Q", title="จำนวนภาพที่เห็น")])
+            today = alt.Chart(pd.DataFrame({"d": [snap]})).mark_rule(color="#e63946", strokeDash=[4, 3],
+                                                                   size=2).encode(x="d:T")
+            st.altair_chart((bars + today).properties(height=26 * len(order) + 50), use_container_width=True)
+            st.caption(f"แถบ = ช่วงวันที่ที่เขียนบนแบนเนอร์ เส้นแดงประ = วันที่แคปหน้าจอ ({snap:%d/%m/%Y}) "
+                       "แถบจาง = แคมเปญจบแล้วแต่แบนเนอร์ยังแสดงอยู่ ผู้จัดเป็นการสันนิษฐานจากชื่อแบนเนอร์")
+        undated = tl[tl.start.isna()]
+        if not undated.empty:
+            u = (undated.groupby("row").campaign_label.agg(lambda x: ", ".join(sorted(set(x)))))
+            st.markdown("**แคมเปญที่เห็นแต่ไม่มีวันที่บนหน้า:** " + " · ".join(f"{r}: {c}" for r, c in u.items()))
+        old_banner = tl[tl.status == "ended"]
+        if not old_banner.empty:
+            st.warning("แบนเนอร์หมดเขตแล้วแต่ยังแสดงบนหน้าสินค้า (ราคาหรือส่วนลดที่เห็นอาจไม่ใช่ของจริง): " + " · ".join(
+                f"{r.row} {r.campaign_label} ({pd.Timestamp(r.start_date):%d/%m}–{pd.Timestamp(r.end_date):%d/%m})"
+                for r in old_banner.itertuples()))
+        quiet = sorted(set(picked) - set(tl.brand))
+        if quiet:
+            st.caption(f"ไม่พบแบนเนอร์แคมเปญในภาพของ: {', '.join(quiet)}")
+        st.divider()
     st.subheader("Competitor Promo Calendar: ส่วนลดเฉลี่ยของแต่ละแคมเปญ (%)")
     cal = load("promo_calendar")
     if N_CAMPAIGNS < 2:
